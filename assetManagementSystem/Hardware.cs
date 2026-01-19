@@ -21,8 +21,11 @@ namespace assetManagementSystem
 
         public override void Display()
         {
-            Console.WriteLine("Serial Number\tName\tManufacturer\tWarranty Years");
             Console.WriteLine($"{SerialNumber}\t{Name}\t{Manufacturer}\t{WarrantyYears}");
+        }
+        public override void Displayheader()
+        {
+            Console.WriteLine("Serial Number\tName\tManufacturer\tWarranty Years");
         }
     }
 }

@@ -86,11 +86,14 @@ namespace assetManagementSystem
                 return;
             } 
             int serial = ReadInt("Serial Number: "); 
-            var asset = assetManager.Search(type, serial); 
-            if (asset == null) 
-                Console.WriteLine("Asset not found."); 
-            else 
-                asset.Display(); 
+            var asset = assetManager.Search(type, serial);
+            if (asset == null)
+                Console.WriteLine("Asset not found.");
+            else
+            {
+                asset.Displayheader();
+                asset.Display();
+            }
         }
 
         private void UpdateAsset() 
@@ -124,6 +127,7 @@ namespace assetManagementSystem
                 return;
             }
 
+            asset.Displayheader();
             asset.Display();
 
             Console.WriteLine("\nWhat do you want to update?");
@@ -164,6 +168,7 @@ namespace assetManagementSystem
                 return;
             }
 
+            asset.Displayheader();
             asset.Display();
 
             Console.WriteLine("\nWhat do you want to update?");
@@ -205,6 +210,7 @@ namespace assetManagementSystem
                 return;
             }
 
+            asset.Displayheader();
             asset.Display();
 
             Console.WriteLine("\nWhat do you want to update?");
@@ -248,9 +254,30 @@ namespace assetManagementSystem
 
         private void ListAssets()
         {
-            if (!assetManager.ListAllBooks() && !assetManager.ListAllSoftware() && !assetManager.ListAllHardware())
+            bool found = false;
+
+            if (assetManager.ListAllBooks())
+            {
+                Console.WriteLine();
+                found = true;
+            }
+
+            if (assetManager.ListAllSoftware())
+            {
+                Console.WriteLine();
+                found = true;
+            }
+
+            if (assetManager.ListAllHardware())
+            {
+                Console.WriteLine();
+                found = true;
+            }
+
+            if (!found)
                 Console.WriteLine("No asset found");
         }
+
 
         public int ReadInt(string message) 
         { 
@@ -282,6 +309,7 @@ namespace assetManagementSystem
             { 
                 Console.Write(message);
                 string? input = Console.ReadLine(); 
+
                 if (input != null && DateTime.TryParse(input, out DateTime date)) 
                     return date;
                 Console.WriteLine("Invalid date. Please enter a valid date"); 

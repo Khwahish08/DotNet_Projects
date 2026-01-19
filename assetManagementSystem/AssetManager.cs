@@ -108,6 +108,8 @@ namespace assetManagementSystem
             if (books.Count == 0)
                 return false;
 
+            books[0].Displayheader();
+
             foreach (Book book in books) 
             {
                 book.Display(); 
@@ -120,6 +122,8 @@ namespace assetManagementSystem
             if (softwareLicenses.Count == 0)
                 return false;
 
+            softwareLicenses[0].Displayheader();
+
             foreach (SoftwareLicense software in softwareLicenses)
             {
                 software.Display();
@@ -131,6 +135,8 @@ namespace assetManagementSystem
         {
             if (hardwareAssets.Count == 0)
                 return false;
+
+            hardwareAssets[0].Displayheader();
 
             foreach (Hardware hardware in hardwareAssets)
             {

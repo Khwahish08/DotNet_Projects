@@ -13,5 +13,6 @@ namespace assetManagementSystem
             SerialNumber = serialNumber;
         }
         public abstract void Display();
+        public abstract void Displayheader();
     }
 }

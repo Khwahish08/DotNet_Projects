@@ -21,8 +21,11 @@ namespace assetManagementSystem
 
         public override void Display()
         {
-            Console.WriteLine("SerialNumber\tName\tLicenseKey\tExpiryDate");
             Console.WriteLine($"{SerialNumber}\t{Name}\t{LicenseKey}\t{ExpiryDate:dd-MM-yyyy}");
+        }
+        public override void Displayheader()
+        {
+            Console.WriteLine("SerialNumber\tName\tLicenseKey\tExpiryDate");
         }
     }
 }

@@ -21,8 +21,11 @@ namespace assetManagementSystem
 
         public override void Display()
         {
-            Console.WriteLine("SerialNumber\tName\tAuthor\tPublishDate");
             Console.WriteLine($"{SerialNumber}\t{Name}\t{Author}\t{PublishDate:dd-MM-yyyy}");
+        }
+        public override void Displayheader()
+        {
+            Console.WriteLine("SerialNumber\tName\tAuthor\tPublishDate");
         }
     }
 }
