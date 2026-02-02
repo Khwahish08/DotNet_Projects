@@ -1,0 +1,45 @@
+﻿@model IEnumerable<ECommerceCompanyDataAccessLayer.Models.Order>
+
+<h2>Customer Orders</h2>
+
+@if (ViewBag.Error != null)
+{
+    <p style="color:red; font-weight:bold;">@ViewBag.Error</p>
+}
+else if (ViewBag.Info != null)
+{
+    <p style="color: blue; font-weight:bold;">@ViewBag.Info</p>
+}
+else if (Model != null && Model.Any())
+{
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Order Id</th>
+            <th>Date and Time</th>
+            <th>Customer Id</th>
+            <th>ShippingCity</th>
+            <th>Total</th>
+            <th>View Items</th>
+        </tr>
+
+        @foreach (var order in Model)
+        {
+            <tr>
+                <td>@order.OrderId</td>
+                <td>@order.OrderDate</td>
+                <td>@order.CustomerId</td>
+                <td>@order.ShippingCity</td>
+                <td>@order.TotalAmount</td>
+                <td>
+                    <a asp-action="ViewOrderDetails"
+                       asp-route-orderId="@order.OrderId"
+                       asp-route-returnUrl="@Context.Request.Path">
+                        View
+                    </a>
+                </td>
+            </tr>
+        }
+    </table>
+}
+
+<a asp-action="CustomerOrders">Back</a>

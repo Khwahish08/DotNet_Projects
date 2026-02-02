@@ -1,0 +1,50 @@
+﻿@model ECommerceCompanyDataAccessLayer.Models.Product
+@using ECommerceCompanyDataAccessLayer.Enums
+
+<h2>Add Product</h2>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <p style="color: green; font-weight: bold;">
+        @TempData["SuccessMessage"]
+    </p>
+}
+
+<form asp-action="AddProduct" method="post">
+
+    <div asp-validation-summary="ModelOnly" style="color:red;"></div>
+
+    <div>
+        <label asp-for="ProductName"></label><br />
+        <input asp-for="ProductName" required />
+        <br />
+    </div>
+
+    <br />
+
+    <div>
+        <label asp-for="Price"></label><br />
+        <input asp-for="Price" />
+        <br />
+        <span asp-validation-for="Price" style="color:red;"></span>
+    </div>
+
+    <br />
+
+    <div>
+        <label asp-for="Category"></label><br />
+        <select asp-for="Category"
+                asp-items="Html.GetEnumSelectList<ProductCategory>()">
+            <option value="0">-- Select Category --</option>
+        </select>
+        <br />
+        <span asp-validation-for="Category" style="color:red;"></span>
+    </div>
+
+    <br />
+
+    <button type="submit">Add Product</button>
+
+</form>
+
+<a asp-action="ProductMenuForAdmin">Back</a>

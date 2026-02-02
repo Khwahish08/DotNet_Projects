@@ -1,0 +1,21 @@
+﻿@using ECommerceCompanyDataAccessLayer.Data
+@model List<TopCustomerReport>
+
+<h2>Top Customers</h2>
+
+<table>
+    <tr>
+        <th>Customer</th>
+        <th>Total Spent</th>
+    </tr>
+
+    @foreach (var customer in Model)
+    {
+        <tr>
+            <td>@customer.CustomerName</td>
+            <td>@customer.TotalSpent</td>
+        </tr>
+    }
+</table>
+
+<a asp-action="Index">Back</a>

@@ -1,0 +1,13 @@
+﻿<h2>Sales by Date Range</h2>
+
+<form asp-action="SalesByDate" method="post">
+    <label>Start Date</label>
+    <input type="date" name="startDate" required />
+
+    <label>End Date</label>
+    <input type="date" name="endDate" required />
+
+    <button type="submit">Get Sales</button>
+</form>
+
+<a asp-action="Index">Back</a>

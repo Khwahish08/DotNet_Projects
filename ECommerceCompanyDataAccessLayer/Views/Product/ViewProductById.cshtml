@@ -1,0 +1,20 @@
+﻿<h2>View Product</h2>
+
+@{
+    var role = Context.Session.GetString("Role");
+}
+
+<form asp-action="ViewProductById" method="post">
+    <label>Product ID</label>
+    <input type="number" name="id" required />
+    <button type="submit">View</button>
+</form>
+
+@if (role == "Admin")
+    {
+        <a asp-action="ProductMenuForAdmin">Back</a>
+    }
+else
+{
+    <a asp-action="ProductMenuForCustomer">Back</a>
+}

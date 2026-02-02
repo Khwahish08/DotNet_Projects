@@ -1,0 +1,32 @@
+﻿@{
+    ViewData["Title"] = "Product Management";
+}
+
+<h2>Product Management</h2>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <p style="color: green; font-weight: bold;">
+        @TempData["SuccessMessage"]
+    </p>
+}
+
+<ul>
+    <li>
+        <a asp-controller="Product" asp-action="AddProduct">
+            Add Product
+        </a>
+    </li>
+
+    <li>
+        <a asp-controller="Product" asp-action="ViewProductById">
+            View a Product
+        </a>
+    </li>
+
+    <li>
+        <a asp-controller="Product" asp-action="ViewAllProducts">
+            View All Products
+        </a>
+    </li>
+</ul>
