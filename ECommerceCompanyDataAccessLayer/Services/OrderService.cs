@@ -1,5 +1,7 @@
 ﻿using ECommerceCompanyDataAccessLayer.Data;
+using ECommerceCompanyDataAccessLayer.DataTransferObjects;
 using ECommerceCompanyDataAccessLayer.Models;
+using ECommerceCompanyDataAccessLayer.Enums;
 using Microsoft.EntityFrameworkCore;
 
 namespace ECommerceCompanyDataAccessLayer.Services
@@ -149,6 +151,21 @@ namespace ECommerceCompanyDataAccessLayer.Services
                 order.TotalAmount = total;
                 _context.SaveChanges();
             }
+        }
+
+        public List<string> GetAllOrderCities()
+        {
+            return _context.Orders
+                .Select(o => o.ShippingCity)
+                .Distinct()
+                .ToList();
+        }
+
+        public List<ProductCategory> GetAllCategories()
+        {
+            return Enum.GetValues(typeof(ProductCategory))
+                       .Cast<ProductCategory>()
+                       .ToList();
         }
     }
 }

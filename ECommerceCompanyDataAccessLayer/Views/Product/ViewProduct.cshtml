@@ -17,16 +17,31 @@ else if (Model != null)
     <p><b>Price:</b> @Model.Price</p>
     <p><b>Category:</b> @Model.Category</p>
 
+    @if (role == "Customer")
+    {
+        <form asp-controller="Order" asp-action="AddItem" method="post">
+            <input type="hidden" name="productId" value="@Model.ProductId" />
+
+            <label>Quantity:</label>
+            <input type="number" name="quantity" value="1" min="1" />
+
+            <br /><br />
+
+            <button type="submit">Add to Cart</button>
+        </form>
+    }
+
     @if (role == "Admin")
     {
         <p>
             <a asp-action="EditProduct" asp-route-id="@Model.ProductId">Edit</a> |
-            <a asp-action="DeleteProduct" asp-route-id="@Model.ProductId"
-               onclick="return confirm('Are you sure you want to delete this product?');">
+            <a asp-action="DeleteProduct"
+               asp-route-id="@Model.ProductId"
+               onclick="return confirm('Are you sure?');">
                 Delete
             </a>
         </p>
     }
 }
 
-<a asp-action="ViewProductById">Back</a>
+<a asp-action="ViewAllProducts">Back</a>

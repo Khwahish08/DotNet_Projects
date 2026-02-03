@@ -1,4 +1,5 @@
 ﻿using ECommerceCompanyDataAccessLayer.Models;
+using ECommerceCompanyDataAccessLayer.Enums;
 
 namespace ECommerceCompanyDataAccessLayer.Services
 {
@@ -9,5 +10,6 @@ namespace ECommerceCompanyDataAccessLayer.Services
         void AddProduct(Product product);
         void UpdateProduct(Product product);
         void DeleteProduct(int id);
+        List<ProductCategory> GetAllCategories();
     }
 }

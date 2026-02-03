@@ -1,8 +1,9 @@
-﻿using ECommerceCompanyDataAccessLayer.Models;
+﻿using ECommerceCompanyDataAccessLayer.DataTransferObjects;
+using ECommerceCompanyDataAccessLayer.Models;
 using ECommerceCompanyDataAccessLayer.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.AspNetCore.Authorization;
 
 namespace ECommerceCompanyDataAccessLayer.Controllers
 {
@@ -53,28 +54,43 @@ namespace ECommerceCompanyDataAccessLayer.Controllers
         }
 
         [HttpPost]
-        public IActionResult AddItem(int orderId, int productId, int quantity)
+        public IActionResult AddItem(int productId, int quantity)
         {
             var username = HttpContext.Session.GetString("Username");
             if (string.IsNullOrEmpty(username))
                 return RedirectToAction("Login", "Account");
 
-            if (quantity <= 0)
-            {
-                TempData["Message"] = "Please enter a valid quantity.";
-                return RedirectToAction("AddItems", new { orderId });
-            }
+            int? orderId = HttpContext.Session.GetInt32("OrderId");
 
-            if (orderId <= 0)
+            if (orderId == null || orderId == 0)
             {
                 orderId = _orderService.CreateOrder(username);
+                HttpContext.Session.SetInt32("OrderId", orderId.Value);
             }
 
-            _orderService.AddItem(orderId, productId, quantity);
+            _orderService.AddItem(orderId.Value, productId, quantity);
 
-            TempData["Message"] = "Product added to cart.";
-            return RedirectToAction("AddItems", new { orderId });
+            TempData["Message"] = "Added to cart";
+            return RedirectToAction("ViewAllProducts", "Product");
         }
+
+        public IActionResult ViewCart()
+        {
+            var orderId = HttpContext.Session.GetInt32("OrderId");
+
+            if (orderId == null)
+            {
+                ViewBag.Message = "Your cart is empty.";
+                return View("Summary", new List<OrderSummaryItem>());
+            }
+
+            var items = _orderService.GetOrderSummary(orderId.Value);
+            ViewBag.Total = items.Sum(i => i.Subtotal);
+            ViewBag.OrderId = orderId;
+
+            return View("Summary", items);
+        }
+
 
         public IActionResult Summary(int orderId)
         {
@@ -97,19 +113,17 @@ namespace ECommerceCompanyDataAccessLayer.Controllers
 
         public IActionResult Confirm(int orderId)
         {
-            var redirect = IsUser();
-            if (redirect != null) return redirect;
-
             bool confirmed = _orderService.ConfirmOrder(orderId);
 
             if (confirmed)
             {
-                TempData["SuccessMessage"] = "Order confirmed successfully!";
+                HttpContext.Session.Remove("OrderId"); 
+                TempData["SuccessMessage"] = "Order placed successfully!";
                 return RedirectToAction("OrdersMenuForCustomer");
             }
 
-            TempData["ErrorMessage"] = "Cannot confirm an empty order. Please add items first.";
-            return RedirectToAction("AddItems", new { orderId });
+            TempData["ErrorMessage"] = "Cart is empty.";
+            return RedirectToAction("ViewCart");
         }
 
         public IActionResult OrderHistory()

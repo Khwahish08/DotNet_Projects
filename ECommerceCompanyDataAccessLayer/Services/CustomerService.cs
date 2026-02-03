@@ -1,5 +1,6 @@
 ﻿using ECommerceCompanyDataAccessLayer.Data;
 using ECommerceCompanyDataAccessLayer.Models;
+using ECommerceCompanyDataAccessLayer.ViewModels;
 
 namespace ECommerceCompanyDataAccessLayer.Services
 {
@@ -23,6 +24,19 @@ namespace ECommerceCompanyDataAccessLayer.Services
         {
             return _context.Customers
                 .FirstOrDefault(customer => customer.CustomerId == id);
+        }
+
+        public List<CustomerLocationViewModel> GetCustomersByLocation()
+        {
+            return _context.Customers
+                .GroupBy(c => c.City)
+                .Select(g => new CustomerLocationViewModel
+                {
+                    City = g.Key,
+                    CustomerCount = g.Count()
+                })
+                .OrderByDescending(x => x.CustomerCount)
+                .ToList();
         }
     }
 }

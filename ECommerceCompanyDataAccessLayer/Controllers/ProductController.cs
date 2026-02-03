@@ -41,21 +41,6 @@ namespace ECommerceCompanyDataAccessLayer.Controllers
             return View(products);
         }
 
-        public IActionResult ViewProductById()
-        {
-            var redirect = IsUser();
-            if (redirect != null) return redirect;
-            return View();
-        }
-
-        [HttpPost]
-        public IActionResult ViewProductById(int id)
-        {
-            var redirect = IsUser();
-            if (redirect != null) return redirect;
-            return RedirectToAction("ViewProduct", new { id });
-        }
-
         public IActionResult ViewProduct(int id)
         {
             var redirect = IsUser();

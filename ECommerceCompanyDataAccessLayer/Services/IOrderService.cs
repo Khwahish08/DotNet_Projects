@@ -1,5 +1,5 @@
 ﻿using ECommerceCompanyDataAccessLayer.Models;
-using ECommerceCompanyDataAccessLayer.Data;
+using ECommerceCompanyDataAccessLayer.DataTransferObjects;
 
 namespace ECommerceCompanyDataAccessLayer.Services
 {   
@@ -16,6 +16,7 @@ namespace ECommerceCompanyDataAccessLayer.Services
 
         List<Order> GetAllOrders();
         List<Order> GetOrdersByCustomer(int customerId);
+        List<string> GetAllOrderCities();
     }
 
 }

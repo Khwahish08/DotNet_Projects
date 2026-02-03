@@ -1,6 +1,6 @@
 ﻿using ECommerceCompanyDataAccessLayer.Enums;
 
-namespace ECommerceCompanyDataAccessLayer.Data
+namespace ECommerceCompanyDataAccessLayer.DataTransferObjects
 {
     public class CategorySalesReport
     {

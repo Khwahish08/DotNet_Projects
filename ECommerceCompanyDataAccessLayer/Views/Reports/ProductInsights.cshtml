@@ -1,0 +1,41 @@
+﻿<h2>Product Insights</h2>
+
+<h3>Most Popular Products (by Customers)</h3>
+<table>
+    @foreach (var p in Model.MostPopularProducts)
+    {
+        <tr>
+            <td>@p.ProductName</td>
+            <td>@p.CustomerCount</td>
+        </tr>
+    }
+</table>
+
+<hr />
+
+<h3>Top Selling Products (by Sales)</h3>
+<table>
+    @foreach (var p in Model.TopSellingProducts)
+    {
+        <tr>
+            <td>@p.ProductName</td>
+            <td>@p.TotalSales</td>
+        </tr>
+    }
+</table>
+
+<hr />
+
+<h3>Top Product per Category</h3>
+<table>
+    @foreach (var p in Model.TopProductPerCategory)
+    {
+        <tr>
+            <td>@p.Category</td>
+            <td>@p.ProductName</td>
+            <td>@p.TotalQuantity</td>
+        </tr>
+    }
+</table>
+
+<a asp-action="Index">Back</a>

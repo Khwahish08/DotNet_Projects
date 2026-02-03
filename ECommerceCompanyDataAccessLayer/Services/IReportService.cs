@@ -1,5 +1,6 @@
-﻿using ECommerceCompanyDataAccessLayer.Models;
-using ECommerceCompanyDataAccessLayer.Data;
+﻿using ECommerceCompanyDataAccessLayer.DataTransferObjects;
+using ECommerceCompanyDataAccessLayer.Enums;
+using ECommerceCompanyDataAccessLayer.Models;
 
 namespace ECommerceCompanyDataAccessLayer.Services
 {
@@ -10,8 +11,12 @@ namespace ECommerceCompanyDataAccessLayer.Services
         List<TopCustomerReport> GetTopCustomers();
         decimal GetSalesByDateRange(DateTime start, DateTime end);
 
-        List<Order> GetOrdersSortedByLocation();
-        List<CategorySalesReport> GetOrdersByCategory();
+        decimal GetSalesByCategory(ProductCategory category);
+        decimal GetSalesByProduct(int productId);
+        decimal GetSalesByLocation(string city);
+        public List<CategoryTopProductViewModel> GetTopProductPerCategory();
+        public List<TopProductViewModel> GetTopSellingProducts();
+        public List<PopularProductViewModel> GetMostPopularProducts();
     }
 
 }

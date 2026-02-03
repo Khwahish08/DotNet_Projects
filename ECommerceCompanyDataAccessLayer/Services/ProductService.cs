@@ -1,4 +1,5 @@
 ﻿using ECommerceCompanyDataAccessLayer.Data;
+using ECommerceCompanyDataAccessLayer.Enums;
 using ECommerceCompanyDataAccessLayer.Models;
 
 namespace ECommerceCompanyDataAccessLayer.Services
@@ -42,6 +43,13 @@ namespace ECommerceCompanyDataAccessLayer.Services
                 _context.Products.Remove(product);
                 _context.SaveChanges();
             }
+        }
+
+        public List<ProductCategory> GetAllCategories()
+        {
+            return Enum.GetValues(typeof(ProductCategory))
+                       .Cast<ProductCategory>()
+                       .ToList();
         }
     }
 }

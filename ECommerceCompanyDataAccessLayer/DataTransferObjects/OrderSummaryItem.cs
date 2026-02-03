@@ -1,4 +1,4 @@
-﻿namespace ECommerceCompanyDataAccessLayer.Data
+﻿namespace ECommerceCompanyDataAccessLayer.DataTransferObjects
 {
     public class OrderSummaryItem
     {

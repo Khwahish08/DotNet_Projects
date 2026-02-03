@@ -1,13 +1,22 @@
-﻿using ECommerceCompanyDataAccessLayer.Services;
+﻿using ECommerceCompanyDataAccessLayer.Enums;
+using ECommerceCompanyDataAccessLayer.Services;
+using ECommerceCompanyDataAccessLayer.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 
 public class ReportsController : Controller
 {
     private readonly IReportService _reportService;
+    private readonly IOrderService _orderService;
+    private readonly IProductService _productService;
+    private readonly ICustomerService _customerService; 
 
-    public ReportsController(IReportService reportService)
+    public ReportsController(IReportService reportService, IOrderService orderService, IProductService productService, ICustomerService customerService)
     {
         _reportService = reportService;
+        _orderService = orderService;
+        _productService = productService;
+        _customerService = customerService;
+
     }
 
     private bool IsAdmin()
@@ -35,80 +44,78 @@ public class ReportsController : Controller
         return View();
     }
 
-    public IActionResult TotalSales()
+    public IActionResult Sales(
+    ProductCategory? category,
+    int? productId,
+    string city,
+    DateTime? startDate,
+    DateTime? endDate)
     {
-        var redirect = IsUser();
-        if (redirect != null) return redirect;
+        var model = new SalesDashboardViewModel
+        {
+            TotalSales = _reportService.GetTotalSales(),
+            Categories = _productService.GetAllCategories(),
+            Products = _productService.GetAllProducts(),
+            Cities = _orderService.GetAllOrderCities(),
+            StartDate = startDate,
+            EndDate = endDate
+        };
 
-        if (!IsAdmin()) return Unauthorized();
+        if (category.HasValue)
+        {
+            model.SelectedCategory = category;
+            model.CategorySales = _reportService.GetSalesByCategory(category.Value);
+        }
 
-        var totalSales = _reportService.GetTotalSales();
-        return View(totalSales);
+        if (productId.HasValue)
+        {
+            model.SelectedProduct = productId;
+            model.ProductSales = _reportService.GetSalesByProduct(productId.Value);
+        }
+
+        if (!string.IsNullOrEmpty(city))
+        {
+            model.SelectedCity = city;
+            model.CitySales = _reportService.GetSalesByLocation(city);
+        }
+
+        if (startDate.HasValue && endDate.HasValue)
+        {
+            model.DateRangeSales =
+                _reportService.GetSalesByDateRange(startDate.Value, endDate.Value);
+        }
+
+        return View(model);
     }
 
-    public IActionResult PopularProduct()
+    public IActionResult ProductInsights()
     {
         var redirect = IsUser();
         if (redirect != null) return redirect;
-
         if (!IsAdmin()) return Unauthorized();
 
-        var product = _reportService.GetMostPopularProduct();
-        return View(product);
+        var model = new ProductInsightsViewModel
+        {
+            MostPopularProducts = _reportService.GetMostPopularProducts(),
+            TopSellingProducts = _reportService.GetTopSellingProducts(),
+            TopProductPerCategory = _reportService.GetTopProductPerCategory()
+        };
+
+        return View(model);
     }
 
-    public IActionResult TopCustomers()
+    public IActionResult CustomerInsights()
     {
         var redirect = IsUser();
         if (redirect != null) return redirect;
-
         if (!IsAdmin()) return Unauthorized();
 
-        var customers = _reportService.GetTopCustomers();
-        return View(customers);
-    }
+        var model = new CustomerInsightsViewModel
+        {
+            TopCustomers = _reportService.GetTopCustomers(),
+            CustomersByLocation = _customerService.GetCustomersByLocation()
+        };
 
-    public IActionResult SalesByDate()
-    {
-        var redirect = IsUser();
-        if (redirect != null) return redirect;
-
-        if (!IsAdmin()) return Unauthorized();
-
-        return View();
-    }
-
-    [HttpPost]
-    public IActionResult SalesByDate(DateTime startDate, DateTime endDate)
-    {
-        var redirect = IsUser();
-        if (redirect != null) return redirect;
-
-        if (!IsAdmin()) return Unauthorized();
-
-        var result = _reportService.GetSalesByDateRange(startDate, endDate);
-        return View("SalesByDateResult", result);
-    }
-
-    public IActionResult OrdersByLocation()
-    {
-        var redirect = IsUser();
-        if (redirect != null) return redirect;
-
-        if (!IsAdmin()) return Unauthorized();
-
-        var orders = _reportService.GetOrdersSortedByLocation();
-        return View(orders);
-    }
-
-    public IActionResult OrdersByCategory()
-    {
-        var redirect = IsUser();
-        if (redirect != null) return redirect;
-
-        if (!IsAdmin()) return Unauthorized();
-
-        var report = _reportService.GetOrdersByCategory();
-        return View(report);
+        return View(model);
     }
 }

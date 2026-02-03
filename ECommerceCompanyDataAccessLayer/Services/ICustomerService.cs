@@ -1,4 +1,5 @@
 ﻿using ECommerceCompanyDataAccessLayer.Models;
+using ECommerceCompanyDataAccessLayer.ViewModels;
 
 namespace ECommerceCompanyDataAccessLayer.Services
 {
@@ -6,6 +7,7 @@ namespace ECommerceCompanyDataAccessLayer.Services
     {
         List<Customer> GetAllCustomers();
         Customer GetCustomerById(int id);
+        public List<CustomerLocationViewModel> GetCustomersByLocation();
     }
 
 }

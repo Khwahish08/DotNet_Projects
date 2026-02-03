@@ -1,4 +1,5 @@
 ﻿@using ECommerceCompanyDataAccessLayer.Data
+@using ECommerceCompanyDataAccessLayer.DataTransferObjects
 @model List<OrderSummaryItem>
 
 <h2>Order Summary</h2>
@@ -6,7 +7,7 @@
 @if (ViewBag.Message != null)
 {
     <p style="color:red">@ViewBag.Message</p>
-    <a asp-action="AddItems">Back</a>
+    <a asp-action="OrdersMenuForCustomer">Back</a>
 }
 else
 {
@@ -41,14 +42,13 @@ else
 
     <p><strong>Total:</strong> @ViewBag.Total</p>
 
-    <a asp-action="AddItems" asp-route-orderId="@ViewBag.OrderId">
-        Add More Items
-    </a>
-
-    <br />
-    <br />
-
     <a asp-action="Confirm" asp-route-orderId="@ViewBag.OrderId">
         Confirm Order
     </a>
+
+    <br />
+    <br />
+
+    <a asp-action="OrdersMenuForCustomer">Back</a>
+    
 }

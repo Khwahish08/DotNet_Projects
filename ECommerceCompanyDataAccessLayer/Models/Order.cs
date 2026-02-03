@@ -1,15 +1,30 @@
-﻿using System.Runtime.InteropServices;
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ECommerceCompanyDataAccessLayer.Models
 {
     public class Order
     {
-        public int OrderId {  get; set; }
-        public int CustomerId {  get; set; }
-        public DateTime OrderDate {  get; set; }
-        public string ShippingCity { get; set; }
-        public decimal TotalAmount {  get; set; }
+        [Key]
+        public int OrderId { get; set; }
 
-        public Customer Customer { get; set; }   
+        [Required]
+        [ForeignKey("Customer")] 
+        public int CustomerId { get; set; }
+
+        [Required]
+        public DateTime OrderDate { get; set; }
+
+        [Required]
+        [StringLength(50)]
+        [RegularExpression(@"^[A-Za-z ]+$",
+            ErrorMessage = "City can contain only alphabets and spaces")]
+        public string ShippingCity { get; set; }
+
+        [Required]
+        [Range(0, double.MaxValue, ErrorMessage = "Total amount cannot be less than 0")]
+        public decimal TotalAmount { get; set; }
+
+        public Customer Customer { get; set; }
     }
 }
