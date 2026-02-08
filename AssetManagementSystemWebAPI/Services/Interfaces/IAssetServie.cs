@@ -1,0 +1,26 @@
+﻿using AssetManagementSystemWebAPI.DTOs;
+using AssetManagementSystemWebAPI.Models;
+
+namespace AssetManagementSystemWebAPI.Services.Interfaces
+{
+    public interface IAssetService
+    {
+        Task AddAssetAsync(Asset asset);
+        Task UpdateAssetAsync(UpdateAssetDto dto);
+        Task DeleteAssetAsync(string assetCode);
+        Task<object> SearchAssetsAsync(string keyword);
+
+        Task<object> GetAllAssetsAsync();
+
+
+        Task AssignAssetAsync(int assetId, int userId);
+        Task UnassignAssetAsync(string assetCode);
+
+        Task RequestAssetAsync(string assetCode, int userId);
+        Task AssignAssetByCodeAsync(string assetCode, int userId);
+
+        Task<IEnumerable<Asset>> GetAssetsByUserAsync(int userId);
+        Task<IEnumerable<Asset>> GetAllAssignedAssetsAsync();
+    }
+
+}
