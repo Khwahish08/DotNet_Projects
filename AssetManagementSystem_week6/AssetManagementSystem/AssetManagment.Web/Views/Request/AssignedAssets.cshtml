@@ -1,0 +1,33 @@
+﻿@model IEnumerable<AssetManagement.DTOs.Assets.AssignedAssetDto>
+@{
+    ViewData["Title"] = "Assigned Assets";
+}
+
+<h2>Assigned Assets</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Asset Code</th>
+            <th>Name</th>
+            <th>Assigned To (Email)</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var asset in Model)
+        {
+            <tr>
+                <td>@asset.AssetCode</td>
+                <td>@asset.Name</td>
+                <td>@asset.AssignedToEmail</td>
+                <td>
+                    <form asp-action="Unassign" method="post">
+                        <input type="hidden" name="assetCode" value="@asset.AssetCode" />
+                        <button type="submit" class="btn btn-warning btn-sm">Unassign</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

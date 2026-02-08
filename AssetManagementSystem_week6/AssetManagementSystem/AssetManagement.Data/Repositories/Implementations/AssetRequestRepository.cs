@@ -36,5 +36,20 @@ namespace AssetManagement.Data.Repositories.Implementations
         {
             await _context.SaveChangesAsync();
         }
+
+        public async Task<List<AssetRequest>> GetPendingRequestsAsync()
+        {
+            return await _context.AssetRequests
+                .Where(r => r.Status == RequestStatus.Pending)
+                .Include(r => r.Asset)
+                    .ThenInclude(a => a.Book)
+                .Include(r => r.Asset)
+                    .ThenInclude(a => a.Hardware)
+                .Include(r => r.Asset)
+                    .ThenInclude(a => a.SoftwareLicense)
+                .Include(r => r.User)
+                .ToListAsync();
+        }
+
     }
 }

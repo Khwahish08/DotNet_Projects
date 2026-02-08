@@ -1,9 +1,10 @@
-﻿using System;
+﻿using AssetManagement.Models.Entities;
+using AssetManagement.Models.Enums;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using AssetManagement.Models.Entities;
 
 namespace AssetManagement.Data.Repositories.Interfaces
 {
@@ -23,5 +24,16 @@ namespace AssetManagement.Data.Repositories.Interfaces
         Task<IEnumerable<SoftwareLicense>> GetSoftwareLicensesAsync();
 
         Task SaveChangesAsync();
+        Task AddBookAsync(Book book);
+        Task AddHardwareAsync(Hardware hardware);
+        Task AddSoftwareAsync(SoftwareLicense software);
+        Task<string?> GetLastAssetCodeAsync(AssetType assetType);
+        Task<List<Asset>> GetAllAssetsWithDetailsAsync();
+
+        Task<Book?> GetBookByAssetIdAsync(int assetId);
+        Task<Asset?> GetBookAssetByCodeAsync(string assetCode);
+        Task<Asset?> GetHardwareAssetByCodeAsync(string assetCode);
+        Task<Asset?> GetSoftwareAssetByCodeAsync(string assetCode);
+
     }
 }

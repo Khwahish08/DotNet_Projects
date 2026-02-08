@@ -9,5 +9,8 @@ namespace AssetManagement.DTOs.Requests
     public class AssetRequestDto
     {
         public string AssetCode { get; set; }
+        public string AssetName { get; set; }
+        public string UserEmail { get; set; }
     }
+
 }

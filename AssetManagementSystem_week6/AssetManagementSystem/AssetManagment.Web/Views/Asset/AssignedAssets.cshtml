@@ -1,0 +1,25 @@
+﻿@model IEnumerable<AssignedAssetDto>
+
+<table class="table">
+    <tr>
+        <th>Code</th>
+        <th>Name</th>
+        <th>Assigned To</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var a in Model)
+    {
+        <tr>
+            <td>@a.AssetCode</td>
+            <td>@a.Name</td>
+            <td>@a.AssignedToEmail</td>
+            <td>
+                <form asp-action="Unassign" method="post">
+                    <input type="hidden" name="assetCode" value="@a.AssetCode" />
+                    <button class="btn btn-danger">Unassign</button>
+                </form>
+            </td>
+        </tr>
+    }
+</table>

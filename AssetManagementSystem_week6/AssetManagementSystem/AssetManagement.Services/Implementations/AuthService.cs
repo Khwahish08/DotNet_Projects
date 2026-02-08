@@ -28,7 +28,8 @@ namespace AssetManagement.Services
             var user = new User
             {
                 Email = dto.Email,
-                Password = dto.Password, 
+                Password = dto.Password,
+                FullName = dto.FullName,
                 Role = UserRole.Employee
             };
 

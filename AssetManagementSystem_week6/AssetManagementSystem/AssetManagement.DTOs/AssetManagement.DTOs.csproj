@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\AssetManagement.Models\AssetManagement.Models.csproj" />
+  </ItemGroup>
+
 </Project>

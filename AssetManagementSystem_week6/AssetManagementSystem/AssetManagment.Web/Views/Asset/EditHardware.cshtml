@@ -1,0 +1,32 @@
+﻿@model AssetManagement.DTOs.Assets.UpdateHardwareDto
+
+@{
+    ViewData["Title"] = "Edit Hardware";
+}
+
+<h2>Edit Hardware</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" name="code" value="@ViewData["AssetCode"]" />
+
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Manufacturer" class="form-label"></label>
+        <input asp-for="Manufacturer" class="form-control" />
+        <span asp-validation-for="Manufacturer" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="WarrantyYears" class="form-label"></label>
+        <input asp-for="WarrantyYears" type="date" class="form-control" />
+        <span asp-validation-for="WarrantyYears" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

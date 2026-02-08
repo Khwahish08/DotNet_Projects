@@ -25,6 +25,7 @@ namespace AssetManagement.Data.Seeding
             {
                 _context.Users.Add(new User
                 {
+                    FullName = "System Admin",
                     Email = "admin@company.com",
                     Password = "Admin@123", 
                     Role = UserRole.Admin

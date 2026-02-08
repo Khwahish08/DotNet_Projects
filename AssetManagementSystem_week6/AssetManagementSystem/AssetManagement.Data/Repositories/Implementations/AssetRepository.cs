@@ -87,5 +87,56 @@ namespace AssetManagement.Data.Repositories.Implementations
             _context.SoftwareLicenses.Add(software);
         }
 
+        public async Task<string?> GetLastAssetCodeAsync(AssetType assetType)
+        {
+            return await _context.Assets
+                .Where(a => a.AssetType == assetType)
+                .OrderByDescending(a => a.AssetId)
+                .Select(a => a.AssetCode)
+                .FirstOrDefaultAsync();
+        }
+
+        public async Task<List<Asset>> GetAllAssetsWithDetailsAsync()
+        {
+            return await _context.Assets
+                .Include(a => a.Book)
+                .Include(a => a.Hardware)
+                .Include(a => a.SoftwareLicense)
+                .ToListAsync();
+        }
+
+        public async Task<Book?> GetBookByAssetIdAsync(int assetId)
+        {
+            return await _context.Books
+                .FirstOrDefaultAsync(b => b.AssetId == assetId);
+        }
+
+        public async Task<Asset?> GetBookAssetByCodeAsync(string assetCode)
+        {
+            return await _context.Assets
+                .Include(a => a.Book)
+                .FirstOrDefaultAsync(a =>
+                    a.AssetCode == assetCode &&
+                    a.AssetType == AssetType.Book);
+        }
+
+        public async Task<Asset?> GetHardwareAssetByCodeAsync(string assetCode)
+        {
+            return await _context.Assets
+                .Include(a => a.Hardware)
+                .FirstOrDefaultAsync(a =>
+                    a.AssetCode == assetCode &&
+                    a.AssetType == AssetType.Hardware);
+        }
+
+        public async Task<Asset?> GetSoftwareAssetByCodeAsync(string assetCode)
+        {
+            return await _context.Assets
+                .Include(a => a.SoftwareLicense)
+                .FirstOrDefaultAsync(a =>
+                    a.AssetCode == assetCode &&
+                    a.AssetType == AssetType.SoftwareLicense);
+        }
+
     }
 }

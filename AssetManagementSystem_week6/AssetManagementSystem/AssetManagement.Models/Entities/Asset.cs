@@ -22,5 +22,9 @@ namespace AssetManagement.Models.Entities
         public int? AssignedToUserId { get; set; }
 
         public User? AssignedToUser { get; set; }
+
+        public Book? Book { get; set; }
+        public Hardware? Hardware { get; set; }
+        public SoftwareLicense? SoftwareLicense { get; set; }
     }
 }

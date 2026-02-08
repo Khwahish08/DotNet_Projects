@@ -1,0 +1,25 @@
+﻿@model AssetManagement.DTOs.Assets.UpdateBookDto
+@{
+    ViewData["Title"] = "Edit Book";
+}
+
+<h2>Edit Book</h2>
+
+<form asp-action="EditBook" asp-route-assetCode="@ViewBag.AssetCode" method="post">
+    <div class="mb-3">
+        <label>Name</label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Author</label>
+        <input asp-for="Author" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Publish Date</label>
+        <input asp-for="PublishDate" type="date" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">Update</button>
+</form>

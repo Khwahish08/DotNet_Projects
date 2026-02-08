@@ -9,7 +9,7 @@ namespace AssetManagement.DTOs.Assets
 {
     public class AssignAssetDto
     {
-        [Required]
-        public string AssetCode { get; set; }
+        public string AssetCode { get; set; } = null!;
+        public string UserEmail { get; set; } = null!;
     }
 }
