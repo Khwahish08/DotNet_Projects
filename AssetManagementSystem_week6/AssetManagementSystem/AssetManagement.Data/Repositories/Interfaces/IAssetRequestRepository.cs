@@ -16,5 +16,6 @@ namespace AssetManagement.Data.Repositories.Interfaces
 
         Task<AssetRequest> GetByIdAsync(int requestId, bool includeAsset = false);
         Task UpdateAsync(AssetRequest request);
+        Task<IEnumerable<AssetRequest>> GetRequestsByUserAsync(int userId);
     }
 }

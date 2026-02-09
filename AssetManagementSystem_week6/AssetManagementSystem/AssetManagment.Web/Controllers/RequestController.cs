@@ -1,5 +1,6 @@
 ﻿using AssetManagement.DTOs.Assets;
 using AssetManagement.DTOs.Requests;
+using AssetManagment.Web.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Net.Http.Headers;
@@ -10,92 +11,115 @@ namespace AssetManagement.Controllers
 {
     public class RequestController : Controller
     {
-        private readonly IHttpClientFactory _clientFactory;
-        private readonly HttpClient _httpClient;
+        private readonly IAssetApiService _assetApiService;
+        private readonly IRequestApiService _requestApiService;
 
-        public RequestController(IHttpClientFactory clientFactory)
+        public RequestController(IAssetApiService assetApiService, IRequestApiService requestApiService)
         {
-            _clientFactory = clientFactory;
-            _httpClient = _clientFactory.CreateClient("AssetAPI");
-            _httpClient.BaseAddress = new Uri("https://localhost:5001/api/");
-            _httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+            _assetApiService = assetApiService;
+            _requestApiService = requestApiService;
         }
 
-        private void SetToken()
-        {
-            var token = HttpContext.Session.GetString("JWT");
-            if (!string.IsNullOrEmpty(token))
-                _httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
-        }
-
-        // Admin: View all pending requests
-        public async Task<IActionResult> Index()
-        {
-            SetToken();
-            var response = await _httpClient.GetAsync("assets/requests");
-
-            if (!response.IsSuccessStatusCode)
-                return View("Error");
-
-            var json = await response.Content.ReadAsStringAsync();
-            var requests = JsonSerializer.Deserialize<List<AssetRequestDto>>(json, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
-
-            return View(requests);
-        }
-
-        // Admin: Assign asset for a pending request
         [HttpPost]
-        public async Task<IActionResult> Assign(string assetCode, int userId)
+        public async Task<IActionResult> RequestAsset(string assetCode)
         {
-            SetToken();
-            var dto = new AssignAssetDto
+            var jwtToken = HttpContext.Session.GetString("JWToken");
+            if (string.IsNullOrEmpty(jwtToken))
+                return RedirectToAction("Login", "Account");
+
+            var dto = new CreateAssetRequestDto { AssetCode = assetCode };
+
+            try
             {
-                AssetCode = assetCode,
-                UserId = userId
-            };
+                await _requestApiService.RequestAssetAsync(dto, jwtToken);
+                TempData["Success"] = "Asset request submitted successfully!";
+            }
+            catch (Exception exception)
+            {
+                TempData["Error"] = "Request failed: " + exception.Message;
+            }
 
-            var content = new StringContent(JsonSerializer.Serialize(dto), Encoding.UTF8, "application/json");
-            var response = await _httpClient.PutAsync("assets/assign", content);
-
-            if (!response.IsSuccessStatusCode)
-                TempData["Error"] = await response.Content.ReadAsStringAsync();
-            else
-                TempData["Success"] = "Asset assigned successfully!";
-
-            return RedirectToAction("Index");
+            return RedirectToAction("AvailableAssets","Asset");
         }
 
-        // Admin: View all assigned assets
-        public async Task<IActionResult> AssignedAssets()
+        public async Task<IActionResult> PendingRequests()
         {
-            SetToken();
-            var response = await _httpClient.GetAsync("assets/assigned");
+            var jwtToken = HttpContext.Session.GetString("JWToken");
+            if (string.IsNullOrEmpty(jwtToken))
+                return RedirectToAction("Login", "Account");
 
-            if (!response.IsSuccessStatusCode)
-                return View("Error");
-
-            var json = await response.Content.ReadAsStringAsync();
-            var assignedAssets = JsonSerializer.Deserialize<List<AssignedAssetDto>>(json, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
-
-            return View(assignedAssets);
+            try
+            {
+                var pendingRequests = await _requestApiService.GetPendingRequestsAsync(jwtToken);
+                return View(pendingRequests);
+            }
+            catch (Exception ex)
+            {
+                TempData["Error"] = "Failed to load pending requests: " + ex.Message;
+                return View(new List<AssetRequestDto>());
+            }
         }
 
-        // Admin: Unassign asset
         [HttpPost]
-        public async Task<IActionResult> Unassign(string assetCode)
+        public async Task<IActionResult> ApproveRequest(int requestId)
         {
-            SetToken();
-            var dto = new UnassignAssetDto { AssetCode = assetCode };
-            var content = new StringContent(JsonSerializer.Serialize(dto), Encoding.UTF8, "application/json");
+            var jwtToken = HttpContext.Session.GetString("JWToken");
+            if (string.IsNullOrEmpty(jwtToken))
+                return RedirectToAction("Login", "Account");
 
-            var response = await _httpClient.PutAsync("assets/unassign", content);
+            try
+            {
+                await _requestApiService.ApproveRequestAsync(requestId, jwtToken);
+                TempData["Success"] = "Request approved successfully!";
+            }
+            catch (Exception ex)
+            {
+                TempData["Error"] = "Failed to approve request: " + ex.Message;
+            }
 
-            if (!response.IsSuccessStatusCode)
-                TempData["Error"] = await response.Content.ReadAsStringAsync();
-            else
-                TempData["Success"] = "Asset unassigned successfully!";
-
-            return RedirectToAction("AssignedAssets");
+            return RedirectToAction("PendingRequests");
         }
+
+        [HttpPost]
+        public async Task<IActionResult> RejectRequest(int requestId)
+        {
+            var jwtToken = HttpContext.Session.GetString("JWToken");
+            if (string.IsNullOrEmpty(jwtToken))
+                return RedirectToAction("Login", "Account");
+
+            try
+            {
+                await _requestApiService.RejectRequestAsync(requestId, jwtToken);
+                TempData["Success"] = "Request rejected successfully!";
+            }
+            catch (Exception ex)
+            {
+                TempData["Error"] = "Failed to reject request: " + ex.Message;
+            }
+
+            return RedirectToAction("PendingRequests");
+        }
+
+        public async Task<IActionResult> MyRequests()
+        {
+            var jwtToken = HttpContext.Session.GetString("JWToken");
+
+            if (string.IsNullOrEmpty(jwtToken))
+                return RedirectToAction("Login", "Account");
+
+            try
+            {
+                var myRequests = await _requestApiService.GetMyRequestsAsync(jwtToken);
+
+                return View(myRequests);
+            }
+            catch (HttpRequestException ex)
+            {
+                TempData["Error"] = "Failed to load your requests: " + ex.Message;
+                return View(new List<AssetRequestDto>());
+            }
+        }
+
+
     }
 }

@@ -1,25 +1,39 @@
 ﻿@model IEnumerable<AssignedAssetDto>
 
-<table class="table">
-    <tr>
-        <th>Code</th>
-        <th>Name</th>
-        <th>Assigned To</th>
-        <th>Action</th>
-    </tr>
+@{
+    ViewData["Title"] = "Assigned Assets";
+}
 
-    @foreach (var a in Model)
-    {
+<h2>Assigned Assets</h2>
+
+@if (TempData["Error"] != null)
+{
+    <p style="color: red">@TempData["Error"]</p>
+}
+
+<table class="table table-bordered table-striped" border="1">
+    <thead>
         <tr>
-            <td>@a.AssetCode</td>
-            <td>@a.Name</td>
-            <td>@a.AssignedToEmail</td>
-            <td>
-                <form asp-action="Unassign" method="post">
-                    <input type="hidden" name="assetCode" value="@a.AssetCode" />
-                    <button class="btn btn-danger">Unassign</button>
-                </form>
-            </td>
+            <th>Asset Code</th>
+            <th>Asset Name</th>
+            <th>Assigned To (Email)</th>
+            <th>Action</th>
         </tr>
-    }
+    </thead>
+    <tbody>
+        @foreach (var asset in Model)
+        {
+            <tr>
+                <td>@asset.AssetCode</td>
+                <td>@asset.Name</td>
+                <td>@asset.AssignedToEmail</td>
+                <td>
+                <form asp-action="UnassignAsset" method="post">
+                    <input type="hidden" name="assetCode" value="@asset.AssetCode" />
+                    <button type="submit" class="btn btn-warning btn-sm">Unassign</button>
+                </form>
+                </td>
+            </tr>
+        }
+    </tbody>
 </table>

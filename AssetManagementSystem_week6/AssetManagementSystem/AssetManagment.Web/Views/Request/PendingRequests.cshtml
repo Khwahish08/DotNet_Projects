@@ -1,0 +1,61 @@
+﻿@model List<AssetManagement.DTOs.Requests.AssetRequestDto>
+
+<h2>Pending Asset Requests</h2>
+
+@if (TempData["Success"] != null)
+{
+    <p style="color: green">@TempData["Success"]</p>
+}
+@if (TempData["Error"] != null)
+{
+    <p style="color: red">@TempData["Error"]</p>
+}
+
+@if (!Model.Any())
+{
+    <p class="text-center">No pending requests</p>
+}
+else
+{
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Asset Code</th>
+            <th>Asset Name</th>
+            <th>User Email</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="4" class="text-center">No pending requests</td>
+            </tr>
+        }
+        else
+        {
+            @foreach (var req in Model)
+            {
+                <tr>
+                    <td>@req.AssetCode</td>
+                    <td>@req.AssetName</td>
+                    <td>@req.UserEmail</td>
+                    <td>
+                        <div class="d-flex gap-2">
+                            <form asp-action="ApproveRequest" asp-controller="Request" method="post">
+                                <input type="hidden" name="requestId" value="@req.RequestId" />
+                                <button type="submit" class="btn btn-success btn-sm">Approve</button>
+                            </form>
+                            <form asp-action="RejectRequest" asp-controller="Request" method="post">
+                                <input type="hidden" name="requestId" value="@req.RequestId" />
+                                <button type="submit" class="btn btn-danger btn-sm">Reject</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+}

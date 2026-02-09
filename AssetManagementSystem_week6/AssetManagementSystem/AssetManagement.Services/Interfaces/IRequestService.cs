@@ -13,5 +13,6 @@ namespace AssetManagement.Services.Interfaces
         Task<List<AssetRequestDto>> GetPendingRequestsAsync();
         Task ApproveRequestAsync(int requestId);
         Task RejectRequestAsync(int requestId);
+        Task<IEnumerable<AssetRequestDto>> GetRequestsByUserAsync(int userId);
     }
 }

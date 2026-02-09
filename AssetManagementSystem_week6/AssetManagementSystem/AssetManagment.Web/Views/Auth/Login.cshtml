@@ -1,5 +1,10 @@
 ﻿@model AssetManagment.Web.ViewModels.LoginViewModel
 
+@if (TempData["Message"] != null)
+{
+    <p style="color: green">@TempData["Message"]</p>
+}
+
 <h2>Login</h2>
 
 <form asp-action="Login" method="post">
@@ -18,3 +23,6 @@
     <br /><br />
     <button type="submit">Login</button>
 </form>
+<br />
+
+New User?<a asp-action="signup">Signup</a>

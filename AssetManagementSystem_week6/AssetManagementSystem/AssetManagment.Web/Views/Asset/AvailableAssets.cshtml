@@ -1,0 +1,39 @@
+﻿@model List<AssetManagement.DTOs.Assets.AssetResponseDto>
+
+<h2>Available Assets</h2>
+
+@if (TempData["Success"] != null)
+{
+    <p style="color: green">@TempData["Success"]</p>
+}
+else if (TempData["Error"] != null)
+{
+    <p style="color: red">@TempData["Error"]</p>
+}
+
+<table class="table table-bordered" border="1">
+    <thead>
+        <tr>
+            <th>Asset Code</th>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var asset in Model)
+        {
+            <tr>
+                <td>@asset.AssetCode</td>
+                <td>@asset.Name</td>
+                <td>@asset.AssetType</td>
+                <td>
+                    <form asp-action="RequestAsset" asp-controller="Request" method="post">
+                        <input type="hidden" name="assetCode" value="@asset.AssetCode" />
+                        <button type="submit" class="btn btn-primary">Request</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

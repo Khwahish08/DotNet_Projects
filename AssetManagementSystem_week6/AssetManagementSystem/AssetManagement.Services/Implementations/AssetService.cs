@@ -303,17 +303,17 @@ namespace AssetManagement.Services.Implementations
 
                 Name = a.AssetType switch
                 {
-                    AssetType.Book => a.Book!.Name,
-                    AssetType.Hardware => a.Hardware!.Name,
-                    AssetType.SoftwareLicense => a.SoftwareLicense!.Name,
-                    _ => string.Empty
+                    AssetType.Book => a.Book?.Name ?? "(No Name)",
+                    AssetType.Hardware => a.Hardware?.Name ?? "(No Name)",
+                    AssetType.SoftwareLicense => a.SoftwareLicense?.Name ?? "(No Name)",
+                    _ => "(Unknown)"
                 },
 
-                AssignedToEmail = a.AssignedToUser!.Email
+                AssignedToEmail = a.AssignedToUser?.Email ?? "(Unassigned)"
             }).ToList();
         }
 
-        // In AssetService
+
         public async Task<List<AssetResponseDto>> GetAssetsForUserAsync(string role)
         {
             var assets = role == "Admin"

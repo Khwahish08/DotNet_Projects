@@ -40,10 +40,16 @@ namespace AssetManagement.Data.Repositories.Implementations
         }
 
         public async Task<IEnumerable<Asset>> GetAllAssignedAsync()
-            => await _context.Assets
+        {
+            return await _context.Assets
                 .Where(a => a.IsAssigned)
-                .Include(a => a.AssignedToUser)
+                .Include(a => a.AssignedToUser) 
+                .Include(a => a.Book)           
+                .Include(a => a.Hardware)       
+                .Include(a => a.SoftwareLicense)
                 .ToListAsync();
+        }
+
 
         public async Task<IEnumerable<Asset>> GetByUserIdAsync(int userId)
         {

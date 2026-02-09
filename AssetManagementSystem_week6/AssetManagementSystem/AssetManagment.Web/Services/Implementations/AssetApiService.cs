@@ -6,6 +6,8 @@ using Newtonsoft.Json.Linq;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
+using System.Text;
+using System.Text.Json;
 
 namespace AssetManagment.Web.Services.Implementations
 {
@@ -198,6 +200,58 @@ namespace AssetManagment.Web.Services.Implementations
 
             var response = await _httpClient.SendAsync(request);
             return response.IsSuccessStatusCode;
+        }
+
+        public async Task<List<AssetResponseDto>> GetAvailableAssetsAsync(string jwtToken)
+        {
+            using var request = new HttpRequestMessage(HttpMethod.Get, $"{_baseUrl}/assets/available");
+            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", jwtToken);
+
+            var response = await _httpClient.SendAsync(request);
+
+            if (!response.IsSuccessStatusCode)
+                return new List<AssetResponseDto>();
+
+            return await response.Content.ReadFromJsonAsync<List<AssetResponseDto>>() ?? new List<AssetResponseDto>();
+        }
+
+        public async Task<List<AssignedAssetDto>> GetAssignedAssetsForAdminAsync(string jwtToken)
+        {
+            using var request = new HttpRequestMessage(HttpMethod.Get, $"{_baseUrl}/assets/assigned");
+            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", jwtToken);
+
+            using var response = await _httpClient.SendAsync(request);
+
+            if (!response.IsSuccessStatusCode)
+            {
+                var content = await response.Content.ReadAsStringAsync();
+                throw new HttpRequestException($"API call failed: {content}");
+            }
+
+            var json = await response.Content.ReadAsStringAsync();
+            var assets = JsonSerializer.Deserialize<List<AssignedAssetDto>>(json, new JsonSerializerOptions
+            {
+                PropertyNameCaseInsensitive = true
+            });
+
+            return assets ?? new List<AssignedAssetDto>();
+        }
+
+        public async Task<bool> UnassignAssetAsync(UnassignAssetDto dto, string jwtToken)
+        {
+            using var request = new HttpRequestMessage(HttpMethod.Put, $"{_baseUrl}/assets/unassign");
+            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", jwtToken);
+            request.Content = new StringContent(JsonSerializer.Serialize(dto), Encoding.UTF8, "application/json");
+
+            using var response = await _httpClient.SendAsync(request);
+
+            if (!response.IsSuccessStatusCode)
+            {
+                var content = await response.Content.ReadAsStringAsync();
+                throw new HttpRequestException($"API call failed: {response.StatusCode} - {content}");
+            }
+
+            return true;
         }
 
     }

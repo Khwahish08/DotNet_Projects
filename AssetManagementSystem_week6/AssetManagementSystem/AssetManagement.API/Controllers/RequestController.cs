@@ -32,7 +32,7 @@ namespace AssetManagement.API.Controllers
         [HttpGet("my-requests")]
         public async Task<IActionResult> GetMyRequests()
         {
-            var requests = await _assetService.GetAssetsByUserAsync(GetUserId());
+            var requests = await _requestService.GetRequestsByUserAsync(GetUserId());
             return Ok(requests);
         }
 

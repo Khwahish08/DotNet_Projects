@@ -1,16 +1,16 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using AssetManagement.Models.Enums;
 
 namespace AssetManagement.DTOs.Requests
 {
     public class AssetRequestDto
     {
-        public string AssetCode { get; set; }
-        public string AssetName { get; set; }
-        public string UserEmail { get; set; }
+        public int RequestId { get; set; }
+        public string AssetCode { get; set; } = string.Empty;
+        public string AssetName { get; set; } = string.Empty;
+        public AssetType AssetType { get; set; }
+        public bool Assigned { get; set; }
+        public string? AssignedToUserName { get; set; }
+        public string UserEmail { get; set; } = string.Empty;
+        public RequestStatus RequestStatus { get; set; }
     }
-
 }

@@ -67,7 +67,6 @@ namespace AssetManagement.API.Controllers
             return Ok("Asset assigned successfully");
         }
 
-        // Unassign asset (Admin)
         [Authorize(Roles = "Admin")]
         [HttpPut("unassign")]
         public async Task<IActionResult> UnassignAsset([FromBody] UnassignAssetDto dto)
@@ -76,7 +75,6 @@ namespace AssetManagement.API.Controllers
             return Ok("Asset unassigned successfully");
         }
 
-        // Update Book (Admin)
         [Authorize(Roles = "Admin")]
         [HttpPut("book/{assetCode}")]
         public async Task<IActionResult> UpdateBook(string assetCode, [FromBody] UpdateBookDto dto)
@@ -149,6 +147,22 @@ namespace AssetManagement.API.Controllers
                 return NotFound();
 
             return Ok(software);
+        }
+
+        [AllowAnonymous] 
+        [HttpGet("available")]
+        public async Task<IActionResult> GetAvailableAssets()
+        {
+            var assets = await _assetService.GetAssetsForUserAsync("Employee"); 
+            return Ok(assets);
+        }
+
+        [Authorize(Roles = "Admin")]
+        [HttpGet("assigned")]
+        public async Task<IActionResult> GetAssignedAssets()
+        {
+                var assignedAssets = await _assetService.GetAssignedAssetsForAdminAsync();
+                return Ok(assignedAssets);
         }
 
     }

@@ -42,21 +42,23 @@ namespace AssetManagement.Services.Implementations
             {
                 var requests = await _requestRepo.GetPendingRequestsAsync();
 
-                return requests.Select(r => new AssetRequestDto
+            return requests.Select(r => new AssetRequestDto
+            {
+                RequestId = r.AssetRequestId,                 
+                AssetCode = r.Asset.AssetCode,
+                AssetName = r.Asset.AssetType switch
                 {
-                    AssetCode = r.Asset.AssetCode,
-                    AssetName = r.Asset.AssetType switch
-                    {
-                        AssetType.Book => r.Asset.Book!.Name,
-                        AssetType.Hardware => r.Asset.Hardware!.Name,
-                        AssetType.SoftwareLicense => r.Asset.SoftwareLicense!.Name,
-                        _ => string.Empty
-                    },
-                    UserEmail = r.User.Email
-                }).ToList();
-            }
+                    AssetType.Book => r.Asset.Book!.Name,
+                    AssetType.Hardware => r.Asset.Hardware!.Name,
+                    AssetType.SoftwareLicense => r.Asset.SoftwareLicense!.Name,
+                    _ => string.Empty
+                },
+                UserEmail = r.User.Email
+            }).ToList();
 
-            public async Task ApproveRequestAsync(int requestId)
+        }
+
+        public async Task ApproveRequestAsync(int requestId)
             {
                 var request = await _requestRepo.GetByIdAsync(requestId, includeAsset: true);
 
@@ -71,7 +73,6 @@ namespace AssetManagement.Services.Implementations
 
                 request.Status = RequestStatus.Approved;
 
-                // Use AssetService to assign
                 await _assetService.AssignAssetByCodeAsync(request.Asset.AssetCode, request.UserId);
 
                 await _requestRepo.UpdateAsync(request);
@@ -90,6 +91,29 @@ namespace AssetManagement.Services.Implementations
                 request.Status = RequestStatus.Rejected;
                 await _requestRepo.UpdateAsync(request);
             }
+
+        public async Task<IEnumerable<AssetRequestDto>> GetRequestsByUserAsync(int userId)
+        {
+            var requests = await _requestRepo.GetRequestsByUserAsync(userId);
+
+            return requests.Select(r => new AssetRequestDto
+            {
+                RequestId = r.AssetRequestId,
+                AssetCode = r.Asset.AssetCode,
+                AssetType = r.Asset.AssetType,
+                Assigned = r.Asset.IsAssigned,
+                AssignedToUserName = r.Asset.AssignedToUser?.FullName,
+                AssetName = r.Asset.AssetType switch
+                {
+                    AssetType.Book => r.Asset.Book?.Name,
+                    AssetType.Hardware => r.Asset.Hardware?.Name,
+                    AssetType.SoftwareLicense => r.Asset.SoftwareLicense?.Name,
+                    _ => null
+                },
+                RequestStatus = r.Status,
+                UserEmail = r.User.Email
+            });
         }
+    }
 
 }

@@ -16,5 +16,8 @@ namespace AssetManagment.Web.Services.Interfaces
         Task<UpdateHardwareDto?> GetHardwareForEditAsync(string assetCode, string jwtToken);
         Task<UpdateBookDto?> GetBookForEditAsync(string assetCode, string jwtToken);
         Task<bool> DeleteAssetAsync(string assetCode, string jwtToken);
+        Task<List<AssetResponseDto>> GetAvailableAssetsAsync(string jwtToken);
+        Task<List<AssignedAssetDto>> GetAssignedAssetsForAdminAsync(string jwtToken);
+        Task<bool> UnassignAssetAsync(UnassignAssetDto dto, string jwtToken);
     }
 }

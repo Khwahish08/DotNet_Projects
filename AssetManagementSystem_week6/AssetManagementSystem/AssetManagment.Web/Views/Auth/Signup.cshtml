@@ -24,6 +24,8 @@
     <button type="submit">Signup</button>
 </form>
 
+<a asp-action="login">Back to login</a>
+
 @if (TempData["Success"] != null)
 {
     <p style="color: green">@TempData["Success"]</p>

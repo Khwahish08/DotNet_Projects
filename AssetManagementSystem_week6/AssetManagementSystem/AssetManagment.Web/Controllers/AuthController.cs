@@ -33,7 +33,7 @@ public class AuthController : Controller
             return View(model);
         }
 
-        TempData["Success"] = "Signup successful. Please login.";
+        TempData["Message"] = "Signup successful. Please login.";
         return RedirectToAction("Login");
     }
 

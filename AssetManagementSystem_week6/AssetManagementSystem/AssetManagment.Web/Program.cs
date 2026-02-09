@@ -1,5 +1,6 @@
 using AssetManagment.Web.Services.Implementations;
 using AssetManagment.Web.Services.Interfaces;
+using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,6 +20,7 @@ builder.Services.AddSession(options =>
 
 builder.Services.AddScoped<IAssetApiService, AssetApiService>();
 builder.Services.AddScoped<IAuthApiService, AuthApiService>();
+builder.Services.AddScoped<IRequestApiService, RequestApiService>();
 
 var app = builder.Build();
 

@@ -1,5 +1,6 @@
 ﻿using AssetManagement.DTOs.Assets;
 using AssetManagement.DTOs.Requests;
+using AssetManagment.Web.Services.Implementations;
 using AssetManagment.Web.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -286,6 +287,65 @@ namespace AssetManagement.Controllers
                 default:
                     return BadRequest();
             }
+        }
+
+        public async Task<IActionResult> AvailableAssets()
+        {
+            var jwtToken = HttpContext.Session.GetString("JWToken");
+            if (string.IsNullOrEmpty(jwtToken))
+                return RedirectToAction("Login", "Account");
+
+            var assets = await _assetApiService.GetAvailableAssetsAsync(jwtToken);
+            return View(assets);
+        }
+
+        public async Task<IActionResult> AssignedAssets()
+        {
+            var jwtToken = HttpContext.Session.GetString("JWToken");
+
+            if (string.IsNullOrEmpty(jwtToken))
+                return RedirectToAction("Login", "Account");
+
+            try
+            {
+                var assignedAssets = await _assetApiService.GetAssignedAssetsForAdminAsync(jwtToken);
+                return View(assignedAssets);
+            }
+            catch (HttpRequestException ex)
+            {
+                TempData["Error"] = "Failed to load assigned assets: " + ex.Message;
+                return View(new List<AssignedAssetDto>());
+            }
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> UnassignAsset(string assetCode)
+        {
+            var jwtToken = HttpContext.Session.GetString("JWToken");
+
+            if (string.IsNullOrEmpty(jwtToken))
+                return RedirectToAction("Login", "Account");
+
+            try
+            {
+                var dto = new UnassignAssetDto { AssetCode = assetCode };
+                var success = await _assetApiService.UnassignAssetAsync(dto, jwtToken);
+
+                if (!success)
+                {
+                    TempData["Error"] = "Failed to unassign asset.";
+                }
+                else
+                {
+                    TempData["Success"] = $"Asset {assetCode} has been unassigned successfully.";
+                }
+            }
+            catch (HttpRequestException ex)
+            {
+                TempData["Error"] = "API call failed: " + ex.Message;
+            }
+
+            return RedirectToAction("AssignedAssets"); 
         }
 
     }

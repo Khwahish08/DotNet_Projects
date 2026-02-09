@@ -66,5 +66,24 @@ namespace AssetManagement.Data.Repositories.Implementations
             _context.AssetRequests.Update(request);
             await _context.SaveChangesAsync();
         }
+
+        public async Task<IEnumerable<AssetRequest>> GetRequestsByUserAsync(int userId)
+        {
+            return await _context.AssetRequests
+                .Where(r => r.UserId == userId)
+                .Include(r => r.Asset)
+                    .ThenInclude(a => a.Book)
+                .Include(r => r.Asset)
+                    .ThenInclude(a => a.Hardware)
+                .Include(r => r.Asset)
+                    .ThenInclude(a => a.SoftwareLicense)
+                .Include(r => r.User)
+                .Include(r => r.Asset.AssignedToUser)
+                .ToListAsync();
+        }
+
     }
+
+
 }
+
