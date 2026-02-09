@@ -1,26 +1,30 @@
-﻿@model SignupDto
+﻿@model AssetManagment.Web.ViewModels.SignupViewModel
 
-<h2>Sign Up</h2>
+<h2>Signup</h2>
 
 <form asp-action="Signup" method="post">
     <div>
-        <input asp-for="FullName" placeholder="Full Name" />
-        <span asp-validation-for="FullName"></span>
-    </div>
-
-    <div>
-        <input asp-for="Email" placeholder="Email" />
+        <label>Email</label>
+        <input asp-for="Email" />
         <span asp-validation-for="Email"></span>
     </div>
 
     <div>
-        <input asp-for="Password" type="password" placeholder="Password" />
+        <label>Password</label>
+        <input asp-for="Password" type="password" />
         <span asp-validation-for="Password"></span>
     </div>
 
-    <button type="submit">Sign Up</button>
+    <div>
+        <label>Full Name</label>
+        <input asp-for="FullName" />
+        <span asp-validation-for="FullName"></span>
+    </div>
+
+    <button type="submit">Signup</button>
 </form>
 
-<span asp-validation-summary="All"></span>
-
-<a asp-action="Login">Already have an account? Login</a>
+@if (TempData["Success"] != null)
+{
+    <p style="color: green">@TempData["Success"]</p>
+}

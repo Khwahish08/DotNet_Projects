@@ -1,32 +1,40 @@
 ﻿@model AssetManagement.DTOs.Assets.UpdateHardwareDto
 
 @{
-    ViewData["Title"] = "Edit Hardware";
+    ViewData["Title"] = "EditHardware";
 }
 
-<h2>Edit Hardware</h2>
+<h1>EditHardware</h1>
 
-<form asp-action="Edit" method="post">
-    <input type="hidden" name="code" value="@ViewData["AssetCode"]" />
-
-    <div class="mb-3">
-        <label asp-for="Name" class="form-label"></label>
-        <input asp-for="Name" class="form-control" />
-        <span asp-validation-for="Name" class="text-danger"></span>
+<h4>UpdateHardwareDto</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="EditHardware">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Manufacturer" class="control-label"></label>
+                <input asp-for="Manufacturer" class="form-control" />
+                <span asp-validation-for="Manufacturer" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="WarrantyYears" class="control-label"></label>
+                <input asp-for="WarrantyYears" class="form-control" />
+                <span asp-validation-for="WarrantyYears" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
     </div>
+</div>
 
-    <div class="mb-3">
-        <label asp-for="Manufacturer" class="form-label"></label>
-        <input asp-for="Manufacturer" class="form-control" />
-        <span asp-validation-for="Manufacturer" class="text-danger"></span>
-    </div>
+<div>
+    <a asp-action="ViewAssets">Back to List</a>
+</div>
 
-    <div class="mb-3">
-        <label asp-for="WarrantyYears" class="form-label"></label>
-        <input asp-for="WarrantyYears" type="date" class="form-control" />
-        <span asp-validation-for="WarrantyYears" class="text-danger"></span>
-    </div>
-
-    <button type="submit" class="btn btn-primary">Save Changes</button>
-    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
-</form>

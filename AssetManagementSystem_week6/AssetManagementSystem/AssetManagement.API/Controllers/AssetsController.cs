@@ -1,10 +1,7 @@
 ﻿using AssetManagement.DTOs.Assets;
-using AssetManagement.DTOs.Requests;
 using AssetManagement.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using System.Security.Claims;
 
 namespace AssetManagement.API.Controllers
 {
@@ -21,57 +18,35 @@ namespace AssetManagement.API.Controllers
         }
 
         [Authorize(Roles = "Admin")]
-        [HttpPost]
-        public async Task<IActionResult> AddAsset([FromBody] CreateAssetDto dto)
+        [HttpPost("book")]
+        public async Task<IActionResult> AddBook([FromBody] CreateBookDto dto)
         {
-            await _assetService.AddAssetAsync(dto);
+            await _assetService.AddBookAsync(dto);
+            return Ok("Asset added successfully");
+        }
+
+        [Authorize(Roles = "Admin")]
+        [HttpPost("hardware")]
+        public async Task<IActionResult> AddHardware(CreateHardwareDto dto)
+        {
+            await _assetService.AddHardwareAsync(dto);
+            return Ok("Asset added successfully");
+        }
+
+        [Authorize(Roles = "Admin")]
+        [HttpPost("software")]
+        public async Task<IActionResult> AddSoftware(CreateSoftwareDto dto)
+        {
+            await _assetService.AddSoftwareAsync(dto);
             return Ok("Asset added successfully");
         }
 
         [AllowAnonymous]
         [HttpGet]
-        public async Task<IActionResult> GetAllAssets()
+        public async Task<IActionResult> GetAssets()
         {
-            var assets = await _assetService.GetAllAssetsAsync();
-            return Ok(assets);
-        }
-
-        [Authorize(Roles = "Admin")]
-        [HttpPut("assign")]
-        public async Task<IActionResult> AssignAsset([FromBody] AssignAssetDto dto)
-        {
-            await _assetService.AssignAssetByCodeAsync(dto.AssetCode, dto.UserEmail);
-            return Ok("Asset assigned successfully");
-        }
-
-        [Authorize(Roles = "Admin")]
-        [HttpPut("unassign")]
-        public async Task<IActionResult> UnassignAsset([FromBody] UnassignAssetDto dto)
-        {
-            await _assetService.UnassignAssetAsync(dto.AssetCode);
-            return Ok("Asset unassigned successfully");
-        }
-
-        [Authorize(Roles = "Employee")]
-        [HttpPost("request")]
-        public async Task<IActionResult> RequestAsset([FromBody] CreateAssetRequestDto dto)
-        {
-            await _assetService.RequestAssetAsync(dto.AssetCode, GetUserId());
-            return Ok("Asset request submitted");
-        }
-
-        [Authorize(Roles = "Employee")]
-        [HttpGet("my-assets")]
-        public async Task<IActionResult> GetMyAssets()
-        {
-            return Ok(await _assetService.GetAssetsByUserAsync(GetUserId()));
-        }
-
-        [Authorize(Roles = "Admin")]
-        [HttpGet("assigned")]
-        public async Task<IActionResult> GetAssignedAssets()
-        {
-            var assets = await _assetService.GetAssignedAssetsForAdminAsync();
+            var role = User.IsInRole("Admin") ? "Admin" : "Employee";
+            var assets = await _assetService.GetAssetsForUserAsync(role);
             return Ok(assets);
         }
 
@@ -83,22 +58,25 @@ namespace AssetManagement.API.Controllers
             return Ok(result);
         }
 
+        // Assign asset (Admin)
         [Authorize(Roles = "Admin")]
-        [HttpDelete("{assetCode}")]
-        public async Task<IActionResult> DeleteAsset(string assetCode)
+        [HttpPut("assign")]
+        public async Task<IActionResult> AssignAsset([FromBody] AssignAssetDto dto)
         {
-            await _assetService.DeleteAssetAsync(assetCode);
-            return Ok("Asset deleted successfully");
+            await _assetService.AssignAssetByCodeAsync(dto.AssetCode, dto.UserId);
+            return Ok("Asset assigned successfully");
         }
 
-        private int GetUserId()
+        // Unassign asset (Admin)
+        [Authorize(Roles = "Admin")]
+        [HttpPut("unassign")]
+        public async Task<IActionResult> UnassignAsset([FromBody] UnassignAssetDto dto)
         {
-            var claim = User.FindFirst(ClaimTypes.NameIdentifier);
-            if (claim == null)
-                throw new UnauthorizedAccessException();
-            return int.Parse(claim.Value);
+            await _assetService.UnassignAssetAsync(dto.AssetCode);
+            return Ok("Asset unassigned successfully");
         }
 
+        // Update Book (Admin)
         [Authorize(Roles = "Admin")]
         [HttpPut("book/{assetCode}")]
         public async Task<IActionResult> UpdateBook(string assetCode, [FromBody] UpdateBookDto dto)
@@ -107,6 +85,7 @@ namespace AssetManagement.API.Controllers
             return Ok("Book updated successfully");
         }
 
+        // Update Hardware (Admin)
         [Authorize(Roles = "Admin")]
         [HttpPut("hardware/{assetCode}")]
         public async Task<IActionResult> UpdateHardware(string assetCode, [FromBody] UpdateHardwareDto dto)
@@ -115,6 +94,7 @@ namespace AssetManagement.API.Controllers
             return Ok("Hardware updated successfully");
         }
 
+        // Update Software (Admin)
         [Authorize(Roles = "Admin")]
         [HttpPut("software/{assetCode}")]
         public async Task<IActionResult> UpdateSoftware(string assetCode, [FromBody] UpdateSoftwareDto dto)
@@ -123,27 +103,53 @@ namespace AssetManagement.API.Controllers
             return Ok("Software license updated successfully");
         }
 
-        [AllowAnonymous]
-        [HttpGet("{assetCode}")]
-        public async Task<IActionResult> GetAssetByCode(string assetCode)
+        // Delete asset (Admin)
+        [Authorize(Roles = "Admin")]
+        [HttpDelete("{assetCode}")]
+        public async Task<IActionResult> DeleteAsset(string assetCode)
         {
-            var assets = await _assetService.GetAllAssetsAsync();
-            var asset = assets.FirstOrDefault(a => a.AssetCode == assetCode);
+            await _assetService.DeleteAssetAsync(assetCode);
+            return Ok("Asset deleted successfully");
+        }
 
-            if (asset == null)
+        // Get Book by AssetCode (Admin)
+        [Authorize(Roles = "Admin")]
+        [HttpGet("book/{assetCode}")]
+        public async Task<IActionResult> GetBook(string assetCode)
+        {
+            var book = await _assetService.GetBookByCodeAsync(assetCode);
+
+            if (book == null)
                 return NotFound();
 
-            return Ok(asset);
+            return Ok(book);
         }
 
+        // Get Book by AssetCode (Admin)
         [Authorize(Roles = "Admin")]
-        [HttpGet("requests")]
-        public async Task<IActionResult> GetPendingRequests()
+        [HttpGet("hardware/{assetCode}")]
+        public async Task<IActionResult> GetHardware(string assetCode)
         {
-            var requests = await _assetService.GetPendingRequestsAsync();
-            return Ok(requests);
+            var hardware = await _assetService.GetHardwareByCodeAsync(assetCode);
+
+            if (hardware == null)
+                return NotFound();
+
+            return Ok(hardware);
         }
 
+        // Get Book by AssetCode (Admin)
+        [Authorize(Roles = "Admin")]
+        [HttpGet("software/{assetCode}")]
+        public async Task<IActionResult> GetSoftware(string assetCode)
+        {
+            var software = await _assetService.GetSoftwareByCodeAsync(assetCode);
+
+            if (software == null)
+                return NotFound();
+
+            return Ok(software);
+        }
 
     }
 }

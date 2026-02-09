@@ -51,5 +51,20 @@ namespace AssetManagement.Data.Repositories.Implementations
                 .ToListAsync();
         }
 
+        public async Task<AssetRequest> GetByIdAsync(int requestId, bool includeAsset = false)
+        {
+            var query = _context.AssetRequests.AsQueryable();
+
+            if (includeAsset)
+                query = query.Include(r => r.Asset);
+
+            return await query.FirstOrDefaultAsync(r => r.AssetRequestId == requestId);
+        }
+
+        public async Task UpdateAsync(AssetRequest request)
+        {
+            _context.AssetRequests.Update(request);
+            await _context.SaveChangesAsync();
+        }
     }
 }

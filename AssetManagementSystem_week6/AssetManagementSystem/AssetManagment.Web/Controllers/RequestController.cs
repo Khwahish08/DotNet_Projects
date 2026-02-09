@@ -45,13 +45,13 @@ namespace AssetManagement.Controllers
 
         // Admin: Assign asset for a pending request
         [HttpPost]
-        public async Task<IActionResult> Assign(string assetCode, string userEmail)
+        public async Task<IActionResult> Assign(string assetCode, int userId)
         {
             SetToken();
             var dto = new AssignAssetDto
             {
                 AssetCode = assetCode,
-                UserEmail = userEmail
+                UserId = userId
             };
 
             var content = new StringContent(JsonSerializer.Serialize(dto), Encoding.UTF8, "application/json");

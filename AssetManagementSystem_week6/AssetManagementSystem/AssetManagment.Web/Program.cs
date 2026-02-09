@@ -1,13 +1,12 @@
+using AssetManagment.Web.Services.Implementations;
+using AssetManagment.Web.Services.Interfaces;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+builder.Services.AddHttpClient(); 
 builder.Services.AddControllersWithViews();
-
-// Add HttpClient for API
-builder.Services.AddHttpClient("AssetAPI", client =>
-{
-    client.BaseAddress = new Uri("https://localhost:7287");
-});
+builder.Services.AddRazorPages();
 
 // Add session support
 builder.Services.AddDistributedMemoryCache();
@@ -17,6 +16,9 @@ builder.Services.AddSession(options =>
     options.Cookie.HttpOnly = true;
     options.Cookie.IsEssential = true;
 });
+
+builder.Services.AddScoped<IAssetApiService, AssetApiService>();
+builder.Services.AddScoped<IAuthApiService, AuthApiService>();
 
 var app = builder.Build();
 

@@ -1,42 +1,17 @@
-﻿using AssetManagement.DTOs.Auth;
+﻿using AssetManagement.Models.Enums;
+using AssetManagment.Web.Services.Interfaces;
+using AssetManagment.Web.ViewModels;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 
 public class AuthController : Controller
 {
-    private readonly IHttpClientFactory _clientFactory;
+    private readonly IAuthApiService _authApiService;
 
-    public AuthController(IHttpClientFactory clientFactory)
+    public AuthController(IAuthApiService authApiService)
     {
-        _clientFactory = clientFactory;
+        _authApiService = authApiService;
     }
-
-    [HttpGet]
-    public IActionResult Login()
-    {
-        return View();
-    }
-
-    [HttpPost]
-    public async Task<IActionResult> Login(LoginDto dto)
-    {
-        var client = _clientFactory.CreateClient("AssetAPI");
-
-        var response = await client.PostAsJsonAsync("api/auth/login", dto);
-
-        if (!response.IsSuccessStatusCode)
-        {
-            ModelState.AddModelError("", "Invalid login");
-            return View(dto);
-        }
-
-        var result = await response.Content.ReadFromJsonAsync<LoginResultDto>();
-
-        HttpContext.Session.SetString("JWT", result!.Token);
-        HttpContext.Session.SetString("Role", result.Role.ToString());
-
-        return RedirectToAction("Index", "Asset");
-    }
-
 
     [HttpGet]
     public IActionResult Signup()
@@ -45,23 +20,50 @@ public class AuthController : Controller
     }
 
     [HttpPost]
-    public async Task<IActionResult> Signup(SignupDto dto)
+    public async Task<IActionResult> Signup(SignupViewModel model)
     {
         if (!ModelState.IsValid)
-            return View(dto);
+            return View(model);
 
-        var client = _clientFactory.CreateClient("AssetAPI");
+        var success = await _authApiService.SignupAsync(model);
 
-        var response = await client.PostAsJsonAsync("api/auth/signup", dto);
-
-        if (!response.IsSuccessStatusCode)
+        if (!success)
         {
             ModelState.AddModelError("", "User already exists");
-            return View(dto);
+            return View(model);
         }
 
         TempData["Success"] = "Signup successful. Please login.";
         return RedirectToAction("Login");
+    }
+
+
+    [HttpGet]
+    public IActionResult Login()
+    {
+        return View();
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Login(LoginViewModel model)
+    {
+        if (!ModelState.IsValid)
+            return View(model);
+
+        var result = await _authApiService.LoginAsync(model);
+
+        if (result == null)
+        {
+            ModelState.AddModelError("", "Invalid email or password");
+            return View(model);
+        }
+
+        HttpContext.Session.SetString("JWToken", result.Token);
+        HttpContext.Session.SetString("UserRole", result.Role.ToString());
+
+        return result.Role == UserRole.Admin
+            ? RedirectToAction("IndexForAdmin", "Asset")
+            : RedirectToAction("IndexForEmployee", "Asset");
     }
 
     public IActionResult Logout()

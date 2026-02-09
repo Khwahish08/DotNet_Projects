@@ -1,0 +1,106 @@
+﻿@using AssetManagement.Models.Enums
+@model IEnumerable<AssetManagment.Web.ViewModels.AssetViewModel>
+
+@{
+    ViewData["Title"] = "Assets";
+}
+
+<h1>Assets</h1>
+
+<p>
+    <a asp-action="SelectAssetTypeForAddingAsset"
+       class="btn btn-primary">
+        Add New Asset
+    </a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Asset Code</th>
+            <th>Asset Type</th>
+            <th>Name</th>
+            <th>Assigned</th>
+            <th>Assigned To</th>
+            <th>View Details</th>
+            <th style="width: 220px;">Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="6" class="text-center">
+                    No assets found.
+                </td>
+            </tr>
+        }
+        else
+        {
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.AssetCode</td>
+                    <td>@item.AssetType</td>
+                    <td>@item.Name</td>
+                    <td>
+                        @if (item.IsAssigned)
+                        {
+                            <span class="badge bg-success">Yes</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">No</span>
+                        }
+                    </td>
+                    <td>@(item.AssignedToEmail ?? "-")</td>
+                    <td>
+                        <a asp-action="Details" asp-route-assetCode="@item.AssetCode" asp-route-assetType="@item.AssetType">Details</a>
+                    </td>
+
+                    <td>
+                        @switch (item.AssetType)
+                        {
+                            case AssetType.Book:
+                                <a asp-action="EditBook"
+                                   asp-route-assetCode="@item.AssetCode"
+                                   class="btn btn-sm btn-warning">
+                                    Edit 
+                                </a>
+                                break;
+
+                            case AssetType.Hardware:
+                                <a asp-action="EditHardware"
+                                   asp-route-assetCode="@item.AssetCode"
+                                   class="btn btn-sm btn-warning">
+                                    Edit 
+                                </a>
+                                break;
+
+                            case AssetType.SoftwareLicense:
+                                <a asp-action="EditSoftware"
+                                   asp-route-assetCode="@item.AssetCode"
+                                   class="btn btn-sm btn-warning">
+                                    Edit 
+                                </a>
+                                break;
+                        }
+
+                        <form asp-action="Delete"
+                              asp-route-assetCode="@item.AssetCode"
+                              method="post"
+                              style="display:inline;">
+                            @Html.AntiForgeryToken()
+                            <button type="submit"
+                                    class="btn btn-sm btn-danger ms-1"
+                                    onclick="return confirm('Are you sure you want to delete this asset?');">
+                                Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>

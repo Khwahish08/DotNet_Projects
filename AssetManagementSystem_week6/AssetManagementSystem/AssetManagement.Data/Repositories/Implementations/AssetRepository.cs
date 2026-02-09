@@ -46,10 +46,15 @@ namespace AssetManagement.Data.Repositories.Implementations
                 .ToListAsync();
 
         public async Task<IEnumerable<Asset>> GetByUserIdAsync(int userId)
-            => await _context.Assets
+        {
+            return await _context.Assets
                 .Where(a => a.AssignedToUserId == userId)
                 .Include(a => a.AssignedToUser)
+                .Include(a => a.Book)
+                .Include(a => a.Hardware)
+                .Include(a => a.SoftwareLicense)
                 .ToListAsync();
+        }
 
         public async Task<IEnumerable<Book>> GetBooksAsync()
             => await _context.Books
@@ -96,15 +101,6 @@ namespace AssetManagement.Data.Repositories.Implementations
                 .FirstOrDefaultAsync();
         }
 
-        public async Task<List<Asset>> GetAllAssetsWithDetailsAsync()
-        {
-            return await _context.Assets
-                .Include(a => a.Book)
-                .Include(a => a.Hardware)
-                .Include(a => a.SoftwareLicense)
-                .ToListAsync();
-        }
-
         public async Task<Book?> GetBookByAssetIdAsync(int assetId)
         {
             return await _context.Books
@@ -137,6 +133,47 @@ namespace AssetManagement.Data.Repositories.Implementations
                     a.AssetCode == assetCode &&
                     a.AssetType == AssetType.SoftwareLicense);
         }
+
+        public async Task<IEnumerable<Asset>> GetAllUnassignedAssetsAsync()
+    {
+        return await _context.Assets
+            .Where(a => !a.IsAssigned)                 
+            .Include(a => a.Book)                      
+            .Include(a => a.Hardware)
+            .Include(a => a.SoftwareLicense)
+            .ToListAsync();
+    }
+        public async Task<List<Asset>> GetAllAssetsWithDetailsAsync()
+    {
+        return await _context.Assets
+            .Include(a => a.Book)
+            .Include(a => a.Hardware)
+            .Include(a => a.SoftwareLicense)
+            .Include(a => a.AssignedToUser) 
+            .ToListAsync();
+    }
+        public async Task<Book?> GetBookByCodeAsync(string assetCode)
+        {
+            return await _context.Books
+                .Include(b => b.Asset)
+                .FirstOrDefaultAsync(b => b.Asset.AssetCode == assetCode);
+        }
+
+        public async Task<Hardware?> GetHardwareByCodeAsync(string assetCode)
+        {
+            return await _context.Hardwares
+                .Include(h => h.Asset)
+                .FirstOrDefaultAsync(h => h.Asset.AssetCode == assetCode);
+        }
+
+        public async Task<SoftwareLicense?> GetSoftwareByCodeAsync(string assetCode)
+        {
+            return await _context.SoftwareLicenses
+                .Include(s => s.Asset)
+                .FirstOrDefaultAsync(s => s.Asset.AssetCode == assetCode);
+        }
+
+
 
     }
 }

@@ -14,5 +14,7 @@ namespace AssetManagement.Data.Repositories.Interfaces
         Task SaveChangesAsync();
         Task<List<AssetRequest>> GetPendingRequestsAsync();
 
+        Task<AssetRequest> GetByIdAsync(int requestId, bool includeAsset = false);
+        Task UpdateAsync(AssetRequest request);
     }
 }

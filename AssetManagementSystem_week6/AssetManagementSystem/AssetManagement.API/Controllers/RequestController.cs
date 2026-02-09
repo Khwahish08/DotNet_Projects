@@ -12,22 +12,22 @@ namespace AssetManagement.API.Controllers
     public class RequestController : ControllerBase
     {
         private readonly IAssetService _assetService;
+        private readonly IRequestService _requestService;
 
-        public RequestController(IAssetService assetService)
+        public RequestController(IAssetService assetService, IRequestService requestService)
         {
             _assetService = assetService;
+            _requestService = requestService;
         }
 
-        // Employee requests an asset
         [Authorize(Roles = "Employee")]
         [HttpPost]
         public async Task<IActionResult> RequestAsset([FromBody] CreateAssetRequestDto dto)
         {
-            await _assetService.RequestAssetAsync(dto.AssetCode, GetUserId());
+            await _requestService.RequestAssetAsync(dto.AssetCode, GetUserId());
             return Ok("Asset request submitted");
         }
 
-        // Employee sees their own requests
         [Authorize(Roles = "Employee")]
         [HttpGet("my-requests")]
         public async Task<IActionResult> GetMyRequests()
@@ -36,30 +36,27 @@ namespace AssetManagement.API.Controllers
             return Ok(requests);
         }
 
-        // Admin sees all pending requests
         [Authorize(Roles = "Admin")]
         [HttpGet("pending")]
         public async Task<IActionResult> GetPendingRequests()
         {
-            var requests = await _assetService.GetPendingRequestsAsync();
+            var requests = await _requestService.GetPendingRequestsAsync();
             return Ok(requests);
         }
 
-        // Admin approves a request
         [Authorize(Roles = "Admin")]
         [HttpPut("{requestId}/approve")]
         public async Task<IActionResult> ApproveRequest(int requestId)
         {
-            await _assetService.ApproveRequestAsync(requestId);
+            await _requestService.ApproveRequestAsync(requestId);
             return Ok("Request approved");
         }
 
-        // Admin rejects a request
         [Authorize(Roles = "Admin")]
         [HttpPut("{requestId}/reject")]
         public async Task<IActionResult> RejectRequest(int requestId)
         {
-            await _assetService.RejectRequestAsync(requestId);
+            await _requestService.RejectRequestAsync(requestId);
             return Ok("Request rejected");
         }
 

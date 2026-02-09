@@ -1,9 +1,11 @@
 ﻿using AssetManagement.Models.Enums;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Linq;
 
 namespace AssetManagement.DTOs.Assets
 {
@@ -15,14 +17,8 @@ namespace AssetManagement.DTOs.Assets
 
         public string Name { get; set; }
 
-        public string? Author { get; set; }
-        public DateTime? PublishDate { get; set; }
-
-        public string? Manufacturer { get; set; }
-        public int? WarrantyYears { get; set; }
-
-        public string? LicenseKey { get; set; }
-        public DateTime? ExpiryDate { get; set; }
+        public string AssignedToEmail { get; set; }
     }
 
 }
+

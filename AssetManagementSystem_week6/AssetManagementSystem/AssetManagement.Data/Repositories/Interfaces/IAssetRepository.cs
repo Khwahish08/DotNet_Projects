@@ -17,6 +17,7 @@ namespace AssetManagement.Data.Repositories.Interfaces
         Task<Asset?> GetByIdAsync(int assetId);
         Task<Asset?> GetByCodeAsync(string assetCode);
         Task<IEnumerable<Asset>> GetAllAssignedAsync();
+        Task<IEnumerable<Asset>> GetAllUnassignedAssetsAsync();
         Task<IEnumerable<Asset>> GetByUserIdAsync(int userId);
 
         Task<IEnumerable<Book>> GetBooksAsync();
@@ -35,5 +36,8 @@ namespace AssetManagement.Data.Repositories.Interfaces
         Task<Asset?> GetHardwareAssetByCodeAsync(string assetCode);
         Task<Asset?> GetSoftwareAssetByCodeAsync(string assetCode);
 
+        Task<SoftwareLicense?> GetSoftwareByCodeAsync(string assetCode);
+        Task<Hardware?> GetHardwareByCodeAsync(string assetCode);
+        Task<Book?> GetBookByCodeAsync(string assetCode);
     }
 }

@@ -1,17 +1,20 @@
-﻿@model LoginDto
+﻿@model AssetManagment.Web.ViewModels.LoginViewModel
 
 <h2>Login</h2>
 
 <form asp-action="Login" method="post">
-    <input asp-for="Email" placeholder="Email" />
-    <br/><br/>
-    <input asp-for="Password" type="password" placeholder="Password" />
+    <div>
+        <label>Email</label>
+        <input asp-for="Email" />
+        <span asp-validation-for="Email"></span>
+    </div>
+    <br /><br />
+
+    <div>
+        <label>Password</label>
+        <input asp-for="Password" type="password" />
+        <span asp-validation-for="Password"></span>
+    </div>
     <br /><br />
     <button type="submit">Login</button>
 </form>
-
-<span asp-validation-summary="All"></span>
-
-<br />
-<br />
-<a asp-action="Signup">New user? Sign up</a>
