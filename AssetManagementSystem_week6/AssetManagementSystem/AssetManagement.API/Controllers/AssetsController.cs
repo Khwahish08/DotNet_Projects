@@ -41,7 +41,6 @@ namespace AssetManagement.API.Controllers
             return Ok("Asset added successfully");
         }
 
-        [AllowAnonymous]
         [HttpGet]
         public async Task<IActionResult> GetAssets()
         {
@@ -50,7 +49,6 @@ namespace AssetManagement.API.Controllers
             return Ok(assets);
         }
 
-        [Authorize]
         [HttpGet("search")]
         public async Task<IActionResult> SearchAsset([FromQuery] string keyword)
         {
@@ -140,7 +138,6 @@ namespace AssetManagement.API.Controllers
             return Ok(software);
         }
 
-        [AllowAnonymous] 
         [HttpGet("available")]
         public async Task<IActionResult> GetAvailableAssets()
         {
