@@ -55,6 +55,7 @@ public class AuthController : Controller
         if (result == null)
         {
             ModelState.AddModelError("", "Invalid email or password");
+            TempData["Message"] = "Incorrect username or password.";
             return View(model);
         }
 

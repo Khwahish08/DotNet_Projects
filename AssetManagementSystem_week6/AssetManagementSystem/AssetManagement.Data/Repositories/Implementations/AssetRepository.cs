@@ -179,6 +179,19 @@ namespace AssetManagement.Data.Repositories.Implementations
                 .FirstOrDefaultAsync(s => s.Asset.AssetCode == assetCode);
         }
 
+        public async Task<List<Asset>> SearchByNameAsync(string keyword)
+        {
+            return await _context.Assets
+                .Include(a => a.Book)
+                .Include(a => a.Hardware)
+                .Include(a => a.SoftwareLicense)
+                .Where(a =>
+                    (a.Book != null && a.Book.Name.Contains(keyword)) ||
+                    (a.Hardware != null && a.Hardware.Name.Contains(keyword)) ||
+                    (a.SoftwareLicense != null && a.SoftwareLicense.Name.Contains(keyword))
+                )
+                .ToListAsync();
+        }
 
 
     }

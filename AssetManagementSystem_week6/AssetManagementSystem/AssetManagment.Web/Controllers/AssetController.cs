@@ -80,6 +80,8 @@ namespace AssetManagement.Controllers
 
             await _assetApiService.AddBookAsync(dto, jwtToken);
 
+            TempData["SuccessMessage"] = "Asset added successfully";
+
             return RedirectToAction("ViewAssets");
         }
 
@@ -103,6 +105,8 @@ namespace AssetManagement.Controllers
                 return View(dto);
 
             await _assetApiService.AddHardwareAsync(dto, jwtToken);
+
+            TempData["SuccessMessage"] = "Asset added successfully";
 
             return RedirectToAction("ViewAssets");
         }
@@ -128,6 +132,8 @@ namespace AssetManagement.Controllers
 
             await _assetApiService.AddSoftwareAsync(dto, jwtToken);
 
+            TempData["SuccessMessage"] = "Asset added successfully";
+
             return RedirectToAction("ViewAssets");
         }
 
@@ -135,6 +141,8 @@ namespace AssetManagement.Controllers
         public async Task<IActionResult> EditSoftware(string assetCode)
         {
             var jwtToken = HttpContext.Session.GetString("JWToken");
+            if (string.IsNullOrEmpty(jwtToken))
+                return RedirectToAction("Login", "Auth");
 
             var software = await _assetApiService
                 .GetSoftwareForEditAsync(assetCode, jwtToken);
@@ -146,30 +154,39 @@ namespace AssetManagement.Controllers
             return View(software);
         }
 
-
         [HttpPost]
         public async Task<IActionResult> EditSoftware(string assetCode, UpdateSoftwareDto dto)
         {
             if (!ModelState.IsValid)
+            {
+                ViewBag.AssetCode = assetCode;   
                 return View(dto);
+            }
 
             var jwtToken = HttpContext.Session.GetString("JWToken");
+            if (string.IsNullOrEmpty(jwtToken))
+                return RedirectToAction("Login", "Auth");
 
-            var success = await _assetApiService.UpdateSoftwareAsync(assetCode, dto,jwtToken);
+            var success = await _assetApiService.UpdateSoftwareAsync(assetCode, dto, jwtToken);
 
             if (!success)
             {
                 ModelState.AddModelError("", "Update failed");
+                ViewBag.AssetCode = assetCode;   
                 return View(dto);
             }
 
+            TempData["SuccessMessage"] = "Asset updated successfully";
             return RedirectToAction("ViewAssets");
         }
+
 
         [HttpGet]
         public async Task<IActionResult> EditHardware(string assetCode)
         {
             var jwtToken = HttpContext.Session.GetString("JWToken");
+            if (string.IsNullOrEmpty(jwtToken))
+                return RedirectToAction("Login", "Auth");
 
             var hardware = await _assetApiService
                 .GetHardwareForEditAsync(assetCode, jwtToken);
@@ -181,23 +198,29 @@ namespace AssetManagement.Controllers
             return View(hardware);
         }
 
-
         [HttpPost]
         public async Task<IActionResult> EditHardware(string assetCode, UpdateHardwareDto dto)
         {
             if (!ModelState.IsValid)
+            {
+                ViewBag.AssetCode = assetCode;
                 return View(dto);
+            }
 
             var jwtToken = HttpContext.Session.GetString("JWToken");
+            if (string.IsNullOrEmpty(jwtToken))
+                return RedirectToAction("Login", "Auth");
 
             var success = await _assetApiService.UpdateHardwareAsync(assetCode, dto, jwtToken);
 
             if (!success)
             {
                 ModelState.AddModelError("", "Update failed");
+                ViewBag.AssetCode = assetCode;
                 return View(dto);
             }
 
+            TempData["SuccessMessage"] = "Asset updated successfully";
             return RedirectToAction("ViewAssets");
         }
 
@@ -205,6 +228,8 @@ namespace AssetManagement.Controllers
         public async Task<IActionResult> EditBook(string assetCode)
         {
             var jwtToken = HttpContext.Session.GetString("JWToken");
+            if (string.IsNullOrEmpty(jwtToken))
+                return RedirectToAction("Login", "Auth");
 
             var book = await _assetApiService.GetBookForEditAsync(assetCode, jwtToken);
 
@@ -225,7 +250,6 @@ namespace AssetManagement.Controllers
             }
 
             var jwtToken = HttpContext.Session.GetString("JWToken");
-
             if (string.IsNullOrEmpty(jwtToken))
                 return RedirectToAction("Login", "Auth");
 
@@ -238,6 +262,7 @@ namespace AssetManagement.Controllers
                 return View(dto);
             }
 
+            TempData["SuccessMessage"] = "Asset updated successfully";
             return RedirectToAction("ViewAssets");
         }
 
@@ -279,7 +304,7 @@ namespace AssetManagement.Controllers
                     if (hardware == null) return NotFound();
                     return View("HardwareDetails", hardware); 
 
-                case "Software":
+                case "SoftwareLicense":
                     var software = await _assetApiService.GetSoftwareForEditAsync(assetCode, jwtToken);
                     if (software == null) return NotFound();
                     return View("SoftwareDetails", software); 
@@ -347,6 +372,38 @@ namespace AssetManagement.Controllers
 
             return RedirectToAction("AssignedAssets"); 
         }
+
+        [HttpGet]
+        public async Task<IActionResult> Search(string keyword)
+        {
+            var jwtToken = HttpContext.Session.GetString("JWToken");
+
+            var role = HttpContext.Session.GetString("UserRole");
+
+            if (string.IsNullOrWhiteSpace(keyword))
+            {
+                if (role == "Admin")
+                    return RedirectToAction("ViewAssets");
+                else
+                    return RedirectToAction("AvailableAssets");
+            }
+
+            if (string.IsNullOrEmpty(jwtToken))
+                return RedirectToAction("Login", "Account");
+
+            if (role == "Admin")
+            {
+                var assets = await _assetApiService.SearchAssetsForAdminAsync(keyword, jwtToken);
+                return View("ViewAssets", assets);
+            }
+            else
+            {
+                var assets = await _assetApiService.SearchAssetsAsync(keyword, jwtToken);
+                return View("AvailableAssets", assets);
+            }
+        }
+
+
 
     }
 }

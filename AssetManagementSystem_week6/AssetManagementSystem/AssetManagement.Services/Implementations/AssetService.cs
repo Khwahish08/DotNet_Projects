@@ -104,17 +104,6 @@ namespace AssetManagement.Services.Implementations
             await _assetRepo.SaveChangesAsync();
         }
 
-        public async Task UpdateAssetAsync(UpdateAssetDto dto)
-        {
-            var asset = await _assetRepo.GetByCodeAsync(dto.AssetCode)
-                ?? throw new Exception("Asset not found");
-
-            asset.AssetType = dto.AssetType;
-            asset.IsAssigned = dto.IsAssigned;
-
-            await _assetRepo.SaveChangesAsync();
-        }
-
         public async Task UnassignAssetAsync(string assetCode)
         {
             var asset = await _assetRepo.GetByCodeAsync(assetCode)
@@ -152,62 +141,27 @@ namespace AssetManagement.Services.Implementations
         public async Task<IEnumerable<Asset>> GetAllAssignedAssetsAsync()
             => await _assetRepo.GetAllAssignedAsync();
 
-        public async Task<AssetSearchResultDto> SearchAssetsAsync(string keyword)
+        public async Task<IEnumerable<AssetResponseDto>> SearchAssetsAsync(string keyword, string role)
         {
-            keyword = keyword.ToLower();
+            var assets = await _assetRepo.SearchByNameAsync(keyword);
 
-            var books = (await _assetRepo.GetBooksAsync())
-                .Where(b =>
-                    b.Name.ToLower().Contains(keyword) ||
-                    b.Author.ToLower().Contains(keyword) ||
-                    b.Asset.AssetCode.ToLower().Contains(keyword))
-                .Select(b => new AssetSearchItemDto
-                {
-                    AssetType = "Book",
-                    AssetCode = b.Asset.AssetCode,
-                    Name = b.Name,
-                    ExtraInfo = b.Author,
-                    AssignedTo = b.Asset.AssignedToUser?.FullName
-                })
-                .ToList();
-
-            var hardware = (await _assetRepo.GetHardwaresAsync())
-                .Where(h =>
-                    h.Name.ToLower().Contains(keyword) ||
-                    h.Manufacturer.ToLower().Contains(keyword) ||
-                    h.Asset.AssetCode.ToLower().Contains(keyword))
-                .Select(h => new AssetSearchItemDto
-                {
-                    AssetType = "Hardware",
-                    AssetCode = h.Asset.AssetCode,
-                    Name = h.Name,
-                    ExtraInfo = h.Manufacturer,
-                    AssignedTo = h.Asset.AssignedToUser?.FullName
-                })
-                .ToList();
-
-            var software = (await _assetRepo.GetSoftwareLicensesAsync())
-                .Where(s =>
-                    s.Name.ToLower().Contains(keyword) ||
-                    s.LicenseKey.ToLower().Contains(keyword) ||
-                    s.Asset.AssetCode.ToLower().Contains(keyword))
-                .Select(s => new AssetSearchItemDto
-                {
-                    AssetType = "Software",
-                    AssetCode = s.Asset.AssetCode,
-                    Name = s.Name,
-                    ExtraInfo = s.LicenseKey,
-                    AssignedTo = s.Asset.AssignedToUser?.FullName
-                })
-                .ToList();
-
-            return new AssetSearchResultDto
+            if (role == "Employee")
             {
-                Books = books,
-                Hardware = hardware,
-                SoftwareLicenses = software
-            };
+                assets = assets
+                    .Where(a => !a.IsAssigned)
+                    .ToList();
+            }
+
+            return assets.Select(a => new AssetResponseDto
+            {
+                AssetCode = a.AssetCode,
+                AssetType = a.AssetType,
+                Name = GetAssetName(a),
+                IsAssigned = a.IsAssigned,
+                AssignedToEmail = a.AssignedToUser?.Email
+            });
         }
+
 
         public async Task DeleteAssetAsync(string assetCode)
         {
@@ -380,6 +334,18 @@ namespace AssetManagement.Services.Implementations
                 ExpiryDate = software.ExpiryDate
             };
         }
+
+        private static string GetAssetName(Asset asset)
+        {
+            return asset.AssetType switch
+            {
+                AssetType.Book => asset.Book?.Name,
+                AssetType.Hardware => asset.Hardware?.Name,
+                AssetType.SoftwareLicense => asset.SoftwareLicense?.Name,
+                _ => "-"
+            };
+        }
+
     }
 }
 

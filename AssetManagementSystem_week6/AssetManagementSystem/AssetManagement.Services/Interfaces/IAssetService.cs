@@ -14,9 +14,9 @@ namespace AssetManagement.Services.Interfaces
         Task AddBookAsync(CreateBookDto dto);
         Task AddHardwareAsync(CreateHardwareDto dto);
         Task AddSoftwareAsync(CreateSoftwareDto dto);
-        Task UpdateAssetAsync(UpdateAssetDto dto);
+        
         Task DeleteAssetAsync(string assetCode);
-        Task<AssetSearchResultDto> SearchAssetsAsync(string keyword);
+        Task<IEnumerable<AssetResponseDto>> SearchAssetsAsync(string keyword, string role);
 
         Task AssignAssetByCodeAsync(string assetCode, int userId);
 

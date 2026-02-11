@@ -15,23 +15,14 @@ using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// =======================
-// Controllers
-// =======================
 builder.Services.AddControllers();
 
-// =======================
-// Database
-// =======================
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("DefaultConnection")
     )
 );
 
-// =======================
-// Dependency Injection
-// =======================
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IAssetRepository, AssetRepository>();
 builder.Services.AddScoped<IAssetRequestRepository, AssetRequestRepository>();
@@ -43,9 +34,6 @@ builder.Services.AddScoped<ITokenService, TokenService>();
 
 builder.Services.AddScoped<DataSeeder>();
 
-// =======================
-// JWT Authentication
-// =======================
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
@@ -64,9 +52,6 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         };
     });
 
-// =======================
-// Swagger + JWT Support
-// =======================
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
 {
@@ -104,14 +89,8 @@ builder.Services.AddSwaggerGen(options =>
 
 var app = builder.Build();
 
-// =======================
-// Database Seeding
-// =======================
 await SeedDatabaseAsync(app);
 
-// =======================
-// Middleware
-// =======================
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();

@@ -1,5 +1,9 @@
 ﻿@model UpdateSoftwareDto
 
+@{
+    var role = Context.Session.GetString("UserRole");
+}
+
 <h2>Software Details</h2>
 <div>
     <p><strong>Name:</strong> @Model.Name</p>
@@ -7,4 +11,11 @@
     <p><strong>Expiry Date:</strong> @Model.ExpiryDate</p>
 
 </div>
-<a asp-action="ViewAssets">Back to list</a>
+@if (role == "Admin")
+{
+    <a asp-action="ViewAssets">Back to list</a>
+}
+else
+{
+    <a asp-action="AvailableAssets">Back to list</a>
+}

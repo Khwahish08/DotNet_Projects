@@ -1,4 +1,7 @@
 ﻿@model UpdateBookDto
+@{
+    var role = Context.Session.GetString("UserRole");
+}
 
 <h2>Book Details</h2>
 <div>
@@ -7,4 +10,11 @@
     <p><strong>Pubhish Date:</strong> @Model.PublishDate</p>
     
 </div>
-<a asp-action="ViewAssets">Back to list</a>
+@if (role == "Admin")
+{
+    <a asp-action="ViewAssets">Back to list</a>
+}
+else
+{
+    <a asp-action="AvailableAssets">Back to list</a>
+}

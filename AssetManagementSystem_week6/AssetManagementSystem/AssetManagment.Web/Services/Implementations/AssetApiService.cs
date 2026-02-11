@@ -22,7 +22,7 @@ namespace AssetManagment.Web.Services.Implementations
             _baseUrl = config["ApiSettings:BaseUrl"];
         }
 
-        public async Task<List<AssetViewModel>> GetAssetsAsync(string jwtToken)
+        public async Task<List<AssetResponseDto>> GetAssetsAsync(string jwtToken)
         {
             using var request = new HttpRequestMessage(
                 HttpMethod.Get,
@@ -35,10 +35,10 @@ namespace AssetManagment.Web.Services.Implementations
             var response = await _httpClient.SendAsync(request);
 
             if (!response.IsSuccessStatusCode)
-                return new List<AssetViewModel>();
+                return new List<AssetResponseDto>();
 
             return await response.Content
-                .ReadFromJsonAsync<List<AssetViewModel>>() ?? new();
+                .ReadFromJsonAsync<List<AssetResponseDto>>() ?? new();
         }
 
         public async Task AddBookAsync(CreateBookDto dto, string jwtToken)
@@ -252,6 +252,45 @@ namespace AssetManagment.Web.Services.Implementations
             }
 
             return true;
+        }
+
+        public async Task<List<AssetResponseDto>> SearchAssetsAsync(string keyword, string jwtToken)
+        {
+            using var request = new HttpRequestMessage(
+                HttpMethod.Get,
+                $"{_baseUrl}/assets/search?keyword={Uri.EscapeDataString(keyword)}"
+            );
+
+            request.Headers.Authorization =
+                new AuthenticationHeaderValue("Bearer", jwtToken);
+
+            using var response = await _httpClient.SendAsync(request);
+
+            if (!response.IsSuccessStatusCode)
+                return new List<AssetResponseDto>();
+
+            return await response.Content
+                .ReadFromJsonAsync<List<AssetResponseDto>>()
+                ?? new List<AssetResponseDto>();
+        }
+
+        public async Task<List<AssetResponseDto>> SearchAssetsForAdminAsync(string keyword, string jwtToken)
+        {
+            using var request = new HttpRequestMessage(
+                HttpMethod.Get,
+                $"{_baseUrl}/assets/search?keyword={Uri.EscapeDataString(keyword)}"
+            );
+
+            request.Headers.Authorization =
+                new AuthenticationHeaderValue("Bearer", jwtToken);
+
+            using var response = await _httpClient.SendAsync(request);
+
+            if (!response.IsSuccessStatusCode)
+                return new();
+
+            return await response.Content
+                .ReadFromJsonAsync<List<AssetResponseDto>>() ?? new();
         }
 
     }

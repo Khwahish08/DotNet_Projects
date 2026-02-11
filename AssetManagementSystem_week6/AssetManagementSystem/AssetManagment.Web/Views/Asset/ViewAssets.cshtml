@@ -1,8 +1,13 @@
 ﻿@using AssetManagement.Models.Enums
-@model IEnumerable<AssetManagment.Web.ViewModels.AssetViewModel>
+@model IEnumerable<AssetManagement.DTOs.Assets.AssetResponseDto>
 
 @{
     ViewData["Title"] = "Assets";
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <p style="color: green">@TempData["SuccessMessage"]</p>
 }
 
 <h1>Assets</h1>

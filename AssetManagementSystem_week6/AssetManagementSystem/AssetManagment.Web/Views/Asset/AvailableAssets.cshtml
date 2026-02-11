@@ -1,5 +1,9 @@
 ﻿@model List<AssetManagement.DTOs.Assets.AssetResponseDto>
 
+@{
+    var role = Context.Session.GetString("UserRole");
+}
+
 <h2>Available Assets</h2>
 
 @if (TempData["Success"] != null)
@@ -11,12 +15,23 @@ else if (TempData["Error"] != null)
     <p style="color: red">@TempData["Error"]</p>
 }
 
+@if (!Model.Any())
+        {
+            <tr>
+                <td colspan="6" class="text-center">
+                    No assets found.
+                </td>
+            </tr>
+        }
+        else
+        {
 <table class="table table-bordered" border="1">
     <thead>
         <tr>
             <th>Asset Code</th>
             <th>Name</th>
             <th>Type</th>
+            <th>Details</th>
             <th>Action</th>
         </tr>
     </thead>
@@ -28,6 +43,9 @@ else if (TempData["Error"] != null)
                 <td>@asset.Name</td>
                 <td>@asset.AssetType</td>
                 <td>
+                    <a asp-action="Details" asp-route-assetCode="@asset.AssetCode" asp-route-assetType="@asset.AssetType">Details</a>
+                </td>
+                <td>
                     <form asp-action="RequestAsset" asp-controller="Request" method="post">
                         <input type="hidden" name="assetCode" value="@asset.AssetCode" />
                         <button type="submit" class="btn btn-primary">Request</button>
@@ -37,3 +55,4 @@ else if (TempData["Error"] != null)
         }
     </tbody>
 </table>
+}

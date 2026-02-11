@@ -50,15 +50,15 @@ namespace AssetManagement.API.Controllers
             return Ok(assets);
         }
 
-        [AllowAnonymous]
+        [Authorize]
         [HttpGet("search")]
         public async Task<IActionResult> SearchAsset([FromQuery] string keyword)
         {
-            var result = await _assetService.SearchAssetsAsync(keyword);
+            var role = User.IsInRole("Admin") ? "Admin" : "Employee";
+            var result = await _assetService.SearchAssetsAsync(keyword, role);
             return Ok(result);
         }
 
-        // Assign asset (Admin)
         [Authorize(Roles = "Admin")]
         [HttpPut("assign")]
         public async Task<IActionResult> AssignAsset([FromBody] AssignAssetDto dto)
@@ -83,7 +83,6 @@ namespace AssetManagement.API.Controllers
             return Ok("Book updated successfully");
         }
 
-        // Update Hardware (Admin)
         [Authorize(Roles = "Admin")]
         [HttpPut("hardware/{assetCode}")]
         public async Task<IActionResult> UpdateHardware(string assetCode, [FromBody] UpdateHardwareDto dto)
@@ -92,7 +91,6 @@ namespace AssetManagement.API.Controllers
             return Ok("Hardware updated successfully");
         }
 
-        // Update Software (Admin)
         [Authorize(Roles = "Admin")]
         [HttpPut("software/{assetCode}")]
         public async Task<IActionResult> UpdateSoftware(string assetCode, [FromBody] UpdateSoftwareDto dto)
@@ -101,7 +99,6 @@ namespace AssetManagement.API.Controllers
             return Ok("Software license updated successfully");
         }
 
-        // Delete asset (Admin)
         [Authorize(Roles = "Admin")]
         [HttpDelete("{assetCode}")]
         public async Task<IActionResult> DeleteAsset(string assetCode)
@@ -110,8 +107,6 @@ namespace AssetManagement.API.Controllers
             return Ok("Asset deleted successfully");
         }
 
-        // Get Book by AssetCode (Admin)
-        [Authorize(Roles = "Admin")]
         [HttpGet("book/{assetCode}")]
         public async Task<IActionResult> GetBook(string assetCode)
         {
@@ -123,8 +118,6 @@ namespace AssetManagement.API.Controllers
             return Ok(book);
         }
 
-        // Get Book by AssetCode (Admin)
-        [Authorize(Roles = "Admin")]
         [HttpGet("hardware/{assetCode}")]
         public async Task<IActionResult> GetHardware(string assetCode)
         {
@@ -136,8 +129,6 @@ namespace AssetManagement.API.Controllers
             return Ok(hardware);
         }
 
-        // Get Book by AssetCode (Admin)
-        [Authorize(Roles = "Admin")]
         [HttpGet("software/{assetCode}")]
         public async Task<IActionResult> GetSoftware(string assetCode)
         {

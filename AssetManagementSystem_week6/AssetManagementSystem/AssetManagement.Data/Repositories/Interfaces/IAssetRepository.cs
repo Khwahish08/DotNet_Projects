@@ -39,5 +39,7 @@ namespace AssetManagement.Data.Repositories.Interfaces
         Task<SoftwareLicense?> GetSoftwareByCodeAsync(string assetCode);
         Task<Hardware?> GetHardwareByCodeAsync(string assetCode);
         Task<Book?> GetBookByCodeAsync(string assetCode);
+
+        Task<List<Asset>> SearchByNameAsync(string keyword);
     }
 }

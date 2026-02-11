@@ -5,7 +5,7 @@ namespace AssetManagment.Web.Services.Interfaces
 {
     public interface IAssetApiService
     {
-        Task<List<AssetViewModel>> GetAssetsAsync(string jwtToken);
+        Task<List<AssetResponseDto>> GetAssetsAsync(string jwtToken);
         Task AddBookAsync(CreateBookDto dto, string jwtToken);
         Task AddHardwareAsync(CreateHardwareDto dto, string jwtToken);
         Task AddSoftwareAsync(CreateSoftwareDto dto, string jwtToken);
@@ -19,5 +19,9 @@ namespace AssetManagment.Web.Services.Interfaces
         Task<List<AssetResponseDto>> GetAvailableAssetsAsync(string jwtToken);
         Task<List<AssignedAssetDto>> GetAssignedAssetsForAdminAsync(string jwtToken);
         Task<bool> UnassignAssetAsync(UnassignAssetDto dto, string jwtToken);
+        Task<List<AssetResponseDto>> SearchAssetsAsync(string keyword, string jwtToken);
+        Task<List<AssetResponseDto>> SearchAssetsForAdminAsync(string keyword, string jwtToken);
+
+
     }
 }

@@ -10,7 +10,21 @@
 {
     <p style="color: red">@TempData["Error"]</p>
 }
+@if (TempData["Success"] != null)
+{
+    <p style="color: green">@TempData["Success"]</p>
+}
 
+@if (!Model.Any())
+        {
+            <tr>
+                <td colspan="6" class="text-center">
+                    No assets is assigned.
+                </td>
+            </tr>
+        }
+        else
+        {
 <table class="table table-bordered table-striped" border="1">
     <thead>
         <tr>
@@ -37,3 +51,4 @@
         }
     </tbody>
 </table>
+}
