@@ -58,8 +58,8 @@ namespace AssetManagement.API.Controllers
         }
 
         [Authorize(Roles = "Admin")]
-        [HttpPut("assign")]
-        public async Task<IActionResult> AssignAsset([FromBody] AssignAssetDto dto)
+        [HttpGet("assign")]
+        public async Task<IActionResult> AssignAsset([FromQuery] AssignAssetDto dto)
         {
             await _assetService.AssignAssetByCodeAsync(dto.AssetCode, dto.UserId);
             return Ok("Asset assigned successfully");

@@ -1,15 +1,8 @@
-﻿using AssetManagement.Data.Repositories.Implementations;
-using AssetManagement.Data.Repositories.Interfaces;
+﻿using AssetManagement.Data.Repositories.Interfaces;
 using AssetManagement.DTOs.Assets;
 using AssetManagement.Models.Entities;
 using AssetManagement.Models.Enums;
 using AssetManagement.Services.Interfaces;
-using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AssetManagement.Services.Implementations
 {

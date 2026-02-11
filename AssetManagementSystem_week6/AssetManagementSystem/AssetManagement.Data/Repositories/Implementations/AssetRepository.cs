@@ -4,12 +4,6 @@ using AssetManagement.Models.Entities;
 using AssetManagement.Models.Enums;
 using Microsoft.EntityFrameworkCore;
 
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
 namespace AssetManagement.Data.Repositories.Implementations
 {
     public class AssetRepository : IAssetRepository

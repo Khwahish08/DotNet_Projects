@@ -1,8 +1,8 @@
-using AssetManagment.Web.Models;
-using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
+using EntityFrameworkProject.Models;
+using Microsoft.AspNetCore.Mvc;
 
-namespace AssetManagment.Web.Controllers
+namespace EntityFrameworkProject.Controllers
 {
     public class HomeController : Controller
     {
