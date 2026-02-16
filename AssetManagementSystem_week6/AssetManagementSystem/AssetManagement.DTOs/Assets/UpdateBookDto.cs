@@ -1,10 +1,5 @@
 ﻿using AssetManagement.DTOs.Validations;
-using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AssetManagement.DTOs.Assets
 {
@@ -17,7 +12,6 @@ namespace AssetManagement.DTOs.Assets
 
         [Required(ErrorMessage = "Publish date is required")]
         [PastDate(ErrorMessage = "Publish date must be in the past")]
-        [DataType(DataType.Date)]
         public DateTime PublishDate { get; set; }
     }
 

@@ -1,344 +1,274 @@
-﻿using AssetManagement.Data.Repositories.Interfaces;
+﻿using AssetManagement.Data.UnitOfWork.Interfaces;
 using AssetManagement.DTOs.Assets;
 using AssetManagement.Models.Entities;
-using AssetManagement.Models.Enums;
 using AssetManagement.Services.Interfaces;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
+using System.ComponentModel.DataAnnotations;
 
 namespace AssetManagement.Services.Implementations
 {
     public class AssetService : IAssetService
     {
-        private readonly IAssetRepository _assetRepo;
-        private readonly IAssetRequestRepository _requestRepo;
-        private readonly IUserRepository _userRepository;
-
-        public AssetService(IAssetRepository assetRepo, IAssetRequestRepository requestRepo, IUserRepository userRepository)
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly IEnumerable<IAssetTypeHandler> _handlers;
+        private readonly ILogger<AssetService> _logger;
+        public AssetService(
+            IUnitOfWork unitOfWork,
+            IEnumerable<IAssetTypeHandler> handlers,
+            ILogger<AssetService> logger)
         {
-            _assetRepo = assetRepo;
-            _requestRepo = requestRepo;
-            _userRepository = userRepository;
+            _unitOfWork = unitOfWork;
+            _handlers = handlers;
+            _logger = logger;
         }
 
-        public async Task AddBookAsync(CreateBookDto dto)
+        public async Task<string> AddAssetAsync(AssetDto dto)
         {
-            var assetCode = await GenerateAssetCodeAsync(AssetType.Book);
+            var handler = _handlers
+                .FirstOrDefault(h => h.AssetTypeId == dto.AssetTypeId);
+
+            if (handler == null)
+                throw new Exception("Invalid Asset Type");
+
+            ValidateDetails(dto.Details);
 
             var asset = new Asset
             {
-                AssetCode = assetCode,
-                AssetType = AssetType.Book,
-                IsAssigned = false
+                AssetCode = await GenerateAssetCodeAsync(dto.AssetTypeId),
+                AssetTypeId = dto.AssetTypeId
             };
 
-            await _assetRepo.AddAsync(asset);
-            await _assetRepo.SaveChangesAsync(); 
+            //try
+            //{
+            //    await _unitOfWork.Assets.AddAsync(asset);
+            //    await _unitOfWork.SaveChangesAsync();
+            //}
+            //catch (Exception ex)
+            //{
+            //    throw new Exception("First save failed: " + ex.InnerException?.Message);
+            //}
 
-            var book = new Book
+            try
             {
-                Name = dto.Name,
-                Author = dto.Author,
-                PublishDate = dto.PublishDate,
-                AssetId = asset.AssetId
-            };
-
-            await _assetRepo.AddBookAsync(book);
-            await _assetRepo.SaveChangesAsync();
-        }
-
-        public async Task AddHardwareAsync(CreateHardwareDto dto)
-        {
-            var assetCode = await GenerateAssetCodeAsync(AssetType.Hardware);
-
-            var asset = new Asset
+                await _unitOfWork.Assets.AddAsync(asset);
+                await _unitOfWork.SaveChangesAsync();
+                await handler.CreateAsync(asset.AssetId, dto.Details);
+                await _unitOfWork.SaveChangesAsync();
+            }
+            catch (Exception ex)
             {
-                AssetCode = assetCode,
-                AssetType = AssetType.Hardware,
-                IsAssigned = false
-            };
-
-            await _assetRepo.AddAsync(asset);
-            await _assetRepo.SaveChangesAsync(); 
-
-            var hardware = new Hardware
-            {
-                Name = dto.Name,
-                Manufacturer = dto.Manufacturer,
-                WarrantyYears = dto.WarrantyYears,
-                AssetId = asset.AssetId
-            };
-
-            await _assetRepo.AddHardwareAsync(hardware);
-            await _assetRepo.SaveChangesAsync();
-        }
-
-        public async Task AddSoftwareAsync(CreateSoftwareDto dto)
-        {
-            var assetCode = await GenerateAssetCodeAsync(AssetType.SoftwareLicense);
-
-            var asset = new Asset
-            {
-                AssetCode = assetCode,
-                AssetType = AssetType.SoftwareLicense,
-                IsAssigned = false
-            };
-
-            await _assetRepo.AddAsync(asset);
-            await _assetRepo.SaveChangesAsync(); 
-
-            var software = new SoftwareLicense
-            {
-                Name = dto.Name,
-                LicenseKey = dto.LicenseKey,
-                ExpiryDate = dto.ExpiryDate,
-                AssetId = asset.AssetId
-            };
-
-            await _assetRepo.AddSoftwareAsync(software);
-            await _assetRepo.SaveChangesAsync();
-        }
-
-        public async Task UnassignAssetAsync(string assetCode)
-        {
-            var asset = await _assetRepo.GetByCodeAsync(assetCode)
-                ?? throw new Exception("Asset not found");
-
-            if (!asset.IsAssigned)
-                throw new Exception("Asset is not assigned");
-
-            asset.IsAssigned = false;
-            asset.AssignedToUserId = null;
-
-            await _assetRepo.SaveChangesAsync();
-        }
-
-        public async Task<IEnumerable<AssetDto>> GetAssetsByUserAsync(int userId)
-        {
-            var assets = await _assetRepo.GetByUserIdAsync(userId);
-
-            return assets.Select(a => new AssetDto
-            {
-                AssetCode = a.AssetCode,
-                AssetType = a.AssetType.ToString(),
-                IsAssigned = a.IsAssigned,
-                AssignedToUserName = a.AssignedToUser?.FullName,
-                Name = a.AssetType switch
-                {
-                    AssetType.Book => a.Book?.Name,
-                    AssetType.Hardware => a.Hardware?.Name,
-                    AssetType.SoftwareLicense => a.SoftwareLicense?.Name,
-                    _ => null
-                }
-            });
-        }
-
-        public async Task<IEnumerable<Asset>> GetAllAssignedAssetsAsync()
-            => await _assetRepo.GetAllAssignedAsync();
-
-        public async Task<IEnumerable<AssetResponseDto>> SearchAssetsAsync(string keyword, string role)
-        {
-            var assets = await _assetRepo.SearchByNameAsync(keyword);
-
-            if (role == "Employee")
-            {
-                assets = assets
-                    .Where(a => !a.IsAssigned)
-                    .ToList();
+                throw new Exception("Save failed: " + ex.InnerException?.Message);
             }
 
-            return assets.Select(a => new AssetResponseDto
-            {
-                AssetCode = a.AssetCode,
-                AssetType = a.AssetType,
-                Name = GetAssetName(a),
-                IsAssigned = a.IsAssigned,
-                AssignedToEmail = a.AssignedToUser?.Email
-            });
+            return asset.AssetCode;
         }
 
 
-        public async Task DeleteAssetAsync(string assetCode)
+        public async Task UpdateAssetAsync(UpdateAssetDto dto)
         {
-            var asset = await _assetRepo.GetByCodeAsync(assetCode);
+            var asset = await _unitOfWork.Assets
+                .GetAll()
+                .FirstOrDefaultAsync(a => a.AssetCode == dto.AssetCode && !a.IsDeleted);
 
             if (asset == null)
                 throw new Exception("Asset not found");
 
-            await _assetRepo.DeleteAsync(asset);
-            await _assetRepo.SaveChangesAsync();
+            ValidateDetails(dto.Details);
+
+            var handler = _handlers
+                .FirstOrDefault(h => h.AssetTypeId == asset.AssetTypeId);
+
+            if (handler == null)
+                throw new Exception("Handler not found");
+
+            await handler.UpdateAsync(asset.AssetId, dto.Details);
+
+            await _unitOfWork.SaveChangesAsync();
         }
 
-        private async Task<string> GenerateAssetCodeAsync(AssetType type)
+        public async Task<AssetResponseDto> GetByCodeAsync(string assetCode)
         {
-            string prefix = type switch
+            var asset = await _unitOfWork.Assets
+                .GetAll()
+                .Include(a => a.AssetType)
+                .FirstOrDefaultAsync(a => a.AssetCode == assetCode && !a.IsDeleted);
+
+            if (asset == null)
+                throw new Exception("Asset not found");
+
+            var handler = _handlers
+                .FirstOrDefault(h => h.AssetTypeId == asset.AssetTypeId);
+
+            if (handler == null)
+                throw new Exception("Handler not found");
+
+            var details = await handler.GetDetailsAsync(asset.AssetId);
+
+            return new AssetResponseDto
             {
-                AssetType.Book => "B",
-                AssetType.Hardware => "H",
-                AssetType.SoftwareLicense => "S",
-                _ => throw new ArgumentOutOfRangeException()
+                AssetCode = asset.AssetCode,
+                AssetType = asset.AssetType.AssetTypeName,
+                Details = details
             };
+        }
 
-            var lastCode = await _assetRepo.GetLastAssetCodeAsync(type);
+        public async Task<IEnumerable<AssetResponseDto>> GetAllAssetsAsync()
+        {
+            var assets = await _unitOfWork.Assets
+                .GetAll()
+                .Include(a => a.AssetType)
+                .ToListAsync();
 
-            int nextNumber = 1;
+            var result = new List<AssetResponseDto>();
 
-            if (!string.IsNullOrEmpty(lastCode))
+            foreach (var asset in assets)
             {
-                nextNumber = int.Parse(lastCode.Substring(1)) + 1;
+                var handler = _handlers.FirstOrDefault(h => h.AssetTypeId == asset.AssetTypeId);
+
+                if (handler == null)
+                    continue;
+
+                var details = await handler.GetDetailsAsync(asset.AssetId);
+
+                result.Add(new AssetResponseDto
+                {
+                    AssetCode = asset.AssetCode,
+                    AssetType = asset.AssetType.AssetTypeName,
+                    Details = details
+                });
             }
 
-            return $"{prefix}{nextNumber:D4}";
+            return result;
         }
 
-        public async Task UpdateBookAsync(string assetCode, UpdateBookDto dto)
+        public async Task<IEnumerable<AssetResponseDto>> GetAllAvailableAssetsAsync()
         {
-            var asset = await _assetRepo.GetBookAssetByCodeAsync(assetCode)
-                ?? throw new Exception("Book not found");
+            var assets = await _unitOfWork.Assets
+                .GetAll()
+                .Include(a => a.AssetType)
+                .ToListAsync();
 
-            asset.Book!.Name = dto.Name;
-            asset.Book.Author = dto.Author;
-            asset.Book.PublishDate = dto.PublishDate;
+            var result = new List<AssetResponseDto>();
 
-            await _assetRepo.SaveChangesAsync();
-        }
-
-
-        public async Task UpdateHardwareAsync(string assetCode, UpdateHardwareDto dto)
-        {
-            var asset = await _assetRepo.GetHardwareAssetByCodeAsync(assetCode)
-                ?? throw new Exception("Hardware not found");
-
-            asset.Hardware!.Name = dto.Name;
-            asset.Hardware.Manufacturer = dto.Manufacturer;
-            asset.Hardware.WarrantyYears = dto.WarrantyYears;
-
-            await _assetRepo.SaveChangesAsync();
-        }
-
-        public async Task UpdateSoftwareAsync(string assetCode, UpdateSoftwareDto dto)
-        {
-            var asset = await _assetRepo.GetSoftwareAssetByCodeAsync(assetCode)
-                ?? throw new Exception("Software not found");
-
-            asset.SoftwareLicense!.Name = dto.Name;
-            asset.SoftwareLicense.LicenseKey = dto.LicenseKey;
-            asset.SoftwareLicense.ExpiryDate = dto.ExpiryDate;
-
-            await _assetRepo.SaveChangesAsync();
-        }
-
-        public async Task AssignAssetByCodeAsync(string assetCode, int userId)
-        {
-            var asset = await _assetRepo.GetByCodeAsync(assetCode)
-                ?? throw new Exception("Asset not found");
-
-            if (asset.IsAssigned)
-                throw new Exception("Asset already assigned");
-
-            asset.AssignedToUserId = userId;
-            asset.IsAssigned = true;
-
-            await _assetRepo.SaveChangesAsync();
-        }
-
-        public async Task<List<AssignedAssetDto>> GetAssignedAssetsForAdminAsync()
-        {
-            var assets = await _assetRepo.GetAllAssignedAsync();
-
-            return assets.Select(a => new AssignedAssetDto
+            foreach (var asset in assets)
             {
-                AssetCode = a.AssetCode,
+                var handler = _handlers.FirstOrDefault(h => h.AssetTypeId == asset.AssetTypeId && !asset.IsAssigned);
 
-                Name = a.AssetType switch
+                if (handler == null)
+                    continue;
+
+                var details = await handler.GetDetailsAsync(asset.AssetId);
+
+                result.Add(new AssetResponseDto
                 {
-                    AssetType.Book => a.Book?.Name ?? "(No Name)",
-                    AssetType.Hardware => a.Hardware?.Name ?? "(No Name)",
-                    AssetType.SoftwareLicense => a.SoftwareLicense?.Name ?? "(No Name)",
-                    _ => "(Unknown)"
-                },
+                    AssetCode = asset.AssetCode,
+                    AssetType = asset.AssetType.AssetTypeName,
+                    Details = details
+                });
+            }
 
-                AssignedToEmail = a.AssignedToUser?.Email ?? "(Unassigned)"
-            }).ToList();
+            return result;
         }
 
-
-        public async Task<List<AssetResponseDto>> GetAssetsForUserAsync(string role)
+        public async Task DeleteAssetAsync(string assetCode)
         {
-            var assets = role == "Admin"
-                ? await _assetRepo.GetAllAssetsWithDetailsAsync()
-                : await _assetRepo.GetAllUnassignedAssetsAsync(); 
+            var asset = await _unitOfWork.Assets
+                .GetAll()
+                .FirstOrDefaultAsync(a => a.AssetCode == assetCode);
 
-            return assets.Select(a => new AssetResponseDto
+            if (asset == null)
+                throw new Exception("Asset not found");
+
+            asset.IsDeleted = true;
+
+            await _unitOfWork.SaveChangesAsync();
+        }
+
+        public async Task<IEnumerable<AssetResponseDto>> SearchByNameAsync(string name)
+        {
+            var assetIds = new List<int>();
+
+            foreach (var handler in _handlers)
             {
-                AssetCode = a.AssetCode,
-                AssetType = a.AssetType,
-                IsAssigned = role == "Admin" ? a.IsAssigned : false, 
-                Name = a.AssetType switch
+                var ids = await handler.SearchAssetIdsByNameAsync(name);
+                assetIds.AddRange(ids);
+            }
+
+            if (!assetIds.Any())
+                return Enumerable.Empty<AssetResponseDto>();
+
+            var assets = await _unitOfWork.Assets
+                .GetAll()
+                .Include(a => a.AssetType)
+                .Where(a => assetIds.Contains(a.AssetId) && !a.IsDeleted)
+                .ToListAsync();
+
+            var result = new List<AssetResponseDto>();
+
+            foreach (var asset in assets)
+            {
+                var handler = _handlers
+                    .FirstOrDefault(h => h.AssetTypeId == asset.AssetTypeId);
+
+                if (handler == null)
+                    continue;
+
+                var details = await handler.GetDetailsAsync(asset.AssetId);
+
+                result.Add(new AssetResponseDto
                 {
-                    AssetType.Book => a.Book!.Name,
-                    AssetType.Hardware => a.Hardware!.Name,
-                    AssetType.SoftwareLicense => a.SoftwareLicense!.Name,
-                    _ => string.Empty
-                },
-                AssignedToEmail = role == "Admin" ? a.AssignedToUser?.Email : null
-            }).ToList();
-        }
+                    AssetCode = asset.AssetCode,
+                    AssetType = asset.AssetType.AssetTypeName,
+                    Details = details
+                });
+            }
 
-        public async Task<UpdateBookDto?> GetBookByCodeAsync(string assetCode)
+            return result;
+        }
+        private async Task<string> GenerateAssetCodeAsync(int assetTypeId)
         {
-            var book = await _assetRepo.GetBookByCodeAsync(assetCode);
-
-            if (book == null)
-                return null;
-
-            return new UpdateBookDto
+            string prefix = assetTypeId switch
             {
-                Name = book.Name,
-                Author = book.Author,
-                PublishDate = book.PublishDate
+                1 => "B",
+                2 => "H",
+                3 => "S",
+                _ => "X"
             };
+
+            var lastAsset = await _unitOfWork.Assets
+                .GetAll()
+                .IgnoreQueryFilters() 
+                .Where(a => a.AssetTypeId == assetTypeId)
+                .OrderByDescending(a => a.AssetId) 
+                .FirstOrDefaultAsync();
+
+            int lastNumber = 0;
+
+            if (lastAsset != null)
+            {
+                var codeNumberPart = lastAsset.AssetCode.Substring(1);
+                if (!int.TryParse(codeNumberPart, out lastNumber))
+                    lastNumber = 0;
+            }
+
+            return $"{prefix}{(lastNumber + 1):D4}";
         }
 
-        public async Task<UpdateHardwareDto?> GetHardwareByCodeAsync(string assetCode)
+        private void ValidateDetails(object details)
         {
-            var hardware = await _assetRepo.GetHardwareByCodeAsync(assetCode);
+            var context = new ValidationContext(details);
+            var results = new List<ValidationResult>();
 
-            if (hardware == null)
-                return null;
-
-            return new UpdateHardwareDto
+            if (!Validator.TryValidateObject(details, context, results, true))
             {
-                Name = hardware.Name,
-                Manufacturer = hardware.Manufacturer,
-                WarrantyYears = hardware.WarrantyYears
-            };
+                var errors = string.Join(", ", results.Select(r => r.ErrorMessage));
+                throw new ValidationException(errors);
+            }
         }
 
-        public async Task<UpdateSoftwareDto?> GetSoftwareByCodeAsync(string assetCode)
-        {
-            var software = await _assetRepo.GetSoftwareByCodeAsync(assetCode);
-
-            if (software == null)
-                return null;
-
-            return new UpdateSoftwareDto
-            {
-                Name = software.Name,
-                LicenseKey = software.LicenseKey,
-                ExpiryDate = software.ExpiryDate
-            };
-        }
-
-        private static string GetAssetName(Asset asset)
-        {
-            return asset.AssetType switch
-            {
-                AssetType.Book => asset.Book?.Name,
-                AssetType.Hardware => asset.Hardware?.Name,
-                AssetType.SoftwareLicense => asset.SoftwareLicense?.Name,
-                _ => "-"
-            };
-        }
-
+        
     }
 }
+
 

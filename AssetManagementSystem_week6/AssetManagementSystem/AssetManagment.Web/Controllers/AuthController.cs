@@ -1,8 +1,6 @@
-﻿using AssetManagement.Models.Enums;
-using AssetManagment.Web.Services.Interfaces;
+﻿using AssetManagment.Web.Services.Interfaces;
 using AssetManagment.Web.ViewModels;
 using Microsoft.AspNetCore.Mvc;
-using System.Security.Claims;
 
 public class AuthController : Controller
 {

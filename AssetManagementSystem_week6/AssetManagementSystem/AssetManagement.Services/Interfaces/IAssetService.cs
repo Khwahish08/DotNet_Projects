@@ -1,39 +1,15 @@
 ﻿using AssetManagement.DTOs.Assets;
-using AssetManagement.DTOs.Requests;
-using AssetManagement.Models.Entities;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AssetManagement.Services.Interfaces
 {
     public interface IAssetService
     {
-        Task AddBookAsync(CreateBookDto dto);
-        Task AddHardwareAsync(CreateHardwareDto dto);
-        Task AddSoftwareAsync(CreateSoftwareDto dto);
-        
+        Task<string> AddAssetAsync(AssetDto dto);
+        Task UpdateAssetAsync(UpdateAssetDto dto);
+        Task<IEnumerable<AssetResponseDto>> SearchByNameAsync(string name);
+        Task<AssetResponseDto> GetByCodeAsync(string assetCode);
+        Task<IEnumerable<AssetResponseDto>> GetAllAssetsAsync();
+        Task<IEnumerable<AssetResponseDto>> GetAllAvailableAssetsAsync();
         Task DeleteAssetAsync(string assetCode);
-        Task<IEnumerable<AssetResponseDto>> SearchAssetsAsync(string keyword, string role);
-
-        Task AssignAssetByCodeAsync(string assetCode, int userId);
-
-        Task UnassignAssetAsync(string assetCode);
-
-        Task<IEnumerable<AssetDto>> GetAssetsByUserAsync(int userId);
-        Task<IEnumerable<Asset>> GetAllAssignedAssetsAsync();
-        Task UpdateBookAsync(string assetCode, UpdateBookDto dto);
-        Task UpdateSoftwareAsync(string assetCode, UpdateSoftwareDto dto);
-        Task UpdateHardwareAsync(string assetCode, UpdateHardwareDto dto);
-        Task<List<AssignedAssetDto>> GetAssignedAssetsForAdminAsync();
-        Task<List<AssetResponseDto>> GetAssetsForUserAsync(string role);
-
-        Task<UpdateHardwareDto?> GetHardwareByCodeAsync(string assetCode);
-        Task<UpdateSoftwareDto?> GetSoftwareByCodeAsync(string assetCode);
-
-        Task<UpdateBookDto?> GetBookByCodeAsync(string assetCode);
-
     }
 }

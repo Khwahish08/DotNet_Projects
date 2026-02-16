@@ -4,5 +4,4 @@
   <Project Path="AssetManagement.DTOs/AssetManagement.DTOs.csproj" />
   <Project Path="AssetManagement.Models/AssetManagement.Models.csproj" />
   <Project Path="AssetManagement.Services/AssetManagement.Services.csproj" />
-  <Project Path="AssetManagment.Web/AssetManagment.Web.csproj" />
 </Solution>

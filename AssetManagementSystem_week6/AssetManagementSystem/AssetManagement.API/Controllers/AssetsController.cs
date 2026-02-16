@@ -11,147 +11,111 @@ namespace AssetManagement.API.Controllers
     public class AssetsController : ControllerBase
     {
         private readonly IAssetService _assetService;
+        private readonly ILogger<AssetsController> _logger;
 
-        public AssetsController(IAssetService assetService)
+        public AssetsController(IAssetService assetService, ILogger<AssetsController> logger)
         {
             _assetService = assetService;
+            _logger = logger;
         }
 
-        [Authorize(Roles = "Admin")]
-        [HttpPost("book")]
-        public async Task<IActionResult> AddBook([FromBody] CreateBookDto dto)
-        {
-            await _assetService.AddBookAsync(dto);
-            return Ok("Asset added successfully");
-        }
-
-        [Authorize(Roles = "Admin")]
-        [HttpPost("hardware")]
-        public async Task<IActionResult> AddHardware(CreateHardwareDto dto)
-        {
-            await _assetService.AddHardwareAsync(dto);
-            return Ok("Asset added successfully");
-        }
-
-        [Authorize(Roles = "Admin")]
-        [HttpPost("software")]
-        public async Task<IActionResult> AddSoftware(CreateSoftwareDto dto)
-        {
-            await _assetService.AddSoftwareAsync(dto);
-            return Ok("Asset added successfully");
-        }
-
+        [Authorize(Roles ="Admin")]
         [HttpGet]
-        public async Task<IActionResult> GetAssets()
+        public async Task<IActionResult> GetAllAssets()
         {
-            var role = User.IsInRole("Admin") ? "Admin" : "Employee";
-            var assets = await _assetService.GetAssetsForUserAsync(role);
+            var assets = await _assetService.GetAllAssetsAsync();
             return Ok(assets);
         }
 
-        [HttpGet("search")]
-        public async Task<IActionResult> SearchAsset([FromQuery] string keyword)
+        [HttpGet("{assetCode}")]
+        public async Task<IActionResult> GetAsset(string assetCode)
         {
-            var role = User.IsInRole("Admin") ? "Admin" : "Employee";
-            var result = await _assetService.SearchAssetsAsync(keyword, role);
+            try
+            {
+                _logger.LogInformation("Fetching asset {AssetCode}", assetCode);
+                var result = await _assetService.GetByCodeAsync(assetCode);
+                _logger.LogInformation("Asset {AssetCode} fetched successfully", assetCode);
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error fetching asset {AssetCode}", assetCode);
+                return NotFound(ex.Message);
+            }
+        }
+
+        [HttpGet("search")]
+        public async Task<IActionResult> Search([FromQuery] string name)
+        {
+            if (string.IsNullOrWhiteSpace(name))
+                return BadRequest("Name is required");
+
+            var result = await _assetService.SearchByNameAsync(name);
             return Ok(result);
         }
 
-        [Authorize(Roles = "Admin")]
-        [HttpGet("assign")]
-        public async Task<IActionResult> AssignAsset([FromQuery] AssignAssetDto dto)
+        [HttpGet("available")]
+        public async Task<IActionResult> GetAvailableAsset()
         {
-            await _assetService.AssignAssetByCodeAsync(dto.AssetCode, dto.UserId);
-            return Ok("Asset assigned successfully");
+            var assets = await _assetService.GetAllAvailableAssetsAsync();
+            return Ok(assets);
         }
 
         [Authorize(Roles = "Admin")]
-        [HttpPut("unassign")]
-        public async Task<IActionResult> UnassignAsset([FromBody] UnassignAssetDto dto)
+        [HttpPost]
+        public async Task<ActionResult<string>> CreateAsset([FromBody] AssetDto dto)
         {
-            await _assetService.UnassignAssetAsync(dto.AssetCode);
-            return Ok("Asset unassigned successfully");
+            int id = dto.AssetTypeId;
+            var data = dto.Details;
+
+            try
+            {
+                var assetCode = await _assetService.AddAssetAsync(dto);
+
+                return CreatedAtAction(
+                    nameof(GetAsset),
+                    new { assetCode },
+                    assetCode
+                    );
+
+            }
+            catch (Exception exception)
+            {
+                return BadRequest(exception.Message);
+            }
         }
 
         [Authorize(Roles = "Admin")]
-        [HttpPut("book/{assetCode}")]
-        public async Task<IActionResult> UpdateBook(string assetCode, [FromBody] UpdateBookDto dto)
+        [HttpPut]
+        public async Task<IActionResult> UpdateAsset([FromBody] UpdateAssetDto dto)
         {
-            await _assetService.UpdateBookAsync(assetCode, dto);
-            return Ok("Book updated successfully");
-        }
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
 
-        [Authorize(Roles = "Admin")]
-        [HttpPut("hardware/{assetCode}")]
-        public async Task<IActionResult> UpdateHardware(string assetCode, [FromBody] UpdateHardwareDto dto)
-        {
-            await _assetService.UpdateHardwareAsync(assetCode, dto);
-            return Ok("Hardware updated successfully");
-        }
-
-        [Authorize(Roles = "Admin")]
-        [HttpPut("software/{assetCode}")]
-        public async Task<IActionResult> UpdateSoftware(string assetCode, [FromBody] UpdateSoftwareDto dto)
-        {
-            await _assetService.UpdateSoftwareAsync(assetCode, dto);
-            return Ok("Software license updated successfully");
+            try
+            {
+                await _assetService.UpdateAssetAsync(dto);
+                return NoContent();  
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);  
+            }
         }
 
         [Authorize(Roles = "Admin")]
         [HttpDelete("{assetCode}")]
-        public async Task<IActionResult> DeleteAsset(string assetCode)
+        public async Task<IActionResult> Delete(string assetCode)
         {
-            await _assetService.DeleteAssetAsync(assetCode);
-            return Ok("Asset deleted successfully");
+            try
+            {
+                await _assetService.DeleteAssetAsync(assetCode);
+                return NoContent();
+            }
+            catch (Exception exception)
+            {
+                return NotFound(exception.Message);
+            }
         }
-
-        [HttpGet("book/{assetCode}")]
-        public async Task<IActionResult> GetBook(string assetCode)
-        {
-            var book = await _assetService.GetBookByCodeAsync(assetCode);
-
-            if (book == null)
-                return NotFound();
-
-            return Ok(book);
-        }
-
-        [HttpGet("hardware/{assetCode}")]
-        public async Task<IActionResult> GetHardware(string assetCode)
-        {
-            var hardware = await _assetService.GetHardwareByCodeAsync(assetCode);
-
-            if (hardware == null)
-                return NotFound();
-
-            return Ok(hardware);
-        }
-
-        [HttpGet("software/{assetCode}")]
-        public async Task<IActionResult> GetSoftware(string assetCode)
-        {
-            var software = await _assetService.GetSoftwareByCodeAsync(assetCode);
-
-            if (software == null)
-                return NotFound();
-
-            return Ok(software);
-        }
-
-        [HttpGet("available")]
-        public async Task<IActionResult> GetAvailableAssets()
-        {
-            var assets = await _assetService.GetAssetsForUserAsync("Employee"); 
-            return Ok(assets);
-        }
-
-        [Authorize(Roles = "Admin")]
-        [HttpGet("assigned")]
-        public async Task<IActionResult> GetAssignedAssets()
-        {
-                var assignedAssets = await _assetService.GetAssignedAssetsForAdminAsync();
-                return Ok(assignedAssets);
-        }
-
     }
 }

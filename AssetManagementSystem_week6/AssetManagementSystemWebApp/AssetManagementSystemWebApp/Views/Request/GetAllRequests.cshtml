@@ -1,0 +1,57 @@
+﻿@using AssetManagementSystemWebApp.ViewModels.Requests
+@model List<AssetRequestViewModel>
+
+<h2>All Requests</h2>
+
+@if (!Model.Any())
+{
+    <div class="empty-state">
+        No requests found.
+    </div>
+}
+else
+{
+<table class="styled-table">
+    <thead>
+        <tr>
+            <th>Request #</th>
+            <th>Asset</th>
+            <th>Employee Name</th>
+            <th>Status</th>
+            <th>Request Date</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var request in Model)
+        {
+            <tr>
+                <td>@request.RequestNumber</td>
+                <td>@request.AssetCode</td>
+                <td>@request.UserName</td>
+                <td>@request.Status</td>
+                <td>@request.RequestDate</td>
+                    <td class="actions">
+                        @if (request.Status == "Pending")
+                        {
+                            <a asp-action="Approve"
+                               asp-route-requestNumber="@request.RequestNumber"
+                               class="btn-approve">Approve</a>
+
+                            <a asp-action="Reject"
+                               asp-route-requestNumber="@request.RequestNumber"
+                               class="btn-reject">Reject</a>
+                        }
+
+                        @if (request.Status == "Approved")
+                        {
+                            <a asp-action="Unassign"
+                               asp-route-requestNumber="@request.RequestNumber"
+                               class="btn-unassign">Unassign</a>
+                        }
+                    </td>
+            </tr>
+        }
+    </tbody>
+</table>
+}

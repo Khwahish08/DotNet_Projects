@@ -1,0 +1,2 @@
+2026-02-17 04:55:50.821 +05:30 [INF] Fetching asset H0002
+2026-02-17 04:55:50.985 +05:30 [INF] Asset H0002 fetched successfully

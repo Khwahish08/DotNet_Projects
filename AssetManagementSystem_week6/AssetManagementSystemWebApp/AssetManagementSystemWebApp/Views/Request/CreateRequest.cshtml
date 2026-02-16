@@ -1,0 +1,13 @@
+﻿@using AssetManagementSystemWebApp.ViewModels.Requests
+@model CreateRequestViewModel
+
+<h2>Create Asset Request</h2>
+
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label asp-for="AssetCode"></label>
+        <input asp-for="AssetCode" class="form-control" readonly />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Request</button>
+</form>

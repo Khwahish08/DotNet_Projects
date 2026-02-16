@@ -1,0 +1,46 @@
+﻿@{
+    var role = Context.Session.GetString("Role");
+    var fullName = Context.Session.GetString("FullName");
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Asset Management System</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+
+    @if (!string.IsNullOrEmpty(role))
+    {
+        <nav class="navbar">
+            <div class="nav-left">
+                <span class="logo">AssetManager</span>
+
+                <a asp-controller="Assets" asp-action="Index">Home</a>
+
+                @if (role == "Admin")
+                {
+                    <a asp-controller="Assets" asp-action="GetAllAssets">Assets</a>
+                    <a asp-controller="Request" asp-action="GetAllRequests">Requests</a>
+                }
+                else
+                {
+                    <a asp-controller="Assets" asp-action="GetAvailableAssets">Assets</a>
+                    <a asp-controller="Request" asp-action="GetEmployeeRequests">My Requests</a>
+                }
+                <a asp-controller="Auth" asp-action="Logout">Logout</a>
+            </div>
+        </nav>
+    }
+
+    <div class="container">
+        @RenderBody()
+    </div>
+
+    @section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+</body>
+</html>

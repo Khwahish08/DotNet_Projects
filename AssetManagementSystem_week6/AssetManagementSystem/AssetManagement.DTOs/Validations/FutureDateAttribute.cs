@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace AssetManagement.DTOs.Validations
 {
@@ -18,18 +13,16 @@ namespace AssetManagement.DTOs.Validations
                 return ValidationResult.Success;
             }
 
-            if (value is not DateTime date)
+            if (value is DateTime dateTime)
             {
-                return new ValidationResult("Invalid date value");
+                if (dateTime.Date <= DateTime.UtcNow.Date)
+                {
+                    return new ValidationResult(ErrorMessage ?? "Date must be in the future");
+                }
+                return ValidationResult.Success;
             }
 
-            if (date.Date <= DateTime.Today)
-            {
-                return new ValidationResult(
-                    ErrorMessage ?? "Date must be in the future");
-            }
-
-            return ValidationResult.Success;
+            return new ValidationResult("Invalid date format");
         }
     }
 }

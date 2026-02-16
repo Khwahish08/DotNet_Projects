@@ -1,0 +1,55 @@
+﻿@using AssetManagementSystemWebApp.ViewModels.Assets
+@model List<AssetViewModel>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+<h2>Available Assets</h2>
+
+ @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="6" class="text-center">
+                    No assets are available.
+                </td>
+            </tr>
+        }
+        else
+        {
+<table class="styled-table">
+    <thead>
+        <tr>
+            <th>Code</th>
+            <th>Type</th>
+            <th>Details</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var asset in Model)
+        {
+            <tr>
+                <td>@asset.AssetCode</td>
+                <td>@asset.AssetType</td>
+                    <td>
+                        <a asp-action="ViewDetails"
+                           asp-route-assetCode="@asset.AssetCode">Details</a>
+                    </td>
+                <td>
+                    <a asp-controller="Request"
+                        asp-action="CreateRequest"
+                        asp-route-assetCode="@asset.AssetCode"
+                        class="btn-primary">
+                        Request
+                    </a>
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+}
