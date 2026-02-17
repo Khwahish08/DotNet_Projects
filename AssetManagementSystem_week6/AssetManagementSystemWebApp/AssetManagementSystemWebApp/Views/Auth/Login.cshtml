@@ -5,6 +5,7 @@
 <div class="auth-container">
     <div class="auth-card">
         <h2>Login</h2>
+        <div asp-validation-summary="All" class="text-danger"></div>
 
         <form asp-action="Login" method="post">
             <input asp-for="Email" placeholder="Email" />

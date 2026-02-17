@@ -4,6 +4,7 @@ using AssetManagement.Models.Entities;
 using AssetManagement.Services.Interfaces;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 using System.Security.Claims;
 
 namespace AssetManagement.Services.Implementations
@@ -13,26 +14,44 @@ namespace AssetManagement.Services.Implementations
 
         private readonly IUnitOfWork _unitOfWork;
         private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly ILogger<RequestService> _logger;   
 
         public RequestService(
             IUnitOfWork unitOfWork,
-            IHttpContextAccessor httpContextAccessor)
+            IHttpContextAccessor httpContextAccessor, 
+            ILogger<RequestService> logger)
         {
             _unitOfWork = unitOfWork;
             _httpContextAccessor = httpContextAccessor;
+            _logger = logger;
         }
 
         public async Task<string> CreateRequestAsync(CreateAssetRequestDto dto)
         {
+            var email = _httpContextAccessor.HttpContext?
+                .User?
+                .FindFirst(ClaimTypes.Email)?.Value ?? "UnknownUser";
+
+            _logger.LogInformation(
+                "Fetching asset {AssetCode} for request by {Email}",
+                dto.AssetCode,
+                email);
+
             var asset = await _unitOfWork.Assets
                 .GetAll()
                 .FirstOrDefaultAsync(a => a.AssetCode == dto.AssetCode && !a.IsDeleted);
 
             if (asset == null)
+            {
+                _logger.LogWarning(
+                    "Asset {AssetCode} not found for request by {Email}",
+                    dto.AssetCode,
+                    email);
+
                 throw new Exception("Asset not found");
+            }
 
             var userId = GetCurrentUserId();
-
             var requestNumber = GenerateRequestNumber(asset.AssetCode);
 
             var request = new AssetRequest
@@ -40,11 +59,17 @@ namespace AssetManagement.Services.Implementations
                 AssetId = asset.AssetId,
                 UserId = userId,
                 AssetRequestNumber = requestNumber,
-                RequestStatusId = 3, 
+                RequestStatusId = 3
             };
 
             await _unitOfWork.AssetRequests.AddAsync(request);
             await _unitOfWork.SaveChangesAsync();
+
+            _logger.LogInformation(
+                "Request {RequestNumber} created for AssetId {AssetId} by {Email}",
+                requestNumber,
+                asset.AssetId,
+                email);
 
             return requestNumber;
         }
@@ -72,32 +97,53 @@ namespace AssetManagement.Services.Implementations
                 ReturnDate = r.ReturnDate
             });
         }
-
         public async Task ApproveRequestAsync(string requestNumber)
         {
+            var email = _httpContextAccessor.HttpContext?
+                .User?
+                .FindFirst(ClaimTypes.Email)?.Value ?? "UnknownUser";
+
+            _logger.LogInformation(
+                "Admin {Email} attempting to approve request {RequestNumber}",
+                email,
+                requestNumber);
+
             var request = await _unitOfWork.AssetRequests
                 .GetAll()
                 .Include(r => r.Asset)
                 .FirstOrDefaultAsync(r => r.AssetRequestNumber == requestNumber);
 
             if (request == null)
+            {
+                _logger.LogWarning(
+                    "Request {RequestNumber} not found for approval by {Email}",
+                    requestNumber,
+                    email);
+
                 throw new Exception("Request not found");
+            }
 
             if (request.RequestStatusId != 3)
+            {
+                _logger.LogWarning(
+                    "Invalid approval attempt for {RequestNumber} by {Email}",
+                    requestNumber,
+                    email);
+
                 throw new Exception("Only pending requests can be approved");
+            }
 
-            if (request.Asset.IsAssigned)
-                throw new Exception("Asset is already assigned");
-
-            var issueDate = DateTime.UtcNow;
-
-            request.RequestStatusId = 1; 
-            request.IssueDate = issueDate;
-            request.ReturnDate = issueDate.AddDays(7);
-
-            request.Asset.IsAssigned = true; 
+            request.RequestStatusId = 1;
+            request.IssueDate = DateTime.UtcNow;
+            request.ReturnDate = DateTime.UtcNow.AddDays(7);
+            request.Asset.IsAssigned = true;
 
             await _unitOfWork.SaveChangesAsync();
+
+            _logger.LogInformation(
+                "Request {RequestNumber} approved successfully by {Email}",
+                requestNumber,
+                email);
         }
 
         public async Task RejectRequestAsync(string requestNumber)
