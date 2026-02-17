@@ -1,6 +1,7 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using AssetManagement.DTOs.Assets;
+using System.ComponentModel.DataAnnotations;
 
-namespace AssetManagement.DTOs.Assets
+namespace AssetManagement.DTOs.Hardwares
 {
     public class CreateHardwareDto : CreateAssetBaseDto
     {

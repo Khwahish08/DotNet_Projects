@@ -1,4 +1,5 @@
-﻿using AssetManagement.DTOs.Validations;
+﻿using AssetManagement.DTOs.Assets;
+using AssetManagement.DTOs.Validations;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -6,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace AssetManagement.DTOs.Assets
+namespace AssetManagement.DTOs.Books
 {
     public class BookDetailsDto : AssetDetailsDto
     {

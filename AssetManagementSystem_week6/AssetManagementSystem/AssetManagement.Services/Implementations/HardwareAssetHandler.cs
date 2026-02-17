@@ -1,5 +1,5 @@
 ﻿using AssetManagement.Data.UnitOfWork.Interfaces;
-using AssetManagement.DTOs.Assets;
+using AssetManagement.DTOs.Hardwares;
 using AssetManagement.Models.Entities;
 using AssetManagement.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;

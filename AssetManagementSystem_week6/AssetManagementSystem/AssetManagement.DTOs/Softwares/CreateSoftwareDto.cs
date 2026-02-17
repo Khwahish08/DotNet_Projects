@@ -1,7 +1,8 @@
-﻿using AssetManagement.DTOs.Validations;
+﻿using AssetManagement.DTOs.Assets;
+using AssetManagement.DTOs.Validations;
 using System.ComponentModel.DataAnnotations;
 
-namespace AssetManagement.DTOs.Assets
+namespace AssetManagement.DTOs.Softwares
 {
     public class CreateSoftwareDto : CreateAssetBaseDto
     {
