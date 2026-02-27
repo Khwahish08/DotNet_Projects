@@ -6,8 +6,8 @@ namespace TaxiBookingSystem.Services.Interfaces
     {
         Task RegisterDriverAsync(Guid userId, RegisterDriverDto dto);
         Task ApproveDriverAsync(Guid driverId);
-        Task ToggleOnlineAsync(Guid userId, bool isOnline);
         Task GoOnlineAsync(Guid userId, GoOnlineDto dto);
+        Task GoOfflineAsync(Guid userId);
         Task UpdateLocationAsync(Guid userId, UpdateDriverLocationDto dto);
         Task<DriverResponseDto> GetDriverProfileAsync(Guid userId);
         Task<List<DriverDetailsDto>> GetPendingDriversAsync();

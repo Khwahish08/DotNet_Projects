@@ -52,26 +52,6 @@ namespace TaxiBookingSystem.Controllers
         }
 
         [Authorize(Roles = "Driver")]
-        [HttpPut("toggle-online")]
-        public async Task<IActionResult> ToggleOnline(bool isOnline)
-        {
-            var userId = GetUserId();
-            _logger.LogInformation(
-                "Driver {DriverId} toggling online status to {IsOnline}",
-                userId,
-                isOnline);
-
-            await _driverService.ToggleOnlineAsync(userId, isOnline);
-
-            _logger.LogInformation(
-                "Driver {DriverId} online status now {IsOnline}",
-                userId,
-                isOnline);
-
-            return Ok(new { message = $"Driver is now {(isOnline ? "online" : "offline")}." });
-        }
-
-        [Authorize(Roles = "Driver")]
         [HttpPut("go-online")]
         public async Task<IActionResult> GoOnline(GoOnlineDto dto)
         {
@@ -84,6 +64,21 @@ namespace TaxiBookingSystem.Controllers
                 userId, dto.Latitude, dto.Longitude);
 
             return Ok(new { message = "Driver is now online." });
+        }
+
+        [Authorize(Roles = "Driver")]
+        [HttpPut("go-offline")]
+        public async Task<IActionResult> GoOffline()
+        {
+            var userId = GetUserId();
+
+            _logger.LogInformation("Driver {DriverId} attempting to go offline", userId);
+
+            await _driverService.GoOfflineAsync(userId);
+
+            _logger.LogInformation("Driver {DriverId} is now offline", userId);
+
+            return Ok(new { message = "Driver is now offline." });
         }
 
         [Authorize(Roles = "Driver")]

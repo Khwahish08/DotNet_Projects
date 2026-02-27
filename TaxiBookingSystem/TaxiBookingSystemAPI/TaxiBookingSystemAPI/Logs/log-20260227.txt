@@ -1203,3 +1203,131 @@ RolesAuthorizationRequirement:User.IsInRole must be true for one of the followin
 2026-02-27 22:34:05.014 +05:30 [INF] AuthenticationScheme: Bearer was challenged.
 2026-02-27 22:34:05.021 +05:30 [INF] HTTP PUT /api/Driver/toggle-online responded 401 in 269.6019 ms
 2026-02-27 22:34:05.032 +05:30 [INF] Request finished HTTP/2 PUT https://localhost:7024/api/Driver/toggle-online?isOnline=true - 401 0 null 293.4002ms
+2026-02-27 23:09:24.272 +05:30 [INF] Starting up the application
+2026-02-27 23:09:24.667 +05:30 [INF] User profile is available. Using 'C:\Users\khwahish.m\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-02-27 23:09:25.508 +05:30 [INF] Now listening on: https://localhost:7024
+2026-02-27 23:09:25.515 +05:30 [INF] Now listening on: http://localhost:5220
+2026-02-27 23:09:25.688 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-02-27 23:09:25.695 +05:30 [INF] Hosting environment: Development
+2026-02-27 23:09:25.698 +05:30 [INF] Content root path: C:\Users\khwahish.m\source\repos\.net_training\TaxiBookingSystem\TaxiBookingSystemAPI\TaxiBookingSystemAPI
+2026-02-27 23:09:27.416 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7024/swagger/index.html - null null
+2026-02-27 23:09:28.369 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7024/swagger/index.html - 200 null text/html;charset=utf-8 979.4298ms
+2026-02-27 23:09:28.491 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7024/_vs/browserLink - null null
+2026-02-27 23:09:28.491 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7024/_framework/aspnetcore-browser-refresh.js - null null
+2026-02-27 23:09:28.563 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7024/_framework/aspnetcore-browser-refresh.js - 200 16527 application/javascript; charset=utf-8 71.7576ms
+2026-02-27 23:09:28.708 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7024/_vs/browserLink - 200 null text/javascript; charset=UTF-8 217.1368ms
+2026-02-27 23:09:28.834 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7024/swagger/v1/swagger.json - null null
+2026-02-27 23:09:28.966 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7024/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 134.8576ms
+2026-02-27 23:09:54.148 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7024/api/Auth/login - application/json 54
+2026-02-27 23:09:54.574 +05:30 [INF] Executing endpoint 'TaxiBookingSystem.API.Controllers.AuthController.Login (TaxiBookingSystem.API)'
+2026-02-27 23:09:54.672 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(TaxiBookingSystem.DTOs.Auth.LoginRequestDto) on controller TaxiBookingSystem.API.Controllers.AuthController (TaxiBookingSystem.API).
+2026-02-27 23:09:58.242 +05:30 [WRN] No store type was specified for the decimal property 'AverageRating' on entity type 'Driver'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-02-27 23:09:58.257 +05:30 [WRN] No store type was specified for the decimal property 'CurrentLatitude' on entity type 'Driver'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-02-27 23:09:58.267 +05:30 [WRN] No store type was specified for the decimal property 'CurrentLongitude' on entity type 'Driver'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-02-27 23:09:58.278 +05:30 [WRN] No store type was specified for the decimal property 'DropLatitude' on entity type 'Ride'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-02-27 23:09:58.288 +05:30 [WRN] No store type was specified for the decimal property 'DropLongitude' on entity type 'Ride'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-02-27 23:09:58.299 +05:30 [WRN] No store type was specified for the decimal property 'EstimatedDistanceKm' on entity type 'Ride'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-02-27 23:09:58.313 +05:30 [WRN] No store type was specified for the decimal property 'PickupLatitude' on entity type 'Ride'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-02-27 23:09:58.325 +05:30 [WRN] No store type was specified for the decimal property 'PickupLongitude' on entity type 'Ride'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-02-27 23:09:59.042 +05:30 [INF] Login attempt for Email: max@gmail.com
+2026-02-27 23:09:59.059 +05:30 [INF] Attempting login for Email: max@gmail.com
+2026-02-27 23:10:01.997 +05:30 [INF] Executed DbCommand (207ms) [Parameters=[@__email_0='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[CreatedByUserId], [u].[CreatedDate], [u].[Email], [u].[FullName], [u].[IsDeleted], [u].[PasswordHash], [u].[PhoneNumber], [u].[UpdatedByUserId], [u].[UpdatedDate], [u].[UserRoleId], [t].[Id], [t].[CreatedByUserId], [t].[CreatedDate], [t].[IsDeleted], [t].[UpdatedByUserId], [t].[UpdatedDate], [t].[UserRoleName]
+FROM [Users] AS [u]
+INNER JOIN (
+    SELECT [u0].[Id], [u0].[CreatedByUserId], [u0].[CreatedDate], [u0].[IsDeleted], [u0].[UpdatedByUserId], [u0].[UpdatedDate], [u0].[UserRoleName]
+    FROM [UserRoles] AS [u0]
+    WHERE [u0].[IsDeleted] = CAST(0 AS bit)
+) AS [t] ON [u].[UserRoleId] = [t].[Id]
+WHERE [u].[IsDeleted] = CAST(0 AS bit) AND [u].[Email] = @__email_0
+2026-02-27 23:10:02.866 +05:30 [INF] Login successful for Email: max@gmail.com, UserId: "36f2431c-a75f-4bcb-8a9a-8d1d02c83f2d"
+2026-02-27 23:10:02.877 +05:30 [INF] Login successful. Token generated for Email: max@gmail.com
+2026-02-27 23:10:02.915 +05:30 [INF] Executing OkObjectResult, writing value of type 'TaxiBookingSystem.DTOs.Auth.AuthResponseDto'.
+2026-02-27 23:10:02.954 +05:30 [INF] Executed action TaxiBookingSystem.API.Controllers.AuthController.Login (TaxiBookingSystem.API) in 8251.4407ms
+2026-02-27 23:10:02.968 +05:30 [INF] Executed endpoint 'TaxiBookingSystem.API.Controllers.AuthController.Login (TaxiBookingSystem.API)'
+2026-02-27 23:10:02.986 +05:30 [INF] HTTP POST /api/Auth/login responded 200 in 8798.2142 ms
+2026-02-27 23:10:03.031 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7024/api/Auth/login - 200 null application/json; charset=utf-8 8883.0577ms
+2026-02-27 23:10:30.700 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7024/api/Driver/profile - null null
+2026-02-27 23:10:30.970 +05:30 [INF] Executing endpoint 'TaxiBookingSystem.Controllers.DriverController.GetDriverProfile (TaxiBookingSystem.API)'
+2026-02-27 23:10:30.995 +05:30 [INF] Route matched with {action = "GetDriverProfile", controller = "Driver"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetDriverProfile() on controller TaxiBookingSystem.Controllers.DriverController (TaxiBookingSystem.API).
+2026-02-27 23:10:31.206 +05:30 [INF] Driver "36f2431c-a75f-4bcb-8a9a-8d1d02c83f2d" requested profile
+2026-02-27 23:10:31.218 +05:30 [INF] Fetching driver profile for user "36f2431c-a75f-4bcb-8a9a-8d1d02c83f2d"
+2026-02-27 23:10:31.358 +05:30 [INF] Executed DbCommand (43ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [d].[Id], [d].[AverageRating], [d].[CreatedByUserId], [d].[CreatedDate], [d].[CurrentLatitude], [d].[CurrentLongitude], [d].[CurrentRideId], [d].[IsApproved], [d].[IsAvailable], [d].[IsDeleted], [d].[IsOnline], [d].[LicenseNumber], [d].[LocationLastUpdated], [d].[RowVersion], [d].[TotalRatings], [d].[UpdatedByUserId], [d].[UpdatedDate], [d].[UserId], [t].[Id], [t].[CreatedByUserId], [t].[CreatedDate], [t].[Email], [t].[FullName], [t].[IsDeleted], [t].[PasswordHash], [t].[PhoneNumber], [t].[UpdatedByUserId], [t].[UpdatedDate], [t].[UserRoleId], [t0].[Id], [t0].[Color], [t0].[CreatedByUserId], [t0].[CreatedDate], [t0].[DriverId], [t0].[IsActive], [t0].[IsDeleted], [t0].[UpdatedByUserId], [t0].[UpdatedDate], [t0].[VehicleModel], [t0].[VehicleNumber], [t0].[VehicleTypeId]
+FROM [Drivers] AS [d]
+INNER JOIN (
+    SELECT [u].[Id], [u].[CreatedByUserId], [u].[CreatedDate], [u].[Email], [u].[FullName], [u].[IsDeleted], [u].[PasswordHash], [u].[PhoneNumber], [u].[UpdatedByUserId], [u].[UpdatedDate], [u].[UserRoleId]
+    FROM [Users] AS [u]
+    WHERE [u].[IsDeleted] = CAST(0 AS bit)
+) AS [t] ON [d].[UserId] = [t].[Id]
+LEFT JOIN (
+    SELECT [d0].[Id], [d0].[Color], [d0].[CreatedByUserId], [d0].[CreatedDate], [d0].[DriverId], [d0].[IsActive], [d0].[IsDeleted], [d0].[UpdatedByUserId], [d0].[UpdatedDate], [d0].[VehicleModel], [d0].[VehicleNumber], [d0].[VehicleTypeId]
+    FROM [DriverVehicles] AS [d0]
+    WHERE [d0].[IsDeleted] = CAST(0 AS bit)
+) AS [t0] ON [d].[Id] = [t0].[DriverId]
+WHERE [d].[IsDeleted] = CAST(0 AS bit) AND [d].[UserId] = @__userId_0
+2026-02-27 23:10:31.631 +05:30 [INF] Driver profile retrieved for driver "e65a1ea9-278e-4c5f-8fbd-38dafd51bcaa"
+2026-02-27 23:10:31.642 +05:30 [INF] Driver "36f2431c-a75f-4bcb-8a9a-8d1d02c83f2d" profile returned
+2026-02-27 23:10:31.648 +05:30 [INF] Executing OkObjectResult, writing value of type 'TaxiBookingSystem.DTOs.Driver.DriverResponseDto'.
+2026-02-27 23:10:31.707 +05:30 [INF] Executed action TaxiBookingSystem.Controllers.DriverController.GetDriverProfile (TaxiBookingSystem.API) in 698.8849ms
+2026-02-27 23:10:31.721 +05:30 [INF] Executed endpoint 'TaxiBookingSystem.Controllers.DriverController.GetDriverProfile (TaxiBookingSystem.API)'
+2026-02-27 23:10:31.730 +05:30 [INF] HTTP GET /api/Driver/profile responded 200 in 967.8278 ms
+2026-02-27 23:10:31.744 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7024/api/Driver/profile - 200 null application/json; charset=utf-8 1044.6442ms
+2026-02-27 23:10:48.147 +05:30 [INF] Request starting HTTP/2 PUT https://localhost:7024/api/Driver/go-offline - null 0
+2026-02-27 23:10:48.198 +05:30 [INF] Executing endpoint 'TaxiBookingSystem.Controllers.DriverController.GoOffline (TaxiBookingSystem.API)'
+2026-02-27 23:10:48.222 +05:30 [INF] Route matched with {action = "GoOffline", controller = "Driver"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GoOffline() on controller TaxiBookingSystem.Controllers.DriverController (TaxiBookingSystem.API).
+2026-02-27 23:10:48.279 +05:30 [INF] Driver "36f2431c-a75f-4bcb-8a9a-8d1d02c83f2d" attempting to go offline
+2026-02-27 23:10:48.291 +05:30 [INF] Driver "36f2431c-a75f-4bcb-8a9a-8d1d02c83f2d" attempting to go offline
+2026-02-27 23:10:48.328 +05:30 [INF] Executed DbCommand (6ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [d].[Id], [d].[AverageRating], [d].[CreatedByUserId], [d].[CreatedDate], [d].[CurrentLatitude], [d].[CurrentLongitude], [d].[CurrentRideId], [d].[IsApproved], [d].[IsAvailable], [d].[IsDeleted], [d].[IsOnline], [d].[LicenseNumber], [d].[LocationLastUpdated], [d].[RowVersion], [d].[TotalRatings], [d].[UpdatedByUserId], [d].[UpdatedDate], [d].[UserId], [t].[Id], [t].[CreatedByUserId], [t].[CreatedDate], [t].[Email], [t].[FullName], [t].[IsDeleted], [t].[PasswordHash], [t].[PhoneNumber], [t].[UpdatedByUserId], [t].[UpdatedDate], [t].[UserRoleId], [t0].[Id], [t0].[Color], [t0].[CreatedByUserId], [t0].[CreatedDate], [t0].[DriverId], [t0].[IsActive], [t0].[IsDeleted], [t0].[UpdatedByUserId], [t0].[UpdatedDate], [t0].[VehicleModel], [t0].[VehicleNumber], [t0].[VehicleTypeId]
+FROM [Drivers] AS [d]
+INNER JOIN (
+    SELECT [u].[Id], [u].[CreatedByUserId], [u].[CreatedDate], [u].[Email], [u].[FullName], [u].[IsDeleted], [u].[PasswordHash], [u].[PhoneNumber], [u].[UpdatedByUserId], [u].[UpdatedDate], [u].[UserRoleId]
+    FROM [Users] AS [u]
+    WHERE [u].[IsDeleted] = CAST(0 AS bit)
+) AS [t] ON [d].[UserId] = [t].[Id]
+LEFT JOIN (
+    SELECT [d0].[Id], [d0].[Color], [d0].[CreatedByUserId], [d0].[CreatedDate], [d0].[DriverId], [d0].[IsActive], [d0].[IsDeleted], [d0].[UpdatedByUserId], [d0].[UpdatedDate], [d0].[VehicleModel], [d0].[VehicleNumber], [d0].[VehicleTypeId]
+    FROM [DriverVehicles] AS [d0]
+    WHERE [d0].[IsDeleted] = CAST(0 AS bit)
+) AS [t0] ON [d].[Id] = [t0].[DriverId]
+WHERE [d].[IsDeleted] = CAST(0 AS bit) AND [d].[UserId] = @__userId_0
+2026-02-27 23:10:48.768 +05:30 [INF] Executed DbCommand (19ms) [Parameters=[@p4='?' (DbType = Guid), @p0='?' (DbType = Boolean), @p1='?' (DbType = Boolean), @p5='?' (Size = 8) (DbType = Binary), @p2='?' (DbType = Guid), @p3='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Drivers] SET [IsAvailable] = @p0, [IsOnline] = @p1, [UpdatedByUserId] = @p2, [UpdatedDate] = @p3
+OUTPUT INSERTED.[RowVersion]
+WHERE [Id] = @p4 AND [RowVersion] = @p5;
+2026-02-27 23:10:48.884 +05:30 [INF] Driver "e65a1ea9-278e-4c5f-8fbd-38dafd51bcaa" successfully went offline
+2026-02-27 23:10:48.892 +05:30 [INF] Driver "36f2431c-a75f-4bcb-8a9a-8d1d02c83f2d" is now offline
+2026-02-27 23:10:48.897 +05:30 [INF] Executing OkObjectResult, writing value of type '<>f__AnonymousType0`1[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-02-27 23:10:48.914 +05:30 [INF] Executed action TaxiBookingSystem.Controllers.DriverController.GoOffline (TaxiBookingSystem.API) in 682.9943ms
+2026-02-27 23:10:48.926 +05:30 [INF] Executed endpoint 'TaxiBookingSystem.Controllers.DriverController.GoOffline (TaxiBookingSystem.API)'
+2026-02-27 23:10:48.931 +05:30 [INF] HTTP PUT /api/Driver/go-offline responded 200 in 757.2244 ms
+2026-02-27 23:10:48.947 +05:30 [INF] Request finished HTTP/2 PUT https://localhost:7024/api/Driver/go-offline - 200 null application/json; charset=utf-8 800.4556ms
+2026-02-27 23:10:54.549 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7024/api/Driver/profile - null null
+2026-02-27 23:10:54.610 +05:30 [INF] Executing endpoint 'TaxiBookingSystem.Controllers.DriverController.GetDriverProfile (TaxiBookingSystem.API)'
+2026-02-27 23:10:54.616 +05:30 [INF] Route matched with {action = "GetDriverProfile", controller = "Driver"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetDriverProfile() on controller TaxiBookingSystem.Controllers.DriverController (TaxiBookingSystem.API).
+2026-02-27 23:10:54.646 +05:30 [INF] Driver "36f2431c-a75f-4bcb-8a9a-8d1d02c83f2d" requested profile
+2026-02-27 23:10:54.651 +05:30 [INF] Fetching driver profile for user "36f2431c-a75f-4bcb-8a9a-8d1d02c83f2d"
+2026-02-27 23:10:54.667 +05:30 [INF] Executed DbCommand (6ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [d].[Id], [d].[AverageRating], [d].[CreatedByUserId], [d].[CreatedDate], [d].[CurrentLatitude], [d].[CurrentLongitude], [d].[CurrentRideId], [d].[IsApproved], [d].[IsAvailable], [d].[IsDeleted], [d].[IsOnline], [d].[LicenseNumber], [d].[LocationLastUpdated], [d].[RowVersion], [d].[TotalRatings], [d].[UpdatedByUserId], [d].[UpdatedDate], [d].[UserId], [t].[Id], [t].[CreatedByUserId], [t].[CreatedDate], [t].[Email], [t].[FullName], [t].[IsDeleted], [t].[PasswordHash], [t].[PhoneNumber], [t].[UpdatedByUserId], [t].[UpdatedDate], [t].[UserRoleId], [t0].[Id], [t0].[Color], [t0].[CreatedByUserId], [t0].[CreatedDate], [t0].[DriverId], [t0].[IsActive], [t0].[IsDeleted], [t0].[UpdatedByUserId], [t0].[UpdatedDate], [t0].[VehicleModel], [t0].[VehicleNumber], [t0].[VehicleTypeId]
+FROM [Drivers] AS [d]
+INNER JOIN (
+    SELECT [u].[Id], [u].[CreatedByUserId], [u].[CreatedDate], [u].[Email], [u].[FullName], [u].[IsDeleted], [u].[PasswordHash], [u].[PhoneNumber], [u].[UpdatedByUserId], [u].[UpdatedDate], [u].[UserRoleId]
+    FROM [Users] AS [u]
+    WHERE [u].[IsDeleted] = CAST(0 AS bit)
+) AS [t] ON [d].[UserId] = [t].[Id]
+LEFT JOIN (
+    SELECT [d0].[Id], [d0].[Color], [d0].[CreatedByUserId], [d0].[CreatedDate], [d0].[DriverId], [d0].[IsActive], [d0].[IsDeleted], [d0].[UpdatedByUserId], [d0].[UpdatedDate], [d0].[VehicleModel], [d0].[VehicleNumber], [d0].[VehicleTypeId]
+    FROM [DriverVehicles] AS [d0]
+    WHERE [d0].[IsDeleted] = CAST(0 AS bit)
+) AS [t0] ON [d].[Id] = [t0].[DriverId]
+WHERE [d].[IsDeleted] = CAST(0 AS bit) AND [d].[UserId] = @__userId_0
+2026-02-27 23:10:54.690 +05:30 [INF] Driver profile retrieved for driver "e65a1ea9-278e-4c5f-8fbd-38dafd51bcaa"
+2026-02-27 23:10:54.697 +05:30 [INF] Driver "36f2431c-a75f-4bcb-8a9a-8d1d02c83f2d" profile returned
+2026-02-27 23:10:54.703 +05:30 [INF] Executing OkObjectResult, writing value of type 'TaxiBookingSystem.DTOs.Driver.DriverResponseDto'.
+2026-02-27 23:10:54.711 +05:30 [INF] Executed action TaxiBookingSystem.Controllers.DriverController.GetDriverProfile (TaxiBookingSystem.API) in 81.2309ms
+2026-02-27 23:10:54.721 +05:30 [INF] Executed endpoint 'TaxiBookingSystem.Controllers.DriverController.GetDriverProfile (TaxiBookingSystem.API)'
+2026-02-27 23:10:54.730 +05:30 [INF] HTTP GET /api/Driver/profile responded 200 in 129.3571 ms
+2026-02-27 23:10:54.743 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7024/api/Driver/profile - 200 null application/json; charset=utf-8 195.8134ms

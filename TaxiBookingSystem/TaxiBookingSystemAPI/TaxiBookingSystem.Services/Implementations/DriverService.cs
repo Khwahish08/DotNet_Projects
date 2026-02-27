@@ -86,46 +86,6 @@ namespace TaxiBookingSystem.Services.Implementations
             _logger.LogInformation("Driver {DriverId} approved successfully", driverId);
         }
 
-        public async Task ToggleOnlineAsync(Guid userId, bool isOnline)
-        {
-            _logger.LogInformation(
-                "Driver {UserId} attempting to change online status to {IsOnline}",
-                userId,
-                isOnline);
-
-            var driver = await _unitOfWork.Drivers.GetByUserIdAsync(userId);
-            if (driver == null)
-            {
-                _logger.LogWarning("Toggle online failed. Driver for user {UserId} not found", userId);
-                throw new NotFoundException("Driver not found.");
-            }
-
-            if (!driver.IsApproved)
-            {
-                _logger.LogWarning("Toggle online denied. Driver {DriverId} not approved", driver.Id);
-                throw new BadRequestException("Driver not approved.");
-            }
-
-            if (driver.CurrentRideId != null)
-            {
-                _logger.LogWarning(
-                    "Toggle online denied. Driver {DriverId} has active ride {RideId}",
-                    driver.Id,
-                    driver.CurrentRideId);
-                throw new BadRequestException("Cannot change online status during active ride.");
-            }
-
-            driver.IsOnline = isOnline;
-            driver.IsAvailable = isOnline;
-            _unitOfWork.Drivers.Update(driver);
-            await _unitOfWork.SaveChangesAsync();
-
-            _logger.LogInformation(
-                "Driver {DriverId} online status changed to {IsOnline}",
-                driver.Id,
-                isOnline);
-        }
-
         public async Task GoOnlineAsync(Guid userId, GoOnlineDto dto)
         {
             _logger.LogInformation("Driver {UserId} attempting to go online", userId);
@@ -165,6 +125,40 @@ namespace TaxiBookingSystem.Services.Implementations
                 driver.Id,
                 dto.Latitude,
                 dto.Longitude);
+        }
+
+        public async Task GoOfflineAsync(Guid userId)
+        {
+            _logger.LogInformation("Driver {UserId} attempting to go offline", userId);
+
+            var driver = await _unitOfWork.Drivers.GetByUserIdAsync(userId);
+
+            if (driver == null)
+            {
+                _logger.LogWarning("GoOffline failed. Driver for user {UserId} not found", userId);
+                throw new NotFoundException("Driver not found.");
+            }
+
+            if (driver.CurrentRideId != null)
+            {
+                _logger.LogWarning("GoOffline denied. Driver {DriverId} has active ride {RideId}", driver.Id,driver.CurrentRideId);
+                throw new BadRequestException("Cannot go offline during active ride.");
+            }
+
+            if (!driver.IsOnline)
+            {
+                _logger.LogInformation("Driver {DriverId} is already offline", driver.Id);
+                return;
+            }
+
+            driver.IsOnline = false;
+            driver.IsAvailable = false;
+
+            await _unitOfWork.SaveChangesAsync();
+
+            _logger.LogInformation(
+                "Driver {DriverId} successfully went offline",
+                driver.Id);
         }
 
         public async Task UpdateLocationAsync(Guid userId, UpdateDriverLocationDto dto)

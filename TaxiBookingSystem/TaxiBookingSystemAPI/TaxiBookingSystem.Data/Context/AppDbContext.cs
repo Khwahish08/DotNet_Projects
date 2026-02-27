@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using System.Reflection;
+using System.Security.Claims;
 
 namespace TaxiBookingSystem.Data.Context;
 
@@ -244,12 +245,11 @@ public class AppDbContext : DbContext
         var userId = _httpContextAccessor
             .HttpContext?
             .User?
-            .FindFirst("UserId")?.Value;
+            .FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
-        if (Guid.TryParse(userId, out var parsedId))
-            return parsedId;
-
-        return null;
+        return Guid.TryParse(userId, out var parsedId)
+            ? parsedId
+            : null;
     }
 
     private void SeedData(ModelBuilder modelBuilder)
