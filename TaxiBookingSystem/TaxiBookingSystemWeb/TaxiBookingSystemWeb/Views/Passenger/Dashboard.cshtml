@@ -1,0 +1,341 @@
+﻿@model TaxiBookingSystemWeb.Models.ApiModels.Ride.RideDetailsApiModel?
+
+@{
+    ViewData["Title"] = "Passenger Dashboard";
+
+    var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+    var token = Context.Session.GetString("Token");
+}
+
+<div class="container">
+    <h2>Passenger Dashboard</h2>
+
+    <div id="bookingSection">
+        <input id="pickupInput" placeholder="Pickup location" />
+        <input id="dropInput" placeholder="Drop location" />
+        <button class="primary" onclick="estimateFare()">Check Fare</button>
+    </div>
+
+    <div id="vehicleSection" class="hidden"></div>
+
+    <div id="searchingSection" class="hidden">
+        <h3>Looking for drivers...</h3>
+        <div class="loader"></div>
+        <button class="danger" onclick="cancelBeforeAccept()">Cancel</button>
+    </div>
+
+    <div id="rideSection" class="hidden"></div>
+
+    <div id="paymentSection" class="hidden"></div>
+</div>
+
+<style>
+    .container {
+        max-width: 600px;
+        margin: 40px auto;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: #f5f7fa;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 12px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+    }
+
+    button {
+        padding: 10px 16px;
+        border-radius: 6px;
+        border: none;
+        cursor: pointer;
+        font-weight: 500;
+    }
+
+        button.primary {
+            background: #2d89ef;
+            color: white;
+        }
+
+        button.danger {
+            background: #e74c3c;
+            color: white;
+        }
+
+    .vehicle-card {
+        background: white;
+        padding: 16px;
+        border-radius: 10px;
+        margin-bottom: 15px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    #bookingSection,
+    #vehicleSection,
+    #searchingSection,
+    #rideSection,
+    #paymentSection {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+    }
+
+    .loader {
+        margin: 20px auto;
+        border: 6px solid #f3f3f3;
+        border-top: 6px solid #2d89ef;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        animation: spin 1s linear infinite;
+    }
+
+    @@keyframes spin {
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.min.js"></script>
+
+<script>
+    const userId = "@userId";
+    const token = "@token";
+
+    let currentRideId = null;
+    let lastBookingData = null;
+
+    const sections = [
+        "bookingSection",
+        "vehicleSection",
+        "searchingSection",
+        "rideSection",
+        "paymentSection"
+    ];
+
+    function showSection(id) {
+        sections.forEach(s =>
+            document.getElementById(s).classList.add("hidden")
+        );
+        document.getElementById(id).classList.remove("hidden");
+    }
+
+    const connection = new signalR.HubConnectionBuilder()
+        .withUrl("https://localhost:7024//rideHub", {
+            accessTokenFactory: () => token
+        })
+        .withAutomaticReconnect()
+        .build();
+
+    connection.on("RideAccepted", rideId => {
+        console.log("Ride Accepted");
+        loadRide(rideId);
+    });
+
+    connection.on("RideStarted", rideId => {
+        console.log("Ride Started");
+        loadRide(rideId);
+    });
+
+    connection.on("RideCompleted", rideId => {
+        console.log("Ride Completed");
+        loadRide(rideId);
+    });
+
+    connection.on("RideCancelled", () => {
+        alert("Ride was cancelled.");
+        resetToBooking();
+    });
+
+    connection.on("RideFailed", () => {
+        alert("No driver found.");
+        resetToBooking();
+    });
+
+    connection.start()
+        .then(() => {
+            console.log("Connected to RideHub");
+
+            if (userId) {
+                return connection.invoke("JoinPassengerGroup", userId);
+            }
+        })
+        .then(() => {
+            console.log("Joined passenger group:", userId);
+        })
+        .catch(err => console.error("SignalR error:", err));
+
+    function estimateFare() {
+        const pickup = document.getElementById("pickupInput").value;
+        const drop = document.getElementById("dropInput").value;
+
+        lastBookingData = {
+            pickupLocation: pickup,
+            dropLocation: drop
+        };
+
+        fetch('/Passenger/Estimate', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(lastBookingData)
+        })
+        .then(r => r.json())
+        .then(showVehicles)
+        .catch(() => alert("Fare estimation failed"));
+    }
+
+    function showVehicles(estimates) {
+        showSection("vehicleSection");
+
+        const vehicleSection = document.getElementById("vehicleSection");
+        vehicleSection.innerHTML = "";
+
+        estimates.forEach(v => {
+            vehicleSection.innerHTML += `
+                <div class="vehicle-card">
+                    <h4>${v.vehicleTypeName}</h4>
+                    <p>Fare: ₹${v.estimatedFare}</p>
+                    <button class="primary"
+                        onclick="confirmRide('${v.vehicleTypeId}')">
+                        Select
+                    </button>
+                </div>`;
+        });
+    }
+
+    function confirmRide(vehicleTypeId) {
+        fetch('/Passenger/ConfirmRide', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                vehicleTypeId: vehicleTypeId,
+                bookRide: lastBookingData
+            })
+        })
+        .then(r => r.json())
+        .then(data => {
+            currentRideId = data.rideId;
+            showSection("searchingSection");
+        })
+        .catch(() => alert("Ride creation failed"));
+    }
+
+    function loadRide(rideId) {
+        fetch(`/Passenger/GetRideStatus?rideId=${rideId}`)
+        .then(r => r.json())
+        .then(data => {
+
+            currentRideId = rideId;
+
+            if (data.status === "Requested") {
+                showSection("searchingSection");
+                return;
+            }
+
+            if (data.status === "Accepted" || data.status === "Started") {
+                showSection("rideSection");
+
+                document.getElementById("rideSection").innerHTML = `
+                    <h3>Ride In Progress</h3>
+                    <p>Status: ${data.status}</p>
+                    <p>Driver: ${data.driverName ?? "N/A"}</p>
+                    <p>Phone: ${data.driverPhone ?? "N/A"}</p>
+                    <p>VehicleNumber: ${data.vehicleNumber ?? "N/A"}</p>
+                    <p>VehicleModel: ${data.vehicleModel ?? "N/A"}</p>}
+                    <p>Color: ${data.color ?? "N/A"}</p>}
+                    <Pin: ${data.pin ?? "N/A"}</p>}
+                    <button class="danger"
+                        onclick="cancelRide()">Cancel Ride</button>`;
+                return;
+            }
+
+            if (data.status === "Completed") {
+                showPayment();
+            }
+        });
+    }
+
+    function showPayment() {
+        showSection("paymentSection");
+
+        document.getElementById("paymentSection").innerHTML = `
+            <h3>Ride Completed</h3>
+            <button class="primary"
+                onclick="markPaid()">Mark as Paid</button>`;
+    }
+
+            function markPaid() {
+        fetch('/Passenger/MarkPaid', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                rideId: currentRideId
+            })
+        })
+        .then(async response => {
+
+            if (!response.ok) {
+                const error = await response.text();
+                throw new Error(error);
+            }
+
+            location.reload();
+        })
+        .catch(err => alert(err.message));
+    }
+
+    function cancelRide() {
+        fetch('/Passenger/Cancel', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                rideId: currentRideId,
+                cancellationReasonId:
+                    "44444444-4444-4444-4444-444444444446"
+            })
+        })
+        .then(() => resetToBooking())
+        .catch(() => alert("Cancel failed"));
+    }
+
+    function cancelBeforeAccept() {
+        if (!currentRideId) {
+            resetToBooking();
+            return;
+        }
+        cancelRide();
+    }
+
+    function resetToBooking() {
+        currentRideId = null;
+        lastBookingData = null;
+        showSection("bookingSection");
+    }
+
+    @if (Model != null)
+    {
+            <text>
+                currentRideId = "@Model.RideId";
+                loadRide(currentRideId);
+            </text>
+    }
+</script>

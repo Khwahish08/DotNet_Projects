@@ -81,7 +81,8 @@ namespace TaxiBookingSystem.Services.Implementations
             return new AuthResponseDto
             {
                 Token = token,
-                Role = user.UserRole.UserRoleName
+                Role = user.UserRole.UserRoleName,
+                UserId = user.Id   
             };
         }
     }

@@ -1,0 +1,34 @@
+﻿<h2>Looking for drivers...</h2>
+<p>Please wait while we find a driver for you.</p>
+
+<form asp-action="Cancel" method="post">
+    <input type="hidden" name="rideId" value="@ViewBag.RideId" />
+    <button type="submit" class="cancel-btn">Cancel Ride</button>
+</form>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.min.js"></script>
+
+<script>
+    const connection = new signalR.HubConnectionBuilder()
+        .withUrl("https://localhost:5001/rideHub")
+        .withAutomaticReconnect()
+        .build();
+
+    connection.start().then(() => {
+        connection.invoke("JoinPassengerGroup", "@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier).Value");
+    });
+
+    connection.on("RideAccepted", function (rideId) {
+        window.location.href = `/Passenger/RideDetails?rideId=${rideId}`;
+    });
+
+    connection.on("RideFailed", function (rideId) {
+        alert("No drivers found.");
+        window.location.href = "/Passenger/BookRide";
+    });
+
+    connection.on("RideCancelled", function (rideId) {
+        alert("Ride was cancelled.");
+        window.location.href = "/Passenger/BookRide";
+    });
+</script>

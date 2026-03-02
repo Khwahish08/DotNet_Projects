@@ -1,0 +1,54 @@
+﻿@using TaxiBookingSystemWeb.Models.ViewModels.Ride;
+@model RideDetailsViewModel
+
+<h2>Driver Found!</h2>
+
+<div class="card">
+    <p><strong>Name:</strong> @Model.DriverName</p>
+    <p><strong>Phone:</strong> @Model.DriverPhone</p>
+    <p><strong>Vehicle:</strong> @Model.VehicleColor @Model.VehicleModel</p>
+    <p><strong>Vehicle Number:</strong> @Model.VehicleNumber</p>
+    <p><strong>Fare:</strong> ₹@Model.EstimatedFare</p>
+    <p><strong>PIN:</strong> @Model.Pin</p>
+</div>
+
+@if (Model.Status == "Completed" && !Model.IsPaid)
+{
+    <form asp-action="MarkPaid" method="post">
+        <input type="hidden" name="rideId" value="@Model.RideId" />
+        <button>Mark as Paid</button>
+    </form>
+}
+
+
+@if (Model.Status != "Completed" && Model.Status != "Cancelled")
+{
+    <hr />
+    <h4>Cancel Ride</h4>
+
+    <form asp-action="Cancel" method="post">
+        <input type="hidden" asp-for="RideId" />
+
+        <div>
+            <label>Select Reason</label>
+            <select asp-for="SelectedReasonId" required>
+                <option value="">-- Select a reason --</option>
+
+                @foreach (var reason in Model.CancellationReasons)
+                {
+                    <option value="@reason.Id">
+                        @reason.ReasonText
+                    </option>
+                }
+            </select>
+        </div>
+
+        <br />
+
+        <button type="submit"
+                class="cancel-btn"
+                onclick="return confirm('Are you sure you want to cancel this ride? A 5% fee may apply.');">
+            Cancel Ride
+        </button>
+    </form>
+}

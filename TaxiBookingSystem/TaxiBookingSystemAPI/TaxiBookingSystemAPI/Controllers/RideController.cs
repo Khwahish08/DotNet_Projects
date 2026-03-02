@@ -1,4 +1,8 @@
-﻿using TaxiBookingSystem.DTOs.Ride;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
+using TaxiBookingSystem.DTOs.Ride;
+using TaxiBookingSystem.Services.Interfaces;
 
 namespace TaxiBookingSystem.API.Controllers
 {
@@ -69,6 +73,36 @@ namespace TaxiBookingSystem.API.Controllers
             var reasons = await _rideService.GetCancellationReasonsAsync();
             _logger.LogInformation("Retrieved {Count} cancellation reasons", reasons.Count);
             return Ok(reasons);
+        }
+
+        [HttpGet("active-passenger")]
+        public async Task<IActionResult> GetActivePassengerRide()
+        {
+            var userId = GetUserId();
+            var ride = await _rideService.GetActiveRideForPassengerAsync(userId);
+
+            if (ride == null)
+                return NoContent(); 
+
+            return Ok(ride);
+        }
+
+        [Authorize(Roles = "Driver")]
+        [HttpGet("active-driver")]
+        public async Task<IActionResult> GetActiveDriverRide()
+        {
+            var userId = GetUserId();
+            var ride = await _rideService.GetActiveRideForDriverAsync(userId);
+            return Ok(ride);
+        }
+
+        [HttpGet("vehicle-types")]
+        public async Task<IActionResult> GetVehicleTypes()
+        {
+            _logger.LogInformation("User requesting vehicle types");
+            var types = await _rideService.GetVehicleTypesAsync();
+            _logger.LogInformation("Returned {Count} vehicle types", types.Count);
+            return Ok(types);
         }
 
         [HttpPost]

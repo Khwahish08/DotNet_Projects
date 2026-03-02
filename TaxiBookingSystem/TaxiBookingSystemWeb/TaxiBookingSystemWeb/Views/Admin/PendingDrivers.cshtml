@@ -1,0 +1,34 @@
+﻿@using TaxiBookingSystemWeb.Models.ApiModels.Driver;
+@model List<DriverDetailsApiModel>
+
+<h2>Pending Driver Requests</h2>
+
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone Number</th>
+        <th>License Number</th>
+        <th>Vehicle Number</th>
+        <th>Vehicle Model</th>
+        <th>Color</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var driver in Model)
+    {
+        <tr>
+            <td>@driver.FullName</td>
+            <td>@driver.Email</td>
+            <td>@driver.PhoneNumber</td>
+            <td>@driver.LicenseNumber</td>
+            <td>@driver.VehicleModel</td>
+            <td>@driver.VehicleNumber</td>
+            <td>@driver.Color</td>
+            <td>
+                <a asp-action="Approve" asp-route-id="@driver.DriverId">Approve</a> |
+                <a asp-action="Reject" asp-route-id="@driver.DriverId">Reject</a>
+            </td>
+        </tr>
+    }
+</table>

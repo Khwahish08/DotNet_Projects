@@ -1,0 +1,20 @@
+﻿@using TaxiBookingSystemWeb.Models.ViewModels.Rating;
+@model CreateRatingViewModel
+
+<form asp-action="SubmitRating" method="post">
+    <input type="hidden" asp-for="RideId" />
+
+    <label>Stars</label>
+    <select asp-for="Stars">
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+    </select>
+
+    <textarea asp-for="Comment"></textarea>
+
+    <button type="submit">Submit</button>
+    <a asp-action="BookRide">Skip</a>
+</form>

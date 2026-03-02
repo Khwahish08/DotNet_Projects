@@ -1,0 +1,28 @@
+﻿@using TaxiBookingSystemWeb.Models.ViewModels.Ride;
+@model BookRideViewModel
+
+<h2>Select Vehicle</h2>
+
+@foreach (var vehicle in Model.Estimates!)
+{
+    <form asp-action="ConfirmRide" method="post">
+
+        <input type="hidden" asp-for="PickupLocation" />
+        <input type="hidden" asp-for="DropLocation" />
+        <input type="hidden" asp-for="PickupLatitude" />
+        <input type="hidden" asp-for="PickupLongitude" />
+        <input type="hidden" asp-for="DropLatitude" />
+        <input type="hidden" asp-for="DropLongitude" />
+
+        <input type="hidden" name="vehicleTypeId"
+               value="@vehicle.VehicleTypeId" />
+
+        <div class="vehicle-card">
+            <h4>@vehicle.VehicleTypeName</h4>
+            <p>Fare: ₹@vehicle.EstimatedFare</p>
+            <p>Distance: @vehicle.EstimatedDistanceKm km</p>
+
+            <button type="submit">Select</button>
+        </div>
+    </form>
+}

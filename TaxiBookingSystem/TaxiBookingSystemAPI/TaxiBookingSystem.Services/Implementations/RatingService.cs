@@ -33,6 +33,9 @@ public class RatingService : IRatingService
             !ride.RideStatus.RideStatusName.Equals("Completed", StringComparison.OrdinalIgnoreCase))
             throw new BadRequestException("Ride is not completed yet.");
 
+        if (!ride.IsPaid)
+            throw new BadRequestException("You must pay before rating.");
+
         if (ride.DriverId == null)
             throw new BadRequestException("Ride does not have an assigned driver.");
 

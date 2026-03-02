@@ -1,4 +1,5 @@
 ﻿using TaxiBookingSystem.DTOs.Ride;
+using TaxiBookingSystem.DTOs.Vehicle;
 
 namespace TaxiBookingSystem.Services.Interfaces
 {
@@ -15,5 +16,8 @@ namespace TaxiBookingSystem.Services.Interfaces
         Task<List<RideDetailsDto>> GetPassengerRidesAsync(Guid userId);
         Task<List<RideDetailsDto>> GetAllRidesAsync();
         Task<RideDetailsDto> GetRideDetailsAsync(Guid rideId);
+        Task<List<VehicleTypeDto>> GetVehicleTypesAsync();
+        Task<RideDetailsDto?> GetActiveRideForDriverAsync(Guid driverUserId);
+        Task<RideDetailsDto?> GetActiveRideForPassengerAsync(Guid passengerId);
     }
 }

@@ -1,0 +1,15 @@
+﻿@using TaxiBookingSystemWeb.Models.ViewModels.Driver;
+@model RoleSelectionViewModel
+
+<div class="card">
+    <h3>Select Role</h3>
+
+    <form method="post">
+        <select asp-for="SelectedRole">
+            <option value="Driver">Driver</option>
+            <option value="Passenger">Passenger</option>
+        </select>
+
+        <button type="submit">Continue</button>
+    </form>
+</div>

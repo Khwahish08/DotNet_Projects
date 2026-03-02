@@ -19,5 +19,38 @@ namespace TaxiBookingSystem.Services.Implementations
                 .Group(driverUserId.ToString())
                 .SendAsync("ReceiveRideRequest", payload);
         }
+        public async Task NotifyPassengerRideAcceptedAsync(Guid passengerUserId, Guid rideId)
+        {
+            await _hubContext.Clients
+                .Group(passengerUserId.ToString())
+                .SendAsync("RideAccepted", rideId);
+        }
+
+        public async Task NotifyPassengerRideFailedAsync(Guid passengerUserId, Guid rideId)
+        {
+            await _hubContext.Clients
+                .Group(passengerUserId.ToString())
+                .SendAsync("RideFailed", rideId);
+        }
+
+        public async Task NotifyPassengerRideCancelledAsync(Guid passengerUserId, Guid rideId)
+        {
+            await _hubContext.Clients
+                .Group(passengerUserId.ToString())
+                .SendAsync("RideCancelled", rideId);
+        }
+        public async Task NotifyRideStartedAsync(Guid passengerUserId, Guid rideId)
+        {
+            await _hubContext.Clients
+                .Group(passengerUserId.ToString())
+                .SendAsync("RideStarted", rideId);
+        }
+
+        public async Task NotifyRideCompletedAsync(Guid passengerUserId, Guid rideId)
+        {
+            await _hubContext.Clients
+                .Group(passengerUserId.ToString())
+                .SendAsync("RideCompleted", rideId);
+        }
     }
 }

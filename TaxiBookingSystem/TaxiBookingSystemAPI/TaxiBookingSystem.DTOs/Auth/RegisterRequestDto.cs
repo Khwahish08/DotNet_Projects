@@ -28,7 +28,7 @@ namespace TaxiBookingSystem.DTOs.Auth
         public string PhoneNumber { get; set; } = default!;
 
         [Required(ErrorMessage = "Role is required.")]
-        [RegularExpression("^(Admin|Driver|Passenger)$", ErrorMessage = "Role must be Admin, Driver, or Passenger.")]
+        [RegularExpression("^(Driver|Passenger)$", ErrorMessage = "Role must be Driver, or Passenger.")]
         public string Role { get; set; }
     }
 }

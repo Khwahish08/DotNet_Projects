@@ -1,0 +1,91 @@
+﻿@using TaxiBookingSystemWeb.Models.ViewModels.Ride;
+@model ActiveRideViewModel
+
+@{
+    ViewData["Title"] = "Active Ride";
+}
+
+<h2 class="mb-4">Active Ride</h2>
+
+<div class="card p-4 shadow">
+
+    <div class="mb-3">
+        <p><strong>Passenger:</strong> @Model.PassengerName</p>
+        <p><strong>Pickup:</strong> @Model.PickupLocation</p>
+        <p><strong>Drop:</strong> @Model.DropLocation</p>
+        <p><strong>Fare:</strong> ₹@Model.Fare</p>
+
+        <p>
+            <strong>Status:</strong>
+            <span id="rideStatusBadge"
+                  class="badge bg-secondary">
+                @Model.Status
+            </span>
+        </p>
+    </div>
+
+    <div id="rideActions">
+
+        @if (Model.Status == "Accepted")
+        {
+            <form asp-action="StartRide" method="post" class="mb-3">
+                <input type="hidden" asp-for="RideId" />
+
+                <input asp-for="EnteredPin"
+                       class="form-control mb-2"
+                       placeholder="Enter Passenger PIN" />
+
+                <button type="submit" class="btn btn-primary">
+                    Verify & Start Ride
+                </button>
+            </form>
+        }
+
+        @if (Model.Status == "Started")
+        {
+            <form asp-action="CompleteRide" method="post">
+                <input type="hidden" name="rideId" value="@Model.RideId" />
+                <button class="btn btn-success">
+                    Complete Ride
+                </button>
+            </form>
+        }
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.min.js"></script>
+
+    <script>
+        const rideId = "@Model.RideId";
+
+        const connection = new signalR.HubConnectionBuilder()
+            .withUrl("https://localhost:5001/rideHub")
+            .withAutomaticReconnect()
+            .build();
+
+        connection.on("RideStatusUpdated", function (data) {
+
+            if (data.rideId !== rideId)
+                return;
+
+            const badge = document.getElementById("rideStatusBadge");
+            badge.innerText = data.status;
+
+            if (data.status === "Started") {
+                badge.className = "badge bg-primary";
+                location.reload();
+            }
+
+            if (data.status === "Completed") {
+                badge.className = "badge bg-success";
+                location.reload();
+            }
+        });
+
+        connection.start()
+            .catch(err => console.error(err));
+    </script>
+}

@@ -1,4 +1,5 @@
 ﻿using TaxiBookingSystem.DTOs.Ride;
+using TaxiBookingSystem.DTOs.Vehicle;
 
 namespace TaxiBookingSystem.Services.Implementations
 {
@@ -8,17 +9,20 @@ namespace TaxiBookingSystem.Services.Implementations
         private readonly IRideRequestService _rideRequestService;
         private readonly IRouteService _routeService;
         private readonly ILogger<RideService> _logger;
+        private readonly IRideNotifier _notifier;
 
         public RideService(
             IUnitOfWork unitOfWork,
             IRideRequestService rideRequestService,
             IRouteService routeService,
-            ILogger<RideService> logger)
+            ILogger<RideService> logger,
+            IRideNotifier notifier)
         {
             _unitOfWork = unitOfWork;
             _rideRequestService = rideRequestService;
             _routeService = routeService;
             _logger = logger;
+            _notifier = notifier;
         }
 
         public async Task<RideResponseDto> CreateRideAsync(Guid passengerId, CreateRideDto dto)
@@ -158,6 +162,11 @@ namespace TaxiBookingSystem.Services.Implementations
 
             if (ride.DriverId != driver.Id)
                 throw new UnauthorizedException("Not assigned driver.");
+
+            var startedStatusId = await GetRideStatusIdAsync("Started");
+
+            if (ride.RideStatusId != startedStatusId)
+                throw new BadRequestException("Ride is not started.");
 
             var completedStatusId = await GetRideStatusIdAsync("Completed");
 
@@ -305,6 +314,9 @@ namespace TaxiBookingSystem.Services.Implementations
             }
 
             await _unitOfWork.SaveChangesAsync();
+            await _notifier.NotifyPassengerRideCancelledAsync(
+                ride.PassengerId,
+                ride.Id);
 
             _logger.LogInformation("Ride {RideId} cancelled by user {UserId} for reason '{Reason}'",
                 dto.RideId, userId, reason.ReasonText);
@@ -384,6 +396,37 @@ namespace TaxiBookingSystem.Services.Implementations
             }).ToList();
         }
 
+        public async Task<RideDetailsDto?> GetActiveRideForPassengerAsync(Guid passengerId)
+        {
+            var ride = await _unitOfWork.Rides
+                .Query()
+                .Include(r => r.RideStatus)
+                .Where(r => r.PassengerId == passengerId &&
+                       !r.IsPaid &&
+                       r.RideStatus.RideStatusName != "Failed")
+                .OrderByDescending(r => r.RequestedAt)
+                .FirstOrDefaultAsync();
+
+            if (ride == null)
+                return null;
+
+            return await GetRideDetailsAsync(ride.Id);
+        }
+
+        public async Task<RideDetailsDto?> GetActiveRideForDriverAsync(Guid driverUserId)
+        {
+            var driver = await _unitOfWork.Drivers
+                .Query()
+                .Include(d => d.CurrentRide)
+                    .ThenInclude(r => r.RideStatus)
+                .FirstOrDefaultAsync(d => d.UserId == driverUserId);
+
+            if (driver?.CurrentRide == null)
+                return null;
+
+            return await GetRideDetailsAsync(driver.CurrentRide.Id);
+        }
+
         public async Task<RideDetailsDto> GetRideDetailsAsync(Guid rideId)
         {
             _logger.LogInformation("Fetching ride details for ride {RideId}", rideId);
@@ -456,6 +499,25 @@ namespace TaxiBookingSystem.Services.Implementations
                 Pin = ride.Pin,
                 IsPaid = ride.IsPaid
             }).ToList();
+        }
+
+        public async Task<List<VehicleTypeDto>> GetVehicleTypesAsync()
+        {
+            _logger.LogInformation("Fetching active vehicle types");
+
+            var vehicleTypes = await _unitOfWork.VehicleTypes
+                .Query()
+                .Where(v => v.IsActive)
+                .Select(v => new VehicleTypeDto
+                {
+                    Id = v.Id,
+                    Name = v.Name
+                })
+                .ToListAsync();
+
+            _logger.LogInformation("{Count} active vehicle types retrieved", vehicleTypes.Count);
+
+            return vehicleTypes;
         }
 
         private async Task<Guid> GetRideStatusIdAsync(string name)

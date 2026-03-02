@@ -148,7 +148,6 @@ namespace TaxiBookingSystem.Services.Implementations
             if (!driver.IsOnline)
             {
                 _logger.LogInformation("Driver {DriverId} is already offline", driver.Id);
-                return;
             }
 
             driver.IsOnline = false;
@@ -216,7 +215,8 @@ namespace TaxiBookingSystem.Services.Implementations
                 AverageRating = driver.AverageRating,
                 IsOnline = driver.IsOnline,
                 IsAvailable = driver.IsAvailable,
-                IsApproved = driver.IsApproved
+                IsApproved = driver.IsApproved,
+                CurrentRideId = driver.CurrentRideId
             };
         }
 

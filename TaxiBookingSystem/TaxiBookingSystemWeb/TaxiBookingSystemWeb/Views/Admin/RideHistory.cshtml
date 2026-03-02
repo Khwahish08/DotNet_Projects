@@ -1,0 +1,38 @@
+﻿@using TaxiBookingSystemWeb.Models.ApiModels.Ride;
+@model List<RideDetailsApiModel>
+
+<h2>All Rides</h2>
+
+@if (!Model.Any())
+{
+    <tr>
+        <td colspan="6" class="text-center">
+            No rides yet.
+        </td>
+    </tr>
+}
+else
+{
+<table>
+    <tr>
+        <th>Pickup</th>
+        <th>Drop</th>
+        <th>Passenger</th>
+        <th>Driver</th>
+        <th>Fare</th>
+        <th>Status</th>
+    </tr>
+
+    @foreach (var ride in Model)
+    {
+        <tr>
+            <td>@ride.PickupLocation</td>
+            <td>@ride.DropLocation</td>
+            <td>@ride.PassengerName</td>
+            <td>@ride.DriverName</td>
+            <td>@ride.EstimatedFare</td>
+            <td>@ride.Status</td>
+        </tr>
+    }
+</table>
+}

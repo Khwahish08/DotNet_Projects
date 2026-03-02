@@ -1,0 +1,257 @@
+﻿@model TaxiBookingSystemWeb.Models.ApiModels.Driver.DriverProfileApiModel
+@using Microsoft.AspNetCore.Http
+
+@{
+    ViewData["Title"] = "Driver Dashboard";
+    var userId = Context.Session.GetString("UserId");
+}
+
+<h2>Driver Dashboard</h2>
+
+@if (Model == null)
+{
+    <div style="color:red;">
+        Driver profile could not be loaded.
+    </div>
+}
+else
+{
+    <div class="status-card">
+        <h4>
+            Status:
+            @if (Model.IsOnline)
+            {
+                <span style="color:green;font-weight:bold;">Online</span>
+            }
+            else
+            {
+                <span style="color:red;font-weight:bold;">Offline</span>
+            }
+        </h4>
+
+        @if (!Model.IsOnline)
+        {
+            <button class="btn btn-green" onclick="goOnline()">Go Online</button>
+        }
+        else
+        {
+            <a asp-action="GoOffline" class="btn btn-red">Go Offline</a>
+        }
+    </div>
+}
+
+<div id="rideModalOverlay" class="modal-overlay hidden">
+    <div class="modal-box">
+        <h3>New Ride Request</h3>
+
+        <p><strong>Passenger:</strong> <span id="passengerName"></span></p>
+        <p><strong>Pickup:</strong> <span id="pickupLocation"></span></p>
+        <p><strong>Drop:</strong> <span id="dropLocation"></span></p>
+        <p><strong>Fare:</strong> ₹<span id="fare"></span></p>
+        <p><strong>Distance:</strong> <span id="distance"></span> km</p>
+
+        <p style="color:red;font-weight:bold;">
+            Accept within <span id="countdownTimer">60</span> sec
+        </p>
+
+        <div class="modal-buttons">
+            <button id="acceptBtn" class="btn btn-green" onclick="acceptRide()">Accept</button>
+            <button id="rejectBtn" class="btn btn-red" onclick="rejectRide()">Reject</button>
+        </div>
+    </div>
+</div>
+
+<style>
+    .modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.6);
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+    }
+
+    .hidden {
+        display: none !important;
+    }
+
+    .modal-box {
+        background: white;
+        padding: 25px;
+        width: 400px;
+        border-radius: 6px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .modal-buttons {
+        margin-top: 20px;
+        display: flex;
+        justify-content: space-between;
+    }
+</style>
+
+@section Scripts {
+
+    <script>
+
+        const userId = "@userId";
+
+        const token = "@Context.Session.GetString("Token")";
+
+        const connection = new signalR.HubConnectionBuilder()
+            .withUrl("https://localhost:7024/rideHub", {
+                accessTokenFactory: () => token
+            })
+            .withAutomaticReconnect()
+            .build();
+
+        let currentRideRequestId = null;
+        let currentRideId = null;
+        let countdownInterval = null;
+        let timeLeft = 60;
+
+        const overlay = document.getElementById("rideModalOverlay");
+        const acceptBtn = document.getElementById("acceptBtn");
+        const rejectBtn = document.getElementById("rejectBtn");
+        const countdownTimer = document.getElementById("countdownTimer");
+
+        connection.on("ReceiveRideRequest", function (ride) {
+
+            currentRideRequestId = ride.rideRequestId;
+            currentRideId = ride.rideId;
+
+            document.getElementById("passengerName").innerText = ride.passengerName;
+            document.getElementById("pickupLocation").innerText = ride.pickup;
+            document.getElementById("dropLocation").innerText = ride.drop;
+            document.getElementById("fare").innerText = ride.estimatedFare;
+            document.getElementById("distance").innerText = ride.estimatedDistanceKm;
+
+            resetButtons();
+            startCountdown();
+            showModal();
+        });
+
+        connection.start()
+            .then(() => {
+                if (userId && userId !== "") {
+                    return connection.invoke("JoinDriverGroup", userId);
+                }
+            })
+            .catch(err => console.error("SignalR Error:", err));
+
+        function showModal() {
+            overlay.classList.remove("hidden");
+        }
+
+        function hideModal() {
+            overlay.classList.add("hidden");
+        }
+
+        function startCountdown() {
+
+            timeLeft = 60;
+            countdownTimer.innerText = timeLeft;
+
+            clearInterval(countdownInterval);
+
+            countdownInterval = setInterval(() => {
+
+                timeLeft--;
+                countdownTimer.innerText = timeLeft;
+
+                if (timeLeft <= 0) {
+                    clearInterval(countdownInterval);
+                    autoRejectRide();
+                }
+
+            }, 1000);
+        }
+
+        function resetButtons() {
+            acceptBtn.disabled = false;
+            rejectBtn.disabled = false;
+        }
+
+        function disableButtons() {
+            acceptBtn.disabled = true;
+            rejectBtn.disabled = true;
+        }
+
+        function acceptRide() {
+
+            clearInterval(countdownInterval);
+            disableButtons();
+
+            fetch(`/Driver/AcceptRide?rideRequestId=${currentRideRequestId}`, {
+                method: "POST"
+            })
+            .then(response => {
+                if (response.ok) {
+                    window.location.href = `/Driver/ActiveRide?rideId=${currentRideId}`;
+                } else {
+                    hideModal();
+                }
+            });
+        }
+
+        function rejectRide() {
+
+            clearInterval(countdownInterval);
+            disableButtons();
+
+            fetch(`/Driver/RejectRide?rideRequestId=${currentRideRequestId}`, {
+                method: "POST"
+            })
+            .then(() => {
+                hideModal();
+            });
+        }
+
+        function autoRejectRide() {
+
+            disableButtons();
+
+            fetch(`/Driver/RejectRide?rideRequestId=${currentRideRequestId}`, {
+                method: "POST"
+            });
+
+            hideModal();
+        }
+
+               function goOnline() {
+
+            const location = prompt("Enter your current location:");
+
+            if (!location || location.trim() === "") {
+                alert("Location is required.");
+                return;
+            }
+
+            fetch('/Driver/GoOnline', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    currentLocation: location
+                })
+            })
+            .then(async response => {
+
+                if (!response.ok) {
+                    const error = await response.text();
+                    alert("Error: " + error);
+                    return;
+                }
+
+                window.location.href = '/Driver/Dashboard';
+            })
+            .catch(err => {
+                console.error(err);
+                alert("Request failed. Check console.");
+            });
+        }
+
+    </script>
+}

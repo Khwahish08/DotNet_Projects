@@ -1,0 +1,11 @@
+﻿@using TaxiBookingSystemWeb.Models.ViewModels.Ride;
+@model BookRideViewModel
+
+<h2>Book a Ride</h2>
+
+<form asp-action="Estimate" method="post">
+    <input asp-for="PickupLocation" placeholder="Pickup location" />
+    <input asp-for="DropLocation" placeholder="Drop location" />
+
+    <button type="submit">Check Fare</button>
+</form>

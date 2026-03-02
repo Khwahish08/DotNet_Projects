@@ -10,5 +10,6 @@
         public bool IsOnline { get; set; }
         public bool IsAvailable { get; set; }
         public bool IsApproved { get; set; }
+        public Guid? CurrentRideId { get; set; }
     }
 }

@@ -1,0 +1,31 @@
+﻿@model List<TaxiBookingSystemWeb.Models.ApiModels.Ride.RideDetailsApiModel>
+
+@{
+    ViewData["Title"] = "Ride History";
+}
+
+<h2>Ride History</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Pickup</th>
+            <th>Drop</th>
+            <th>Fare</th>
+            <th>Status</th>
+            <th>Driver Name</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var ride in Model)
+        {
+            <tr>
+                <td>@ride.PickupLocation</td>
+                <td>@ride.DropLocation</td>
+                <td>₹@ride.EstimatedFare</td>
+                <td>@ride.Status</td>
+                <td>@ride.DriverName</td>
+            </tr>
+        }
+    </tbody>
+</table>

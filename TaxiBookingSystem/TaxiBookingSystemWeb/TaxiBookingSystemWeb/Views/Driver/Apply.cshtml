@@ -1,0 +1,42 @@
+﻿@model TaxiBookingSystemWeb.Models.ViewModels.Driver.RegisterVehicleViewModel
+
+@{
+    ViewData["Title"] = "Apply for Driver";
+}
+
+<h2 class="mb-4">Apply to Become a Driver</h2>
+
+<form asp-action="Apply" asp-controller="Driver" method="post" class="card p-4 shadow">
+
+    <div class="mb-3">
+        <label asp-for="LicenseNumber" class="form-label"></label>
+        <input asp-for="LicenseNumber" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="VehicleNumber" class="form-label"></label>
+        <input asp-for="VehicleNumber" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="VehicleModel" class="form-label"></label>
+        <input asp-for="VehicleModel" class="form-control" />
+    </div>
+
+
+    <div class="mb-3">
+        <label asp-for="Color" class="form-label"></label>
+        <input asp-for="Color" class="form-control" />
+    </div>
+
+    <select asp-for="VehicleTypeId"
+            asp-items="Model.VehicleTypes"
+            class="form-select">
+        <option value="">-- Select Vehicle Type --</option>
+    </select>
+
+    <button type="submit" class="btn btn-primary w-100">
+        Apply as Driver
+    </button>
+
+</form>

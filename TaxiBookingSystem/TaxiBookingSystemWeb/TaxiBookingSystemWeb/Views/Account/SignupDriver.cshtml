@@ -1,0 +1,16 @@
+﻿@using TaxiBookingSystemWeb.Models.ViewModels.Auth;
+@model RegisterUserViewModel
+<link rel="stylesheet" href="~/css/site.css" />
+
+<h2>Driver Registration</h2>
+
+<form method="post">
+    <input asp-for="FullName" placeholder="Full Name" />
+    <input asp-for="Email" placeholder="Email" />
+    <input asp-for="Password" type="password" placeholder="Password" />
+    <input asp-for="ConfirmPassword" type="password" placeholder="Confirm Password" />
+
+    <button type="submit">Register</button>
+</form>
+
+<div asp-validation-summary="All"></div>

@@ -40,6 +40,9 @@ namespace TaxiBookingSystem.Services.Implementations
             {
                 _logger.LogWarning("No nearby drivers available for ride {RideId}", rideId);
                 await MarkRideAsFailedAsync(ride);
+                await _notifier.NotifyPassengerRideFailedAsync(
+                    ride.PassengerId,
+                    ride.Id);
                 return;
             }
 
@@ -75,7 +78,7 @@ namespace TaxiBookingSystem.Services.Implementations
                     EstimatedDurationMinutes = ride.EstimatedDurationMinutes
                 });
 
-                var accepted = await _responseTracker.WaitForResponseAsync(rideRequest.Id, 60);
+                var accepted = await _responseTracker.WaitForResponseAsync(rideRequest.Id, 120);
 
                 if (accepted)
                 {
@@ -107,6 +110,9 @@ namespace TaxiBookingSystem.Services.Implementations
             if (driver == null)
                 throw new UnauthorizedException("Driver profile not found.");
 
+            if (!driver.IsAvailable)
+                throw new BadRequestException("Driver is not available.");
+
             var request = await _unitOfWork.RideRequests
                 .Query()
                 .Include(r => r.Ride)
@@ -131,6 +137,9 @@ namespace TaxiBookingSystem.Services.Implementations
             request.Ride.RideStatusId = acceptedRideStatusId;
             request.Ride.AcceptedAt = DateTime.UtcNow;
 
+            driver.CurrentRideId = request.Ride.Id;
+            driver.IsAvailable = false;
+
             var otherRequests = await _unitOfWork.RideRequests
                 .Query()
                 .Where(r => r.RideId == request.RideId && r.Id != request.Id)
@@ -145,6 +154,9 @@ namespace TaxiBookingSystem.Services.Implementations
             }
 
             await _unitOfWork.SaveChangesAsync();
+            await _notifier.NotifyPassengerRideAcceptedAsync(
+                request.Ride.PassengerId,
+                request.Ride.Id);
             _responseTracker.SetAccepted(rideRequestId);
         }
 
