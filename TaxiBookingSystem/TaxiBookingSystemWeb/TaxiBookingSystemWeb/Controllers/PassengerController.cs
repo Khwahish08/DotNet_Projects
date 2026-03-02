@@ -249,7 +249,11 @@ namespace TaxiBookingSystemWeb.Controllers
             {
                 status = ride.Status,
                 driverName = ride.DriverName,
-                driverPhone = ride.DriverPhone
+                driverPhone = ride.DriverPhone,
+                vehicleModel = ride.VehicleModel,
+                vehicleNumber = ride.VehicleNumber,
+                color = ride.VehicleColor,
+                pin = ride.Pin,
             });
         }
 

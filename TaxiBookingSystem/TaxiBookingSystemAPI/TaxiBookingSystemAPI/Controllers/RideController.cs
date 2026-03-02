@@ -1,8 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
-using System.Security.Claims;
-using TaxiBookingSystem.DTOs.Ride;
-using TaxiBookingSystem.Services.Interfaces;
+﻿using TaxiBookingSystem.DTOs.Ride;
 
 namespace TaxiBookingSystem.API.Controllers
 {

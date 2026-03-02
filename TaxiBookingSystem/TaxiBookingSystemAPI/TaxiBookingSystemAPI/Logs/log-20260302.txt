@@ -5094,3 +5094,303 @@ WHERE [Id] = @p3 AND [RowVersion] = @p4;
 2026-03-02 09:07:34.239 +05:30 [INF] HTTP PUT /api/driver/go-offline responded 200 in 52.7563 ms
 2026-03-02 09:07:34.242 +05:30 [INF] Request finished HTTP/1.1 PUT https://localhost:7024/api/driver/go-offline - 200 null application/json; charset=utf-8 59.0034ms
 2026-03-02 09:07:34.277 +05:30 [INF] Executed endpoint '/rideHub'
+2026-03-02 09:41:35.141 +05:30 [INF] Starting up the application
+2026-03-02 09:41:36.091 +05:30 [INF] User profile is available. Using 'C:\Users\khwahish.m\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-03-02 09:41:37.860 +05:30 [INF] Now listening on: https://localhost:7024
+2026-03-02 09:41:37.871 +05:30 [INF] Now listening on: http://localhost:5220
+2026-03-02 09:41:38.114 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-03-02 09:41:38.120 +05:30 [INF] Hosting environment: Development
+2026-03-02 09:41:38.124 +05:30 [INF] Content root path: C:\Users\khwahish.m\source\repos\.net_training\TaxiBookingSystem\TaxiBookingSystemAPI\TaxiBookingSystemAPI
+2026-03-02 09:41:42.342 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7024/swagger/index.html - null null
+2026-03-02 09:41:43.470 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7024/swagger/index.html - 200 null text/html;charset=utf-8 1153.7344ms
+2026-03-02 09:41:43.637 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7024/_framework/aspnetcore-browser-refresh.js - null null
+2026-03-02 09:41:43.637 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7024/_vs/browserLink - null null
+2026-03-02 09:41:43.674 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7024/_framework/aspnetcore-browser-refresh.js - 200 16527 application/javascript; charset=utf-8 37.1938ms
+2026-03-02 09:41:43.846 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7024/_vs/browserLink - 200 null text/javascript; charset=UTF-8 209.2286ms
+2026-03-02 09:41:43.964 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7024/swagger/v1/swagger.json - null null
+2026-03-02 09:41:44.170 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7024/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 206.2098ms
+2026-03-02 09:43:09.155 +05:30 [INF] Request starting HTTP/1.1 POST https://localhost:7024/api/auth/login - application/json; charset=utf-8 null
+2026-03-02 09:43:09.750 +05:30 [INF] Executing endpoint 'TaxiBookingSystem.API.Controllers.AuthController.Login (TaxiBookingSystem.API)'
+2026-03-02 09:43:09.835 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(TaxiBookingSystem.DTOs.Auth.LoginRequestDto) on controller TaxiBookingSystem.API.Controllers.AuthController (TaxiBookingSystem.API).
+2026-03-02 09:43:13.669 +05:30 [WRN] No store type was specified for the decimal property 'AverageRating' on entity type 'Driver'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-03-02 09:43:13.685 +05:30 [WRN] No store type was specified for the decimal property 'CurrentLatitude' on entity type 'Driver'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-03-02 09:43:13.691 +05:30 [WRN] No store type was specified for the decimal property 'CurrentLongitude' on entity type 'Driver'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-03-02 09:43:13.698 +05:30 [WRN] No store type was specified for the decimal property 'DropLatitude' on entity type 'Ride'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-03-02 09:43:13.704 +05:30 [WRN] No store type was specified for the decimal property 'DropLongitude' on entity type 'Ride'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-03-02 09:43:13.710 +05:30 [WRN] No store type was specified for the decimal property 'EstimatedDistanceKm' on entity type 'Ride'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-03-02 09:43:13.719 +05:30 [WRN] No store type was specified for the decimal property 'PickupLatitude' on entity type 'Ride'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-03-02 09:43:13.724 +05:30 [WRN] No store type was specified for the decimal property 'PickupLongitude' on entity type 'Ride'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-03-02 09:43:14.418 +05:30 [INF] Login attempt for Email: jenny@gmail.com
+2026-03-02 09:43:14.432 +05:30 [INF] Attempting login for Email: jenny@gmail.com
+2026-03-02 09:43:17.903 +05:30 [INF] Executed DbCommand (602ms) [Parameters=[@__email_0='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[CreatedByUserId], [u].[CreatedDate], [u].[Email], [u].[FullName], [u].[IsDeleted], [u].[PasswordHash], [u].[PhoneNumber], [u].[UpdatedByUserId], [u].[UpdatedDate], [u].[UserRoleId], [t].[Id], [t].[CreatedByUserId], [t].[CreatedDate], [t].[IsDeleted], [t].[UpdatedByUserId], [t].[UpdatedDate], [t].[UserRoleName]
+FROM [Users] AS [u]
+INNER JOIN (
+    SELECT [u0].[Id], [u0].[CreatedByUserId], [u0].[CreatedDate], [u0].[IsDeleted], [u0].[UpdatedByUserId], [u0].[UpdatedDate], [u0].[UserRoleName]
+    FROM [UserRoles] AS [u0]
+    WHERE [u0].[IsDeleted] = CAST(0 AS bit)
+) AS [t] ON [u].[UserRoleId] = [t].[Id]
+WHERE [u].[IsDeleted] = CAST(0 AS bit) AND [u].[Email] = @__email_0
+2026-03-02 09:43:18.911 +05:30 [INF] Login successful for Email: jenny@gmail.com, UserId: "5081dbae-62e8-4a27-b79f-2082c181b163"
+2026-03-02 09:43:18.922 +05:30 [INF] Login successful. Token generated for Email: jenny@gmail.com
+2026-03-02 09:43:18.948 +05:30 [INF] Executing OkObjectResult, writing value of type 'TaxiBookingSystem.DTOs.Auth.AuthResponseDto'.
+2026-03-02 09:43:19.001 +05:30 [INF] Executed action TaxiBookingSystem.API.Controllers.AuthController.Login (TaxiBookingSystem.API) in 9139.4563ms
+2026-03-02 09:43:19.010 +05:30 [INF] Executed endpoint 'TaxiBookingSystem.API.Controllers.AuthController.Login (TaxiBookingSystem.API)'
+2026-03-02 09:43:19.032 +05:30 [INF] HTTP POST /api/auth/login responded 200 in 9811.0236 ms
+2026-03-02 09:43:19.083 +05:30 [INF] Request finished HTTP/1.1 POST https://localhost:7024/api/auth/login - 200 null application/json; charset=utf-8 9929.5343ms
+2026-03-02 09:43:19.251 +05:30 [INF] Request starting HTTP/1.1 GET https://localhost:7024/api/ride/active-passenger - null null
+2026-03-02 09:43:19.494 +05:30 [INF] Executing endpoint 'TaxiBookingSystem.API.Controllers.RideController.GetActivePassengerRide (TaxiBookingSystem.API)'
+2026-03-02 09:43:19.519 +05:30 [INF] Route matched with {action = "GetActivePassengerRide", controller = "Ride"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetActivePassengerRide() on controller TaxiBookingSystem.API.Controllers.RideController (TaxiBookingSystem.API).
+2026-03-02 09:43:19.972 +05:30 [INF] Executed DbCommand (112ms) [Parameters=[@__passengerId_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[AcceptedAt], [r].[CancellationFee], [r].[CancellationReasonId], [r].[CancelledAt], [r].[CompletedAt], [r].[CreatedByUserId], [r].[CreatedDate], [r].[DriverId], [r].[DropLatitude], [r].[DropLocation], [r].[DropLongitude], [r].[EstimatedDistanceKm], [r].[EstimatedDurationMinutes], [r].[EstimatedFare], [r].[IsDeleted], [r].[IsPaid], [r].[PassengerId], [r].[PickupLatitude], [r].[PickupLocation], [r].[PickupLongitude], [r].[Pin], [r].[RequestedAt], [r].[RideStatusId], [r].[StartedAt], [r].[UpdatedByUserId], [r].[UpdatedDate], [r].[VehicleTypeId], [t].[Id], [t].[CreatedByUserId], [t].[CreatedDate], [t].[IsDeleted], [t].[RideStatusName], [t].[UpdatedByUserId], [t].[UpdatedDate]
+FROM [Rides] AS [r]
+INNER JOIN (
+    SELECT [r0].[Id], [r0].[CreatedByUserId], [r0].[CreatedDate], [r0].[IsDeleted], [r0].[RideStatusName], [r0].[UpdatedByUserId], [r0].[UpdatedDate]
+    FROM [RideStatuses] AS [r0]
+    WHERE [r0].[IsDeleted] = CAST(0 AS bit)
+) AS [t] ON [r].[RideStatusId] = [t].[Id]
+WHERE [r].[IsDeleted] = CAST(0 AS bit) AND [r].[PassengerId] = @__passengerId_0 AND [r].[IsPaid] = CAST(0 AS bit) AND ([t].[RideStatusName] <> N'Failed' OR [t].[RideStatusName] IS NULL)
+ORDER BY [r].[RequestedAt] DESC
+2026-03-02 09:43:20.293 +05:30 [INF] Fetching ride details for ride "c4c12a89-69c1-43bd-aa07-4f2ad9fab01b"
+2026-03-02 09:43:20.576 +05:30 [INF] Executed DbCommand (134ms) [Parameters=[@__rideId_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[AcceptedAt], [r].[CancellationFee], [r].[CancellationReasonId], [r].[CancelledAt], [r].[CompletedAt], [r].[CreatedByUserId], [r].[CreatedDate], [r].[DriverId], [r].[DropLatitude], [r].[DropLocation], [r].[DropLongitude], [r].[EstimatedDistanceKm], [r].[EstimatedDurationMinutes], [r].[EstimatedFare], [r].[IsDeleted], [r].[IsPaid], [r].[PassengerId], [r].[PickupLatitude], [r].[PickupLocation], [r].[PickupLongitude], [r].[Pin], [r].[RequestedAt], [r].[RideStatusId], [r].[StartedAt], [r].[UpdatedByUserId], [r].[UpdatedDate], [r].[VehicleTypeId], [t].[Id], [t].[CreatedByUserId], [t].[CreatedDate], [t].[IsDeleted], [t].[RideStatusName], [t].[UpdatedByUserId], [t].[UpdatedDate], [t0].[Id], [t0].[AverageRating], [t0].[CreatedByUserId], [t0].[CreatedDate], [t0].[CurrentLatitude], [t0].[CurrentLongitude], [t0].[CurrentRideId], [t0].[IsApproved], [t0].[IsAvailable], [t0].[IsDeleted], [t0].[IsOnline], [t0].[LicenseNumber], [t0].[LocationLastUpdated], [t0].[RowVersion], [t0].[TotalRatings], [t0].[UpdatedByUserId], [t0].[UpdatedDate], [t0].[UserId], [t1].[Id], [t1].[CreatedByUserId], [t1].[CreatedDate], [t1].[Email], [t1].[FullName], [t1].[IsDeleted], [t1].[PasswordHash], [t1].[PhoneNumber], [t1].[UpdatedByUserId], [t1].[UpdatedDate], [t1].[UserRoleId], [t2].[Id], [t2].[Color], [t2].[CreatedByUserId], [t2].[CreatedDate], [t2].[DriverId], [t2].[IsActive], [t2].[IsDeleted], [t2].[UpdatedByUserId], [t2].[UpdatedDate], [t2].[VehicleModel], [t2].[VehicleNumber], [t2].[VehicleTypeId], [t3].[Id], [t3].[CreatedByUserId], [t3].[CreatedDate], [t3].[Email], [t3].[FullName], [t3].[IsDeleted], [t3].[PasswordHash], [t3].[PhoneNumber], [t3].[UpdatedByUserId], [t3].[UpdatedDate], [t3].[UserRoleId]
+FROM [Rides] AS [r]
+INNER JOIN (
+    SELECT [r0].[Id], [r0].[CreatedByUserId], [r0].[CreatedDate], [r0].[IsDeleted], [r0].[RideStatusName], [r0].[UpdatedByUserId], [r0].[UpdatedDate]
+    FROM [RideStatuses] AS [r0]
+    WHERE [r0].[IsDeleted] = CAST(0 AS bit)
+) AS [t] ON [r].[RideStatusId] = [t].[Id]
+LEFT JOIN (
+    SELECT [d].[Id], [d].[AverageRating], [d].[CreatedByUserId], [d].[CreatedDate], [d].[CurrentLatitude], [d].[CurrentLongitude], [d].[CurrentRideId], [d].[IsApproved], [d].[IsAvailable], [d].[IsDeleted], [d].[IsOnline], [d].[LicenseNumber], [d].[LocationLastUpdated], [d].[RowVersion], [d].[TotalRatings], [d].[UpdatedByUserId], [d].[UpdatedDate], [d].[UserId]
+    FROM [Drivers] AS [d]
+    WHERE [d].[IsDeleted] = CAST(0 AS bit)
+) AS [t0] ON [r].[DriverId] = [t0].[Id]
+LEFT JOIN (
+    SELECT [u].[Id], [u].[CreatedByUserId], [u].[CreatedDate], [u].[Email], [u].[FullName], [u].[IsDeleted], [u].[PasswordHash], [u].[PhoneNumber], [u].[UpdatedByUserId], [u].[UpdatedDate], [u].[UserRoleId]
+    FROM [Users] AS [u]
+    WHERE [u].[IsDeleted] = CAST(0 AS bit)
+) AS [t1] ON [t0].[UserId] = [t1].[Id]
+LEFT JOIN (
+    SELECT [d0].[Id], [d0].[Color], [d0].[CreatedByUserId], [d0].[CreatedDate], [d0].[DriverId], [d0].[IsActive], [d0].[IsDeleted], [d0].[UpdatedByUserId], [d0].[UpdatedDate], [d0].[VehicleModel], [d0].[VehicleNumber], [d0].[VehicleTypeId]
+    FROM [DriverVehicles] AS [d0]
+    WHERE [d0].[IsDeleted] = CAST(0 AS bit)
+) AS [t2] ON [t0].[Id] = [t2].[DriverId]
+INNER JOIN (
+    SELECT [u0].[Id], [u0].[CreatedByUserId], [u0].[CreatedDate], [u0].[Email], [u0].[FullName], [u0].[IsDeleted], [u0].[PasswordHash], [u0].[PhoneNumber], [u0].[UpdatedByUserId], [u0].[UpdatedDate], [u0].[UserRoleId]
+    FROM [Users] AS [u0]
+    WHERE [u0].[IsDeleted] = CAST(0 AS bit)
+) AS [t3] ON [r].[PassengerId] = [t3].[Id]
+WHERE [r].[IsDeleted] = CAST(0 AS bit) AND [r].[Id] = @__rideId_0
+2026-03-02 09:43:20.654 +05:30 [INF] Ride details retrieved successfully for ride "c4c12a89-69c1-43bd-aa07-4f2ad9fab01b"
+2026-03-02 09:43:20.667 +05:30 [INF] Executing OkObjectResult, writing value of type 'TaxiBookingSystem.DTOs.Ride.RideDetailsDto'.
+2026-03-02 09:43:20.715 +05:30 [INF] Executed action TaxiBookingSystem.API.Controllers.RideController.GetActivePassengerRide (TaxiBookingSystem.API) in 1185.6963ms
+2026-03-02 09:43:20.724 +05:30 [INF] Executed endpoint 'TaxiBookingSystem.API.Controllers.RideController.GetActivePassengerRide (TaxiBookingSystem.API)'
+2026-03-02 09:43:20.733 +05:30 [INF] HTTP GET /api/ride/active-passenger responded 200 in 1452.5911 ms
+2026-03-02 09:43:20.741 +05:30 [INF] Request finished HTTP/1.1 GET https://localhost:7024/api/ride/active-passenger - 200 null application/json; charset=utf-8 1490.6694ms
+2026-03-02 09:43:20.978 +05:30 [INF] Request starting HTTP/2 OPTIONS https://localhost:7024//rideHub/negotiate?negotiateVersion=1 - null null
+2026-03-02 09:43:21.101 +05:30 [INF] CORS policy execution successful.
+2026-03-02 09:43:21.169 +05:30 [INF] Request finished HTTP/2 OPTIONS https://localhost:7024//rideHub/negotiate?negotiateVersion=1 - 204 null null 192.5627ms
+2026-03-02 09:43:21.185 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7024//rideHub/negotiate?negotiateVersion=1 - null 0
+2026-03-02 09:43:21.473 +05:30 [INF] Request starting HTTP/1.1 GET https://localhost:7024/api/ride/c4c12a89-69c1-43bd-aa07-4f2ad9fab01b - null null
+2026-03-02 09:43:21.583 +05:30 [INF] CORS policy execution successful.
+2026-03-02 09:43:21.691 +05:30 [INF] Executing endpoint 'TaxiBookingSystem.API.Controllers.RideController.GetRide (TaxiBookingSystem.API)'
+2026-03-02 09:43:21.703 +05:30 [INF] HTTP POST //rideHub/negotiate responded 404 in 23.5416 ms
+2026-03-02 09:43:21.721 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7024//rideHub/negotiate?negotiateVersion=1 - 404 0 null 535.7989ms
+2026-03-02 09:43:21.734 +05:30 [INF] Route matched with {action = "GetRide", controller = "Ride"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetRide(System.Guid) on controller TaxiBookingSystem.API.Controllers.RideController (TaxiBookingSystem.API).
+2026-03-02 09:43:21.759 +05:30 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: POST https://localhost:7024//rideHub/negotiate, Response status code: 404
+2026-03-02 09:43:21.853 +05:30 [INF] User requesting details for ride "c4c12a89-69c1-43bd-aa07-4f2ad9fab01b"
+2026-03-02 09:43:21.865 +05:30 [INF] Fetching ride details for ride "c4c12a89-69c1-43bd-aa07-4f2ad9fab01b"
+2026-03-02 09:43:21.997 +05:30 [INF] Executed DbCommand (112ms) [Parameters=[@__rideId_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[AcceptedAt], [r].[CancellationFee], [r].[CancellationReasonId], [r].[CancelledAt], [r].[CompletedAt], [r].[CreatedByUserId], [r].[CreatedDate], [r].[DriverId], [r].[DropLatitude], [r].[DropLocation], [r].[DropLongitude], [r].[EstimatedDistanceKm], [r].[EstimatedDurationMinutes], [r].[EstimatedFare], [r].[IsDeleted], [r].[IsPaid], [r].[PassengerId], [r].[PickupLatitude], [r].[PickupLocation], [r].[PickupLongitude], [r].[Pin], [r].[RequestedAt], [r].[RideStatusId], [r].[StartedAt], [r].[UpdatedByUserId], [r].[UpdatedDate], [r].[VehicleTypeId], [t].[Id], [t].[CreatedByUserId], [t].[CreatedDate], [t].[IsDeleted], [t].[RideStatusName], [t].[UpdatedByUserId], [t].[UpdatedDate], [t0].[Id], [t0].[AverageRating], [t0].[CreatedByUserId], [t0].[CreatedDate], [t0].[CurrentLatitude], [t0].[CurrentLongitude], [t0].[CurrentRideId], [t0].[IsApproved], [t0].[IsAvailable], [t0].[IsDeleted], [t0].[IsOnline], [t0].[LicenseNumber], [t0].[LocationLastUpdated], [t0].[RowVersion], [t0].[TotalRatings], [t0].[UpdatedByUserId], [t0].[UpdatedDate], [t0].[UserId], [t1].[Id], [t1].[CreatedByUserId], [t1].[CreatedDate], [t1].[Email], [t1].[FullName], [t1].[IsDeleted], [t1].[PasswordHash], [t1].[PhoneNumber], [t1].[UpdatedByUserId], [t1].[UpdatedDate], [t1].[UserRoleId], [t2].[Id], [t2].[Color], [t2].[CreatedByUserId], [t2].[CreatedDate], [t2].[DriverId], [t2].[IsActive], [t2].[IsDeleted], [t2].[UpdatedByUserId], [t2].[UpdatedDate], [t2].[VehicleModel], [t2].[VehicleNumber], [t2].[VehicleTypeId], [t3].[Id], [t3].[CreatedByUserId], [t3].[CreatedDate], [t3].[Email], [t3].[FullName], [t3].[IsDeleted], [t3].[PasswordHash], [t3].[PhoneNumber], [t3].[UpdatedByUserId], [t3].[UpdatedDate], [t3].[UserRoleId]
+FROM [Rides] AS [r]
+INNER JOIN (
+    SELECT [r0].[Id], [r0].[CreatedByUserId], [r0].[CreatedDate], [r0].[IsDeleted], [r0].[RideStatusName], [r0].[UpdatedByUserId], [r0].[UpdatedDate]
+    FROM [RideStatuses] AS [r0]
+    WHERE [r0].[IsDeleted] = CAST(0 AS bit)
+) AS [t] ON [r].[RideStatusId] = [t].[Id]
+LEFT JOIN (
+    SELECT [d].[Id], [d].[AverageRating], [d].[CreatedByUserId], [d].[CreatedDate], [d].[CurrentLatitude], [d].[CurrentLongitude], [d].[CurrentRideId], [d].[IsApproved], [d].[IsAvailable], [d].[IsDeleted], [d].[IsOnline], [d].[LicenseNumber], [d].[LocationLastUpdated], [d].[RowVersion], [d].[TotalRatings], [d].[UpdatedByUserId], [d].[UpdatedDate], [d].[UserId]
+    FROM [Drivers] AS [d]
+    WHERE [d].[IsDeleted] = CAST(0 AS bit)
+) AS [t0] ON [r].[DriverId] = [t0].[Id]
+LEFT JOIN (
+    SELECT [u].[Id], [u].[CreatedByUserId], [u].[CreatedDate], [u].[Email], [u].[FullName], [u].[IsDeleted], [u].[PasswordHash], [u].[PhoneNumber], [u].[UpdatedByUserId], [u].[UpdatedDate], [u].[UserRoleId]
+    FROM [Users] AS [u]
+    WHERE [u].[IsDeleted] = CAST(0 AS bit)
+) AS [t1] ON [t0].[UserId] = [t1].[Id]
+LEFT JOIN (
+    SELECT [d0].[Id], [d0].[Color], [d0].[CreatedByUserId], [d0].[CreatedDate], [d0].[DriverId], [d0].[IsActive], [d0].[IsDeleted], [d0].[UpdatedByUserId], [d0].[UpdatedDate], [d0].[VehicleModel], [d0].[VehicleNumber], [d0].[VehicleTypeId]
+    FROM [DriverVehicles] AS [d0]
+    WHERE [d0].[IsDeleted] = CAST(0 AS bit)
+) AS [t2] ON [t0].[Id] = [t2].[DriverId]
+INNER JOIN (
+    SELECT [u0].[Id], [u0].[CreatedByUserId], [u0].[CreatedDate], [u0].[Email], [u0].[FullName], [u0].[IsDeleted], [u0].[PasswordHash], [u0].[PhoneNumber], [u0].[UpdatedByUserId], [u0].[UpdatedDate], [u0].[UserRoleId]
+    FROM [Users] AS [u0]
+    WHERE [u0].[IsDeleted] = CAST(0 AS bit)
+) AS [t3] ON [r].[PassengerId] = [t3].[Id]
+WHERE [r].[IsDeleted] = CAST(0 AS bit) AND [r].[Id] = @__rideId_0
+2026-03-02 09:43:22.023 +05:30 [INF] Ride details retrieved successfully for ride "c4c12a89-69c1-43bd-aa07-4f2ad9fab01b"
+2026-03-02 09:43:22.031 +05:30 [INF] Ride details retrieved for ride "c4c12a89-69c1-43bd-aa07-4f2ad9fab01b"
+2026-03-02 09:43:22.036 +05:30 [INF] Executing OkObjectResult, writing value of type 'TaxiBookingSystem.DTOs.Ride.RideDetailsDto'.
+2026-03-02 09:43:22.043 +05:30 [INF] Executed action TaxiBookingSystem.API.Controllers.RideController.GetRide (TaxiBookingSystem.API) in 275.4198ms
+2026-03-02 09:43:22.055 +05:30 [INF] Executed endpoint 'TaxiBookingSystem.API.Controllers.RideController.GetRide (TaxiBookingSystem.API)'
+2026-03-02 09:43:22.065 +05:30 [INF] HTTP GET /api/ride/c4c12a89-69c1-43bd-aa07-4f2ad9fab01b responded 200 in 394.7602 ms
+2026-03-02 09:43:22.074 +05:30 [INF] Request finished HTTP/1.1 GET https://localhost:7024/api/ride/c4c12a89-69c1-43bd-aa07-4f2ad9fab01b - 200 null application/json; charset=utf-8 600.6155ms
+2026-03-02 09:43:22.114 +05:30 [INF] Request starting HTTP/1.1 GET https://localhost:7024/api/ride/cancellation-reasons - null null
+2026-03-02 09:43:22.170 +05:30 [INF] Executing endpoint 'TaxiBookingSystem.API.Controllers.RideController.GetCancellationReasons (TaxiBookingSystem.API)'
+2026-03-02 09:43:22.193 +05:30 [INF] Route matched with {action = "GetCancellationReasons", controller = "Ride"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetCancellationReasons() on controller TaxiBookingSystem.API.Controllers.RideController (TaxiBookingSystem.API).
+2026-03-02 09:43:22.232 +05:30 [INF] User requesting cancellation reasons
+2026-03-02 09:43:22.326 +05:30 [INF] Executed DbCommand (23ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[Id], [c].[ReasonText]
+FROM [CancellationReasons] AS [c]
+WHERE [c].[IsDeleted] = CAST(0 AS bit)
+2026-03-02 09:43:22.344 +05:30 [INF] Retrieved 6 cancellation reasons
+2026-03-02 09:43:22.352 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[TaxiBookingSystem.DTOs.Ride.CancellationReasonDto, TaxiBookingSystem.DTOs, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-03-02 09:43:22.366 +05:30 [INF] Executed action TaxiBookingSystem.API.Controllers.RideController.GetCancellationReasons (TaxiBookingSystem.API) in 161.8519ms
+2026-03-02 09:43:22.387 +05:30 [INF] Executed endpoint 'TaxiBookingSystem.API.Controllers.RideController.GetCancellationReasons (TaxiBookingSystem.API)'
+2026-03-02 09:43:22.394 +05:30 [INF] HTTP GET /api/ride/cancellation-reasons responded 200 in 230.3142 ms
+2026-03-02 09:43:22.406 +05:30 [INF] Request finished HTTP/1.1 GET https://localhost:7024/api/ride/cancellation-reasons - 200 null application/json; charset=utf-8 292.644ms
+2026-03-02 09:43:35.804 +05:30 [INF] Request starting HTTP/1.1 GET https://localhost:7024/api/ride/passenger-rides - null null
+2026-03-02 09:43:35.830 +05:30 [INF] Executing endpoint 'TaxiBookingSystem.API.Controllers.RideController.GetPassengerRides (TaxiBookingSystem.API)'
+2026-03-02 09:43:35.855 +05:30 [INF] Route matched with {action = "GetPassengerRides", controller = "Ride"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetPassengerRides() on controller TaxiBookingSystem.API.Controllers.RideController (TaxiBookingSystem.API).
+2026-03-02 09:43:35.874 +05:30 [INF] Passenger "5081dbae-62e8-4a27-b79f-2082c181b163" requesting ride history
+2026-03-02 09:43:35.897 +05:30 [INF] Fetching rides for passenger "5081dbae-62e8-4a27-b79f-2082c181b163"
+2026-03-02 09:43:36.174 +05:30 [INF] Executed DbCommand (158ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Id], [r].[AcceptedAt], [r].[CancellationFee], [r].[CancellationReasonId], [r].[CancelledAt], [r].[CompletedAt], [r].[CreatedByUserId], [r].[CreatedDate], [r].[DriverId], [r].[DropLatitude], [r].[DropLocation], [r].[DropLongitude], [r].[EstimatedDistanceKm], [r].[EstimatedDurationMinutes], [r].[EstimatedFare], [r].[IsDeleted], [r].[IsPaid], [r].[PassengerId], [r].[PickupLatitude], [r].[PickupLocation], [r].[PickupLongitude], [r].[Pin], [r].[RequestedAt], [r].[RideStatusId], [r].[StartedAt], [r].[UpdatedByUserId], [r].[UpdatedDate], [r].[VehicleTypeId], [t].[Id], [t].[CreatedByUserId], [t].[CreatedDate], [t].[IsDeleted], [t].[RideStatusName], [t].[UpdatedByUserId], [t].[UpdatedDate], [t0].[Id], [t0].[AverageRating], [t0].[CreatedByUserId], [t0].[CreatedDate], [t0].[CurrentLatitude], [t0].[CurrentLongitude], [t0].[CurrentRideId], [t0].[IsApproved], [t0].[IsAvailable], [t0].[IsDeleted], [t0].[IsOnline], [t0].[LicenseNumber], [t0].[LocationLastUpdated], [t0].[RowVersion], [t0].[TotalRatings], [t0].[UpdatedByUserId], [t0].[UpdatedDate], [t0].[UserId], [t1].[Id], [t1].[CreatedByUserId], [t1].[CreatedDate], [t1].[Email], [t1].[FullName], [t1].[IsDeleted], [t1].[PasswordHash], [t1].[PhoneNumber], [t1].[UpdatedByUserId], [t1].[UpdatedDate], [t1].[UserRoleId]
+FROM [Rides] AS [r]
+INNER JOIN (
+    SELECT [r0].[Id], [r0].[CreatedByUserId], [r0].[CreatedDate], [r0].[IsDeleted], [r0].[RideStatusName], [r0].[UpdatedByUserId], [r0].[UpdatedDate]
+    FROM [RideStatuses] AS [r0]
+    WHERE [r0].[IsDeleted] = CAST(0 AS bit)
+) AS [t] ON [r].[RideStatusId] = [t].[Id]
+LEFT JOIN (
+    SELECT [d].[Id], [d].[AverageRating], [d].[CreatedByUserId], [d].[CreatedDate], [d].[CurrentLatitude], [d].[CurrentLongitude], [d].[CurrentRideId], [d].[IsApproved], [d].[IsAvailable], [d].[IsDeleted], [d].[IsOnline], [d].[LicenseNumber], [d].[LocationLastUpdated], [d].[RowVersion], [d].[TotalRatings], [d].[UpdatedByUserId], [d].[UpdatedDate], [d].[UserId]
+    FROM [Drivers] AS [d]
+    WHERE [d].[IsDeleted] = CAST(0 AS bit)
+) AS [t0] ON [r].[DriverId] = [t0].[Id]
+LEFT JOIN (
+    SELECT [u].[Id], [u].[CreatedByUserId], [u].[CreatedDate], [u].[Email], [u].[FullName], [u].[IsDeleted], [u].[PasswordHash], [u].[PhoneNumber], [u].[UpdatedByUserId], [u].[UpdatedDate], [u].[UserRoleId]
+    FROM [Users] AS [u]
+    WHERE [u].[IsDeleted] = CAST(0 AS bit)
+) AS [t1] ON [t0].[UserId] = [t1].[Id]
+WHERE [r].[IsDeleted] = CAST(0 AS bit) AND [r].[PassengerId] = @__userId_0
+ORDER BY [r].[RequestedAt] DESC
+2026-03-02 09:43:36.419 +05:30 [INF] 37 rides found for passenger "5081dbae-62e8-4a27-b79f-2082c181b163"
+2026-03-02 09:43:36.440 +05:30 [INF] Retrieved 37 rides for passenger "5081dbae-62e8-4a27-b79f-2082c181b163"
+2026-03-02 09:43:36.451 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[TaxiBookingSystem.DTOs.Ride.RideDetailsDto, TaxiBookingSystem.DTOs, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-03-02 09:43:36.468 +05:30 [INF] Executed action TaxiBookingSystem.API.Controllers.RideController.GetPassengerRides (TaxiBookingSystem.API) in 600.0824ms
+2026-03-02 09:43:36.506 +05:30 [INF] Executed endpoint 'TaxiBookingSystem.API.Controllers.RideController.GetPassengerRides (TaxiBookingSystem.API)'
+2026-03-02 09:43:36.521 +05:30 [INF] HTTP GET /api/ride/passenger-rides responded 200 in 695.7987 ms
+2026-03-02 09:43:36.537 +05:30 [INF] Request finished HTTP/1.1 GET https://localhost:7024/api/ride/passenger-rides - 200 null application/json; charset=utf-8 733.5751ms
+2026-03-02 09:43:45.783 +05:30 [INF] Request starting HTTP/1.1 GET https://localhost:7024/api/ride/active-passenger - null null
+2026-03-02 09:43:45.809 +05:30 [INF] Executing endpoint 'TaxiBookingSystem.API.Controllers.RideController.GetActivePassengerRide (TaxiBookingSystem.API)'
+2026-03-02 09:43:45.819 +05:30 [INF] Route matched with {action = "GetActivePassengerRide", controller = "Ride"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetActivePassengerRide() on controller TaxiBookingSystem.API.Controllers.RideController (TaxiBookingSystem.API).
+2026-03-02 09:43:45.881 +05:30 [INF] Executed DbCommand (40ms) [Parameters=[@__passengerId_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[AcceptedAt], [r].[CancellationFee], [r].[CancellationReasonId], [r].[CancelledAt], [r].[CompletedAt], [r].[CreatedByUserId], [r].[CreatedDate], [r].[DriverId], [r].[DropLatitude], [r].[DropLocation], [r].[DropLongitude], [r].[EstimatedDistanceKm], [r].[EstimatedDurationMinutes], [r].[EstimatedFare], [r].[IsDeleted], [r].[IsPaid], [r].[PassengerId], [r].[PickupLatitude], [r].[PickupLocation], [r].[PickupLongitude], [r].[Pin], [r].[RequestedAt], [r].[RideStatusId], [r].[StartedAt], [r].[UpdatedByUserId], [r].[UpdatedDate], [r].[VehicleTypeId], [t].[Id], [t].[CreatedByUserId], [t].[CreatedDate], [t].[IsDeleted], [t].[RideStatusName], [t].[UpdatedByUserId], [t].[UpdatedDate]
+FROM [Rides] AS [r]
+INNER JOIN (
+    SELECT [r0].[Id], [r0].[CreatedByUserId], [r0].[CreatedDate], [r0].[IsDeleted], [r0].[RideStatusName], [r0].[UpdatedByUserId], [r0].[UpdatedDate]
+    FROM [RideStatuses] AS [r0]
+    WHERE [r0].[IsDeleted] = CAST(0 AS bit)
+) AS [t] ON [r].[RideStatusId] = [t].[Id]
+WHERE [r].[IsDeleted] = CAST(0 AS bit) AND [r].[PassengerId] = @__passengerId_0 AND [r].[IsPaid] = CAST(0 AS bit) AND ([t].[RideStatusName] <> N'Failed' OR [t].[RideStatusName] IS NULL)
+ORDER BY [r].[RequestedAt] DESC
+2026-03-02 09:43:45.904 +05:30 [INF] Fetching ride details for ride "c4c12a89-69c1-43bd-aa07-4f2ad9fab01b"
+2026-03-02 09:43:46.024 +05:30 [INF] Executed DbCommand (108ms) [Parameters=[@__rideId_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[AcceptedAt], [r].[CancellationFee], [r].[CancellationReasonId], [r].[CancelledAt], [r].[CompletedAt], [r].[CreatedByUserId], [r].[CreatedDate], [r].[DriverId], [r].[DropLatitude], [r].[DropLocation], [r].[DropLongitude], [r].[EstimatedDistanceKm], [r].[EstimatedDurationMinutes], [r].[EstimatedFare], [r].[IsDeleted], [r].[IsPaid], [r].[PassengerId], [r].[PickupLatitude], [r].[PickupLocation], [r].[PickupLongitude], [r].[Pin], [r].[RequestedAt], [r].[RideStatusId], [r].[StartedAt], [r].[UpdatedByUserId], [r].[UpdatedDate], [r].[VehicleTypeId], [t].[Id], [t].[CreatedByUserId], [t].[CreatedDate], [t].[IsDeleted], [t].[RideStatusName], [t].[UpdatedByUserId], [t].[UpdatedDate], [t0].[Id], [t0].[AverageRating], [t0].[CreatedByUserId], [t0].[CreatedDate], [t0].[CurrentLatitude], [t0].[CurrentLongitude], [t0].[CurrentRideId], [t0].[IsApproved], [t0].[IsAvailable], [t0].[IsDeleted], [t0].[IsOnline], [t0].[LicenseNumber], [t0].[LocationLastUpdated], [t0].[RowVersion], [t0].[TotalRatings], [t0].[UpdatedByUserId], [t0].[UpdatedDate], [t0].[UserId], [t1].[Id], [t1].[CreatedByUserId], [t1].[CreatedDate], [t1].[Email], [t1].[FullName], [t1].[IsDeleted], [t1].[PasswordHash], [t1].[PhoneNumber], [t1].[UpdatedByUserId], [t1].[UpdatedDate], [t1].[UserRoleId], [t2].[Id], [t2].[Color], [t2].[CreatedByUserId], [t2].[CreatedDate], [t2].[DriverId], [t2].[IsActive], [t2].[IsDeleted], [t2].[UpdatedByUserId], [t2].[UpdatedDate], [t2].[VehicleModel], [t2].[VehicleNumber], [t2].[VehicleTypeId], [t3].[Id], [t3].[CreatedByUserId], [t3].[CreatedDate], [t3].[Email], [t3].[FullName], [t3].[IsDeleted], [t3].[PasswordHash], [t3].[PhoneNumber], [t3].[UpdatedByUserId], [t3].[UpdatedDate], [t3].[UserRoleId]
+FROM [Rides] AS [r]
+INNER JOIN (
+    SELECT [r0].[Id], [r0].[CreatedByUserId], [r0].[CreatedDate], [r0].[IsDeleted], [r0].[RideStatusName], [r0].[UpdatedByUserId], [r0].[UpdatedDate]
+    FROM [RideStatuses] AS [r0]
+    WHERE [r0].[IsDeleted] = CAST(0 AS bit)
+) AS [t] ON [r].[RideStatusId] = [t].[Id]
+LEFT JOIN (
+    SELECT [d].[Id], [d].[AverageRating], [d].[CreatedByUserId], [d].[CreatedDate], [d].[CurrentLatitude], [d].[CurrentLongitude], [d].[CurrentRideId], [d].[IsApproved], [d].[IsAvailable], [d].[IsDeleted], [d].[IsOnline], [d].[LicenseNumber], [d].[LocationLastUpdated], [d].[RowVersion], [d].[TotalRatings], [d].[UpdatedByUserId], [d].[UpdatedDate], [d].[UserId]
+    FROM [Drivers] AS [d]
+    WHERE [d].[IsDeleted] = CAST(0 AS bit)
+) AS [t0] ON [r].[DriverId] = [t0].[Id]
+LEFT JOIN (
+    SELECT [u].[Id], [u].[CreatedByUserId], [u].[CreatedDate], [u].[Email], [u].[FullName], [u].[IsDeleted], [u].[PasswordHash], [u].[PhoneNumber], [u].[UpdatedByUserId], [u].[UpdatedDate], [u].[UserRoleId]
+    FROM [Users] AS [u]
+    WHERE [u].[IsDeleted] = CAST(0 AS bit)
+) AS [t1] ON [t0].[UserId] = [t1].[Id]
+LEFT JOIN (
+    SELECT [d0].[Id], [d0].[Color], [d0].[CreatedByUserId], [d0].[CreatedDate], [d0].[DriverId], [d0].[IsActive], [d0].[IsDeleted], [d0].[UpdatedByUserId], [d0].[UpdatedDate], [d0].[VehicleModel], [d0].[VehicleNumber], [d0].[VehicleTypeId]
+    FROM [DriverVehicles] AS [d0]
+    WHERE [d0].[IsDeleted] = CAST(0 AS bit)
+) AS [t2] ON [t0].[Id] = [t2].[DriverId]
+INNER JOIN (
+    SELECT [u0].[Id], [u0].[CreatedByUserId], [u0].[CreatedDate], [u0].[Email], [u0].[FullName], [u0].[IsDeleted], [u0].[PasswordHash], [u0].[PhoneNumber], [u0].[UpdatedByUserId], [u0].[UpdatedDate], [u0].[UserRoleId]
+    FROM [Users] AS [u0]
+    WHERE [u0].[IsDeleted] = CAST(0 AS bit)
+) AS [t3] ON [r].[PassengerId] = [t3].[Id]
+WHERE [r].[IsDeleted] = CAST(0 AS bit) AND [r].[Id] = @__rideId_0
+2026-03-02 09:43:46.039 +05:30 [INF] Ride details retrieved successfully for ride "c4c12a89-69c1-43bd-aa07-4f2ad9fab01b"
+2026-03-02 09:43:46.045 +05:30 [INF] Executing OkObjectResult, writing value of type 'TaxiBookingSystem.DTOs.Ride.RideDetailsDto'.
+2026-03-02 09:43:46.054 +05:30 [INF] Executed action TaxiBookingSystem.API.Controllers.RideController.GetActivePassengerRide (TaxiBookingSystem.API) in 219.8039ms
+2026-03-02 09:43:46.068 +05:30 [INF] Executed endpoint 'TaxiBookingSystem.API.Controllers.RideController.GetActivePassengerRide (TaxiBookingSystem.API)'
+2026-03-02 09:43:46.075 +05:30 [INF] HTTP GET /api/ride/active-passenger responded 200 in 267.8213 ms
+2026-03-02 09:43:46.102 +05:30 [INF] Request finished HTTP/1.1 GET https://localhost:7024/api/ride/active-passenger - 200 null application/json; charset=utf-8 319.5964ms
+2026-03-02 09:43:46.239 +05:30 [INF] Request starting HTTP/2 OPTIONS https://localhost:7024//rideHub/negotiate?negotiateVersion=1 - null null
+2026-03-02 09:43:46.273 +05:30 [INF] CORS policy execution successful.
+2026-03-02 09:43:46.329 +05:30 [INF] Request starting HTTP/1.1 GET https://localhost:7024/api/ride/c4c12a89-69c1-43bd-aa07-4f2ad9fab01b - null null
+2026-03-02 09:43:46.336 +05:30 [INF] Request finished HTTP/2 OPTIONS https://localhost:7024//rideHub/negotiate?negotiateVersion=1 - 204 null null 101.606ms
+2026-03-02 09:43:46.354 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7024//rideHub/negotiate?negotiateVersion=1 - null 0
+2026-03-02 09:43:46.445 +05:30 [INF] Executing endpoint 'TaxiBookingSystem.API.Controllers.RideController.GetRide (TaxiBookingSystem.API)'
+2026-03-02 09:43:46.538 +05:30 [INF] CORS policy execution successful.
+2026-03-02 09:43:46.585 +05:30 [INF] Route matched with {action = "GetRide", controller = "Ride"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetRide(System.Guid) on controller TaxiBookingSystem.API.Controllers.RideController (TaxiBookingSystem.API).
+2026-03-02 09:43:46.614 +05:30 [INF] HTTP POST //rideHub/negotiate responded 404 in 9.1169 ms
+2026-03-02 09:43:46.665 +05:30 [INF] User requesting details for ride "c4c12a89-69c1-43bd-aa07-4f2ad9fab01b"
+2026-03-02 09:43:46.688 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7024//rideHub/negotiate?negotiateVersion=1 - 404 0 null 336.6069ms
+2026-03-02 09:43:46.867 +05:30 [INF] Fetching ride details for ride "c4c12a89-69c1-43bd-aa07-4f2ad9fab01b"
+2026-03-02 09:43:46.934 +05:30 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: POST https://localhost:7024//rideHub/negotiate, Response status code: 404
+2026-03-02 09:43:46.968 +05:30 [INF] Executed DbCommand (12ms) [Parameters=[@__rideId_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [r].[Id], [r].[AcceptedAt], [r].[CancellationFee], [r].[CancellationReasonId], [r].[CancelledAt], [r].[CompletedAt], [r].[CreatedByUserId], [r].[CreatedDate], [r].[DriverId], [r].[DropLatitude], [r].[DropLocation], [r].[DropLongitude], [r].[EstimatedDistanceKm], [r].[EstimatedDurationMinutes], [r].[EstimatedFare], [r].[IsDeleted], [r].[IsPaid], [r].[PassengerId], [r].[PickupLatitude], [r].[PickupLocation], [r].[PickupLongitude], [r].[Pin], [r].[RequestedAt], [r].[RideStatusId], [r].[StartedAt], [r].[UpdatedByUserId], [r].[UpdatedDate], [r].[VehicleTypeId], [t].[Id], [t].[CreatedByUserId], [t].[CreatedDate], [t].[IsDeleted], [t].[RideStatusName], [t].[UpdatedByUserId], [t].[UpdatedDate], [t0].[Id], [t0].[AverageRating], [t0].[CreatedByUserId], [t0].[CreatedDate], [t0].[CurrentLatitude], [t0].[CurrentLongitude], [t0].[CurrentRideId], [t0].[IsApproved], [t0].[IsAvailable], [t0].[IsDeleted], [t0].[IsOnline], [t0].[LicenseNumber], [t0].[LocationLastUpdated], [t0].[RowVersion], [t0].[TotalRatings], [t0].[UpdatedByUserId], [t0].[UpdatedDate], [t0].[UserId], [t1].[Id], [t1].[CreatedByUserId], [t1].[CreatedDate], [t1].[Email], [t1].[FullName], [t1].[IsDeleted], [t1].[PasswordHash], [t1].[PhoneNumber], [t1].[UpdatedByUserId], [t1].[UpdatedDate], [t1].[UserRoleId], [t2].[Id], [t2].[Color], [t2].[CreatedByUserId], [t2].[CreatedDate], [t2].[DriverId], [t2].[IsActive], [t2].[IsDeleted], [t2].[UpdatedByUserId], [t2].[UpdatedDate], [t2].[VehicleModel], [t2].[VehicleNumber], [t2].[VehicleTypeId], [t3].[Id], [t3].[CreatedByUserId], [t3].[CreatedDate], [t3].[Email], [t3].[FullName], [t3].[IsDeleted], [t3].[PasswordHash], [t3].[PhoneNumber], [t3].[UpdatedByUserId], [t3].[UpdatedDate], [t3].[UserRoleId]
+FROM [Rides] AS [r]
+INNER JOIN (
+    SELECT [r0].[Id], [r0].[CreatedByUserId], [r0].[CreatedDate], [r0].[IsDeleted], [r0].[RideStatusName], [r0].[UpdatedByUserId], [r0].[UpdatedDate]
+    FROM [RideStatuses] AS [r0]
+    WHERE [r0].[IsDeleted] = CAST(0 AS bit)
+) AS [t] ON [r].[RideStatusId] = [t].[Id]
+LEFT JOIN (
+    SELECT [d].[Id], [d].[AverageRating], [d].[CreatedByUserId], [d].[CreatedDate], [d].[CurrentLatitude], [d].[CurrentLongitude], [d].[CurrentRideId], [d].[IsApproved], [d].[IsAvailable], [d].[IsDeleted], [d].[IsOnline], [d].[LicenseNumber], [d].[LocationLastUpdated], [d].[RowVersion], [d].[TotalRatings], [d].[UpdatedByUserId], [d].[UpdatedDate], [d].[UserId]
+    FROM [Drivers] AS [d]
+    WHERE [d].[IsDeleted] = CAST(0 AS bit)
+) AS [t0] ON [r].[DriverId] = [t0].[Id]
+LEFT JOIN (
+    SELECT [u].[Id], [u].[CreatedByUserId], [u].[CreatedDate], [u].[Email], [u].[FullName], [u].[IsDeleted], [u].[PasswordHash], [u].[PhoneNumber], [u].[UpdatedByUserId], [u].[UpdatedDate], [u].[UserRoleId]
+    FROM [Users] AS [u]
+    WHERE [u].[IsDeleted] = CAST(0 AS bit)
+) AS [t1] ON [t0].[UserId] = [t1].[Id]
+LEFT JOIN (
+    SELECT [d0].[Id], [d0].[Color], [d0].[CreatedByUserId], [d0].[CreatedDate], [d0].[DriverId], [d0].[IsActive], [d0].[IsDeleted], [d0].[UpdatedByUserId], [d0].[UpdatedDate], [d0].[VehicleModel], [d0].[VehicleNumber], [d0].[VehicleTypeId]
+    FROM [DriverVehicles] AS [d0]
+    WHERE [d0].[IsDeleted] = CAST(0 AS bit)
+) AS [t2] ON [t0].[Id] = [t2].[DriverId]
+INNER JOIN (
+    SELECT [u0].[Id], [u0].[CreatedByUserId], [u0].[CreatedDate], [u0].[Email], [u0].[FullName], [u0].[IsDeleted], [u0].[PasswordHash], [u0].[PhoneNumber], [u0].[UpdatedByUserId], [u0].[UpdatedDate], [u0].[UserRoleId]
+    FROM [Users] AS [u0]
+    WHERE [u0].[IsDeleted] = CAST(0 AS bit)
+) AS [t3] ON [r].[PassengerId] = [t3].[Id]
+WHERE [r].[IsDeleted] = CAST(0 AS bit) AND [r].[Id] = @__rideId_0
+2026-03-02 09:43:47.010 +05:30 [INF] Ride details retrieved successfully for ride "c4c12a89-69c1-43bd-aa07-4f2ad9fab01b"
+2026-03-02 09:43:47.034 +05:30 [INF] Ride details retrieved for ride "c4c12a89-69c1-43bd-aa07-4f2ad9fab01b"
+2026-03-02 09:43:47.039 +05:30 [INF] Executing OkObjectResult, writing value of type 'TaxiBookingSystem.DTOs.Ride.RideDetailsDto'.
+2026-03-02 09:43:47.050 +05:30 [INF] Executed action TaxiBookingSystem.API.Controllers.RideController.GetRide (TaxiBookingSystem.API) in 395.2571ms
+2026-03-02 09:43:47.057 +05:30 [INF] Executed endpoint 'TaxiBookingSystem.API.Controllers.RideController.GetRide (TaxiBookingSystem.API)'
+2026-03-02 09:43:47.069 +05:30 [INF] HTTP GET /api/ride/c4c12a89-69c1-43bd-aa07-4f2ad9fab01b responded 200 in 626.5508 ms
+2026-03-02 09:43:47.085 +05:30 [INF] Request finished HTTP/1.1 GET https://localhost:7024/api/ride/c4c12a89-69c1-43bd-aa07-4f2ad9fab01b - 200 null application/json; charset=utf-8 756.3628ms
+2026-03-02 09:43:47.110 +05:30 [INF] Request starting HTTP/1.1 GET https://localhost:7024/api/ride/cancellation-reasons - null null
+2026-03-02 09:43:47.126 +05:30 [INF] Executing endpoint 'TaxiBookingSystem.API.Controllers.RideController.GetCancellationReasons (TaxiBookingSystem.API)'
+2026-03-02 09:43:47.133 +05:30 [INF] Route matched with {action = "GetCancellationReasons", controller = "Ride"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetCancellationReasons() on controller TaxiBookingSystem.API.Controllers.RideController (TaxiBookingSystem.API).
+2026-03-02 09:43:47.144 +05:30 [INF] User requesting cancellation reasons
+2026-03-02 09:43:47.171 +05:30 [INF] Executed DbCommand (14ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[Id], [c].[ReasonText]
+FROM [CancellationReasons] AS [c]
+WHERE [c].[IsDeleted] = CAST(0 AS bit)
+2026-03-02 09:43:47.184 +05:30 [INF] Retrieved 6 cancellation reasons
+2026-03-02 09:43:47.190 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[TaxiBookingSystem.DTOs.Ride.CancellationReasonDto, TaxiBookingSystem.DTOs, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-03-02 09:43:47.205 +05:30 [INF] Executed action TaxiBookingSystem.API.Controllers.RideController.GetCancellationReasons (TaxiBookingSystem.API) in 64.3767ms
+2026-03-02 09:43:47.221 +05:30 [INF] Executed endpoint 'TaxiBookingSystem.API.Controllers.RideController.GetCancellationReasons (TaxiBookingSystem.API)'
+2026-03-02 09:43:47.232 +05:30 [INF] HTTP GET /api/ride/cancellation-reasons responded 200 in 106.5128 ms
+2026-03-02 09:43:47.245 +05:30 [INF] Request finished HTTP/1.1 GET https://localhost:7024/api/ride/cancellation-reasons - 200 null application/json; charset=utf-8 135.6492ms
