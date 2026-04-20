@@ -1,0 +1,93 @@
+2026-04-20 10:53:56.100 +05:30 [INF] Starting up the application
+2026-04-20 10:53:57.060 +05:30 [INF] User profile is available. Using 'C:\Users\khwahish.m\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-04-20 10:53:57.331 +05:30 [INF] Creating key {8f8a2c69-2a7f-40a4-945a-c063bc2dd17d} with creation date 2026-04-20 05:23:57Z, activation date 2026-04-20 05:23:57Z, and expiration date 2026-07-19 05:23:57Z.
+2026-04-20 10:53:57.410 +05:30 [INF] Writing data to file 'C:\Users\khwahish.m\AppData\Local\ASP.NET\DataProtection-Keys\key-8f8a2c69-2a7f-40a4-945a-c063bc2dd17d.xml'.
+2026-04-20 10:53:59.176 +05:30 [INF] Now listening on: https://localhost:7024
+2026-04-20 10:53:59.185 +05:30 [INF] Now listening on: http://localhost:5220
+2026-04-20 10:53:59.442 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-04-20 10:53:59.449 +05:30 [INF] Hosting environment: Development
+2026-04-20 10:53:59.458 +05:30 [INF] Content root path: C:\Users\khwahish.m\source\repos\.net_training\TaxiBookingSystem\TaxiBookingSystemAPI\TaxiBookingSystemAPI
+2026-04-20 10:54:02.405 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7024/swagger/index.html - null null
+2026-04-20 10:54:04.279 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7024/swagger/index.html - 200 null text/html;charset=utf-8 1911.846ms
+2026-04-20 10:54:04.615 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7024/_vs/browserLink - null null
+2026-04-20 10:54:04.615 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7024/_framework/aspnetcore-browser-refresh.js - null null
+2026-04-20 10:54:04.703 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7024/_framework/aspnetcore-browser-refresh.js - 200 16527 application/javascript; charset=utf-8 88.0214ms
+2026-04-20 10:54:04.961 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7024/_vs/browserLink - 200 null text/javascript; charset=UTF-8 346.5617ms
+2026-04-20 10:54:05.179 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7024/swagger/v1/swagger.json - null null
+2026-04-20 10:54:05.279 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7024/swagger/favicon-32x32.png - null null
+2026-04-20 10:54:05.375 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7024/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 199.0129ms
+2026-04-20 10:54:05.375 +05:30 [INF] Sending file. Request path: '/favicon-32x32.png'. Physical path: 'N/A'
+2026-04-20 10:54:05.430 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7024/swagger/favicon-32x32.png - 200 628 image/png 150.9745ms
+2026-04-20 10:55:37.429 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7024/api/Auth/register - application/json 130
+2026-04-20 10:55:37.514 +05:30 [INF] CORS policy execution failed.
+2026-04-20 10:55:37.523 +05:30 [INF] Request origin https://localhost:7024 does not have permission to access the resource.
+2026-04-20 10:55:38.780 +05:30 [INF] Executing endpoint 'TaxiBookingSystem.API.Controllers.AuthController.Register (TaxiBookingSystem.API)'
+2026-04-20 10:55:38.861 +05:30 [INF] Route matched with {action = "Register", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Register(TaxiBookingSystem.DTOs.Auth.RegisterRequestDto) on controller TaxiBookingSystem.API.Controllers.AuthController (TaxiBookingSystem.API).
+2026-04-20 10:55:43.345 +05:30 [WRN] No store type was specified for the decimal property 'AverageRating' on entity type 'Driver'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-04-20 10:55:43.359 +05:30 [WRN] No store type was specified for the decimal property 'CurrentLatitude' on entity type 'Driver'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-04-20 10:55:43.370 +05:30 [WRN] No store type was specified for the decimal property 'CurrentLongitude' on entity type 'Driver'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-04-20 10:55:43.383 +05:30 [WRN] No store type was specified for the decimal property 'DropLatitude' on entity type 'Ride'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-04-20 10:55:43.396 +05:30 [WRN] No store type was specified for the decimal property 'DropLongitude' on entity type 'Ride'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-04-20 10:55:43.411 +05:30 [WRN] No store type was specified for the decimal property 'EstimatedDistanceKm' on entity type 'Ride'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-04-20 10:55:43.422 +05:30 [WRN] No store type was specified for the decimal property 'PickupLatitude' on entity type 'Ride'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-04-20 10:55:43.431 +05:30 [WRN] No store type was specified for the decimal property 'PickupLongitude' on entity type 'Ride'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-04-20 10:55:44.229 +05:30 [INF] Executing BadRequestObjectResult, writing value of type 'Microsoft.AspNetCore.Mvc.ValidationProblemDetails'.
+2026-04-20 10:55:44.322 +05:30 [INF] Executed action TaxiBookingSystem.API.Controllers.AuthController.Register (TaxiBookingSystem.API) in 5424.8204ms
+2026-04-20 10:55:44.334 +05:30 [INF] Executed endpoint 'TaxiBookingSystem.API.Controllers.AuthController.Register (TaxiBookingSystem.API)'
+2026-04-20 10:55:44.348 +05:30 [INF] HTTP POST /api/Auth/register responded 400 in 6804.3834 ms
+2026-04-20 10:55:44.386 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7024/api/Auth/register - 400 null application/problem+json; charset=utf-8 6959.0161ms
+2026-04-20 10:56:55.675 +05:30 [INF] Starting up the application
+2026-04-20 10:56:56.032 +05:30 [INF] User profile is available. Using 'C:\Users\khwahish.m\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-04-20 10:56:57.150 +05:30 [INF] Now listening on: https://localhost:7024
+2026-04-20 10:56:57.157 +05:30 [INF] Now listening on: http://localhost:5220
+2026-04-20 10:56:57.602 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-04-20 10:56:57.614 +05:30 [INF] Hosting environment: Development
+2026-04-20 10:56:57.627 +05:30 [INF] Content root path: C:\Users\khwahish.m\source\repos\.net_training\TaxiBookingSystem\TaxiBookingSystemAPI\TaxiBookingSystemAPI
+2026-04-20 10:56:58.902 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7024/swagger/index.html - null null
+2026-04-20 10:56:59.953 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7024/swagger/index.html - 200 null text/html;charset=utf-8 1084.6583ms
+2026-04-20 10:57:00.122 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7024/_framework/aspnetcore-browser-refresh.js - null null
+2026-04-20 10:57:00.122 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7024/_vs/browserLink - null null
+2026-04-20 10:57:00.176 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7024/_framework/aspnetcore-browser-refresh.js - 200 16527 application/javascript; charset=utf-8 54.4557ms
+2026-04-20 10:57:00.435 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7024/_vs/browserLink - 200 null text/javascript; charset=UTF-8 313.3346ms
+2026-04-20 10:57:00.687 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7024/swagger/v1/swagger.json - null null
+2026-04-20 10:57:00.871 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7024/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 184.2853ms
+2026-04-20 10:57:30.746 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7024/api/Auth/register - application/json 131
+2026-04-20 10:57:30.810 +05:30 [INF] CORS policy execution failed.
+2026-04-20 10:57:30.816 +05:30 [INF] Request origin https://localhost:7024 does not have permission to access the resource.
+2026-04-20 10:57:31.212 +05:30 [INF] Executing endpoint 'TaxiBookingSystem.API.Controllers.AuthController.Register (TaxiBookingSystem.API)'
+2026-04-20 10:57:31.283 +05:30 [INF] Route matched with {action = "Register", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Register(TaxiBookingSystem.DTOs.Auth.RegisterRequestDto) on controller TaxiBookingSystem.API.Controllers.AuthController (TaxiBookingSystem.API).
+2026-04-20 10:57:34.242 +05:30 [WRN] No store type was specified for the decimal property 'AverageRating' on entity type 'Driver'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-04-20 10:57:34.253 +05:30 [WRN] No store type was specified for the decimal property 'CurrentLatitude' on entity type 'Driver'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-04-20 10:57:34.266 +05:30 [WRN] No store type was specified for the decimal property 'CurrentLongitude' on entity type 'Driver'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-04-20 10:57:34.279 +05:30 [WRN] No store type was specified for the decimal property 'DropLatitude' on entity type 'Ride'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-04-20 10:57:34.292 +05:30 [WRN] No store type was specified for the decimal property 'DropLongitude' on entity type 'Ride'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-04-20 10:57:34.305 +05:30 [WRN] No store type was specified for the decimal property 'EstimatedDistanceKm' on entity type 'Ride'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-04-20 10:57:34.320 +05:30 [WRN] No store type was specified for the decimal property 'PickupLatitude' on entity type 'Ride'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-04-20 10:57:34.336 +05:30 [WRN] No store type was specified for the decimal property 'PickupLongitude' on entity type 'Ride'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-04-20 10:57:34.914 +05:30 [INF] Registration attempt for Email: jade@123
+2026-04-20 10:57:34.928 +05:30 [INF] Attempting to register user with Email: jade@123
+2026-04-20 10:57:45.832 +05:30 [INF] Executed DbCommand (305ms) [Parameters=[@__email_0='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[CreatedByUserId], [u].[CreatedDate], [u].[Email], [u].[FullName], [u].[IsDeleted], [u].[PasswordHash], [u].[PhoneNumber], [u].[UpdatedByUserId], [u].[UpdatedDate], [u].[UserRoleId], [t].[Id], [t].[CreatedByUserId], [t].[CreatedDate], [t].[IsDeleted], [t].[UpdatedByUserId], [t].[UpdatedDate], [t].[UserRoleName]
+FROM [Users] AS [u]
+INNER JOIN (
+    SELECT [u0].[Id], [u0].[CreatedByUserId], [u0].[CreatedDate], [u0].[IsDeleted], [u0].[UpdatedByUserId], [u0].[UpdatedDate], [u0].[UserRoleName]
+    FROM [UserRoles] AS [u0]
+    WHERE [u0].[IsDeleted] = CAST(0 AS bit)
+) AS [t] ON [u].[UserRoleId] = [t].[Id]
+WHERE [u].[IsDeleted] = CAST(0 AS bit) AND [u].[Email] = @__email_0
+2026-04-20 10:57:45.971 +05:30 [INF] Executed DbCommand (16ms) [Parameters=[@__dto_Role_0='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[CreatedByUserId], [u].[CreatedDate], [u].[IsDeleted], [u].[UpdatedByUserId], [u].[UpdatedDate], [u].[UserRoleName]
+FROM [UserRoles] AS [u]
+WHERE [u].[IsDeleted] = CAST(0 AS bit) AND [u].[UserRoleName] = @__dto_Role_0
+2026-04-20 10:57:47.106 +05:30 [INF] Executed DbCommand (14ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = Guid), @p2='?' (DbType = DateTime2), @p3='?' (Size = 4000), @p4='?' (Size = 4000), @p5='?' (DbType = Boolean), @p6='?' (Size = 4000), @p7='?' (Size = 4000), @p8='?' (DbType = Guid), @p9='?' (DbType = DateTime2), @p10='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [Users] ([Id], [CreatedByUserId], [CreatedDate], [Email], [FullName], [IsDeleted], [PasswordHash], [PhoneNumber], [UpdatedByUserId], [UpdatedDate], [UserRoleId])
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10);
+2026-04-20 10:57:47.159 +05:30 [INF] User registered successfully with Email: jade@123, UserId: "12b04e55-d46b-46f6-b183-306b010f9a4a"
+2026-04-20 10:57:47.166 +05:30 [INF] Registration successful for Email: jade@123
+2026-04-20 10:57:47.194 +05:30 [INF] Executing OkObjectResult, writing value of type '<>f__AnonymousType0`1[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-04-20 10:57:47.231 +05:30 [INF] Executed action TaxiBookingSystem.API.Controllers.AuthController.Register (TaxiBookingSystem.API) in 15921.1104ms
+2026-04-20 10:57:47.243 +05:30 [INF] Executed endpoint 'TaxiBookingSystem.API.Controllers.AuthController.Register (TaxiBookingSystem.API)'
+2026-04-20 10:57:47.261 +05:30 [INF] HTTP POST /api/Auth/register responded 200 in 16424.8053 ms
+2026-04-20 10:57:47.305 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7024/api/Auth/register - 200 null application/json; charset=utf-8 16567.0132ms

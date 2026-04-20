@@ -1,0 +1,103 @@
+2026-03-30 11:59:11.636 +05:30 [INF] Starting up the application
+2026-03-30 11:59:12.561 +05:30 [INF] User profile is available. Using 'C:\Users\khwahish.m\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-03-30 11:59:14.676 +05:30 [INF] Now listening on: https://localhost:7024
+2026-03-30 11:59:14.700 +05:30 [INF] Now listening on: http://localhost:5220
+2026-03-30 11:59:14.984 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-03-30 11:59:15.010 +05:30 [INF] Hosting environment: Development
+2026-03-30 11:59:15.018 +05:30 [INF] Content root path: C:\Users\khwahish.m\source\repos\.net_training\TaxiBookingSystem\TaxiBookingSystemAPI\TaxiBookingSystemAPI
+2026-03-30 11:59:17.239 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7024/swagger/index.html - null null
+2026-03-30 11:59:19.049 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7024/swagger/index.html - 200 null text/html;charset=utf-8 1847.3371ms
+2026-03-30 11:59:19.415 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7024/_vs/browserLink - null null
+2026-03-30 11:59:19.415 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7024/_framework/aspnetcore-browser-refresh.js - null null
+2026-03-30 11:59:19.543 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7024/_framework/aspnetcore-browser-refresh.js - 200 16527 application/javascript; charset=utf-8 129.1917ms
+2026-03-30 11:59:19.715 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7024/_vs/browserLink - 200 null text/javascript; charset=UTF-8 301.1788ms
+2026-03-30 11:59:19.835 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7024/swagger/v1/swagger.json - null null
+2026-03-30 11:59:20.013 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7024/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 178.6596ms
+2026-03-30 11:59:34.365 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7024/.well-known/appspecific/com.chrome.devtools.json - null null
+2026-03-30 11:59:36.354 +05:30 [INF] HTTP GET /.well-known/appspecific/com.chrome.devtools.json responded 404 in 1932.3535 ms
+2026-03-30 11:59:36.381 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7024/.well-known/appspecific/com.chrome.devtools.json - 404 0 null 2017.4252ms
+2026-03-30 11:59:36.418 +05:30 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET https://localhost:7024/.well-known/appspecific/com.chrome.devtools.json, Response status code: 404
+2026-03-30 11:59:52.378 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7024/api/Auth/login - application/json 47
+2026-03-30 11:59:52.426 +05:30 [INF] CORS policy execution failed.
+2026-03-30 11:59:52.434 +05:30 [INF] Request origin https://localhost:7024 does not have permission to access the resource.
+2026-03-30 11:59:52.462 +05:30 [INF] Executing endpoint 'TaxiBookingSystem.API.Controllers.AuthController.Login (TaxiBookingSystem.API)'
+2026-03-30 11:59:52.598 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(TaxiBookingSystem.DTOs.Auth.LoginRequestDto) on controller TaxiBookingSystem.API.Controllers.AuthController (TaxiBookingSystem.API).
+2026-03-30 11:59:58.315 +05:30 [WRN] No store type was specified for the decimal property 'AverageRating' on entity type 'Driver'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-03-30 11:59:58.327 +05:30 [WRN] No store type was specified for the decimal property 'CurrentLatitude' on entity type 'Driver'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-03-30 11:59:58.334 +05:30 [WRN] No store type was specified for the decimal property 'CurrentLongitude' on entity type 'Driver'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-03-30 11:59:58.344 +05:30 [WRN] No store type was specified for the decimal property 'DropLatitude' on entity type 'Ride'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-03-30 11:59:58.351 +05:30 [WRN] No store type was specified for the decimal property 'DropLongitude' on entity type 'Ride'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-03-30 11:59:58.366 +05:30 [WRN] No store type was specified for the decimal property 'EstimatedDistanceKm' on entity type 'Ride'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-03-30 11:59:58.380 +05:30 [WRN] No store type was specified for the decimal property 'PickupLatitude' on entity type 'Ride'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-03-30 11:59:58.391 +05:30 [WRN] No store type was specified for the decimal property 'PickupLongitude' on entity type 'Ride'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-03-30 11:59:59.221 +05:30 [INF] Login attempt for Email: string
+2026-03-30 11:59:59.233 +05:30 [INF] Attempting login for Email: string
+2026-03-30 12:00:11.757 +05:30 [INF] Executed DbCommand (341ms) [Parameters=[@__email_0='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[CreatedByUserId], [u].[CreatedDate], [u].[Email], [u].[FullName], [u].[IsDeleted], [u].[PasswordHash], [u].[PhoneNumber], [u].[UpdatedByUserId], [u].[UpdatedDate], [u].[UserRoleId], [t].[Id], [t].[CreatedByUserId], [t].[CreatedDate], [t].[IsDeleted], [t].[UpdatedByUserId], [t].[UpdatedDate], [t].[UserRoleName]
+FROM [Users] AS [u]
+INNER JOIN (
+    SELECT [u0].[Id], [u0].[CreatedByUserId], [u0].[CreatedDate], [u0].[IsDeleted], [u0].[UpdatedByUserId], [u0].[UpdatedDate], [u0].[UserRoleName]
+    FROM [UserRoles] AS [u0]
+    WHERE [u0].[IsDeleted] = CAST(0 AS bit)
+) AS [t] ON [u].[UserRoleId] = [t].[Id]
+WHERE [u].[IsDeleted] = CAST(0 AS bit) AND [u].[Email] = @__email_0
+2026-03-30 12:00:11.866 +05:30 [WRN] Login failed. User not found for Email: string
+2026-03-30 12:00:12.286 +05:30 [INF] Executed action TaxiBookingSystem.API.Controllers.AuthController.Login (TaxiBookingSystem.API) in 19663.1241ms
+2026-03-30 12:00:12.301 +05:30 [INF] Executed endpoint 'TaxiBookingSystem.API.Controllers.AuthController.Login (TaxiBookingSystem.API)'
+2026-03-30 12:00:12.739 +05:30 [ERR] Invalid credentials.
+TaxiBookingSystem.Services.Exceptions.NotFoundException: Invalid credentials.
+   at TaxiBookingSystem.Services.Implementations.AuthService.LoginAsync(LoginRequestDto dto) in C:\Users\khwahish.m\source\repos\.net_training\TaxiBookingSystem\TaxiBookingSystemAPI\TaxiBookingSystem.Services\Implementations\AuthService.cs:line 67
+   at TaxiBookingSystem.API.Controllers.AuthController.Login(LoginRequestDto dto) in C:\Users\khwahish.m\source\repos\.net_training\TaxiBookingSystem\TaxiBookingSystemAPI\TaxiBookingSystemAPI\Controllers\AuthController.cs:line 35
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at TaxiBookingSystem.API.Middlewares.GlobalExceptionMiddleware.InvokeAsync(HttpContext context) in C:\Users\khwahish.m\source\repos\.net_training\TaxiBookingSystem\TaxiBookingSystemAPI\TaxiBookingSystemAPI\Middlewares\GlobalExceptionMiddleware.cs:line 25
+2026-03-30 12:00:13.021 +05:30 [INF] HTTP POST /api/Auth/login responded 404 in 20569.2063 ms
+2026-03-30 12:00:13.069 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7024/api/Auth/login - 404 null application/json 20690.6973ms
+2026-03-30 12:01:44.614 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7024/api/Auth/login - application/json 57
+2026-03-30 12:01:44.703 +05:30 [INF] CORS policy execution failed.
+2026-03-30 12:01:44.711 +05:30 [INF] Request origin https://localhost:7024 does not have permission to access the resource.
+2026-03-30 12:01:44.730 +05:30 [INF] Executing endpoint 'TaxiBookingSystem.API.Controllers.AuthController.Login (TaxiBookingSystem.API)'
+2026-03-30 12:01:44.737 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(TaxiBookingSystem.DTOs.Auth.LoginRequestDto) on controller TaxiBookingSystem.API.Controllers.AuthController (TaxiBookingSystem.API).
+2026-03-30 12:01:44.990 +05:30 [INF] Login attempt for Email: millie@gmail.com
+2026-03-30 12:01:45.000 +05:30 [INF] Attempting login for Email: millie@gmail.com
+2026-03-30 12:01:45.073 +05:30 [INF] Executed DbCommand (32ms) [Parameters=[@__email_0='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[CreatedByUserId], [u].[CreatedDate], [u].[Email], [u].[FullName], [u].[IsDeleted], [u].[PasswordHash], [u].[PhoneNumber], [u].[UpdatedByUserId], [u].[UpdatedDate], [u].[UserRoleId], [t].[Id], [t].[CreatedByUserId], [t].[CreatedDate], [t].[IsDeleted], [t].[UpdatedByUserId], [t].[UpdatedDate], [t].[UserRoleName]
+FROM [Users] AS [u]
+INNER JOIN (
+    SELECT [u0].[Id], [u0].[CreatedByUserId], [u0].[CreatedDate], [u0].[IsDeleted], [u0].[UpdatedByUserId], [u0].[UpdatedDate], [u0].[UserRoleName]
+    FROM [UserRoles] AS [u0]
+    WHERE [u0].[IsDeleted] = CAST(0 AS bit)
+) AS [t] ON [u].[UserRoleId] = [t].[Id]
+WHERE [u].[IsDeleted] = CAST(0 AS bit) AND [u].[Email] = @__email_0
+2026-03-30 12:01:45.828 +05:30 [WRN] Login failed. Invalid password for Email: millie@gmail.com
+2026-03-30 12:01:46.278 +05:30 [INF] Executed action TaxiBookingSystem.API.Controllers.AuthController.Login (TaxiBookingSystem.API) in 1526.662ms
+2026-03-30 12:01:46.293 +05:30 [INF] Executed endpoint 'TaxiBookingSystem.API.Controllers.AuthController.Login (TaxiBookingSystem.API)'
+2026-03-30 12:01:46.638 +05:30 [ERR] Invalid credentials.
+TaxiBookingSystem.Services.Exceptions.UnauthorizedException: Invalid credentials.
+   at TaxiBookingSystem.Services.Implementations.AuthService.LoginAsync(LoginRequestDto dto) in C:\Users\khwahish.m\source\repos\.net_training\TaxiBookingSystem\TaxiBookingSystemAPI\TaxiBookingSystem.Services\Implementations\AuthService.cs:line 74
+   at TaxiBookingSystem.API.Controllers.AuthController.Login(LoginRequestDto dto) in C:\Users\khwahish.m\source\repos\.net_training\TaxiBookingSystem\TaxiBookingSystemAPI\TaxiBookingSystemAPI\Controllers\AuthController.cs:line 35
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at TaxiBookingSystem.API.Middlewares.GlobalExceptionMiddleware.InvokeAsync(HttpContext context) in C:\Users\khwahish.m\source\repos\.net_training\TaxiBookingSystem\TaxiBookingSystemAPI\TaxiBookingSystemAPI\Middlewares\GlobalExceptionMiddleware.cs:line 25
+2026-03-30 12:01:46.668 +05:30 [INF] HTTP POST /api/Auth/login responded 401 in 1951.6169 ms
+2026-03-30 12:01:46.728 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7024/api/Auth/login - 401 null application/json 2115.2769ms

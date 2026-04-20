@@ -4,5 +4,6 @@
   <Project Path="TaxiBookingSystem.Helper/TaxiBookingSystem.Helper.csproj" Id="47c57112-da2b-495b-88b8-900586a5b549" />
   <Project Path="TaxiBookingSystem.Models/TaxiBookingSystem.Models.csproj" />
   <Project Path="TaxiBookingSystem.Services/TaxiBookingSystem.Services.csproj" Id="799d7f60-be3b-43c9-872d-2384536f68cb" />
+  <Project Path="TaxiBookingSystem.Tests/TaxiBookingSystem.Tests.csproj" Id="b0873039-cf4c-4917-b908-79e2c9f59aca" />
   <Project Path="TaxiBookingSystemAPI/TaxiBookingSystem.API.csproj" />
 </Solution>

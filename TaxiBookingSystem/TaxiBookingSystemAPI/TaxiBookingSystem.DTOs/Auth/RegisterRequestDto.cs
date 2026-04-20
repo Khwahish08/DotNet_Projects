@@ -9,8 +9,8 @@ namespace TaxiBookingSystem.DTOs.Auth
         [RegularExpression(@"^[A-Za-z\s]+$", ErrorMessage = "Full name can contain only letters and spaces.")]
         public string FullName { get; set; } = default!;
 
-
         [Required(ErrorMessage = "Email is required.")]
+        [EmailAddress(ErrorMessage = "Invalid email format.")]
         [RegularExpression(@"^[^@\s]+@[^@\s]+\.[^@\s]+$", ErrorMessage = "Invalid email format. Example: user@example.com")]
         [StringLength(150)]
         public string Email { get; set; } = default!;
