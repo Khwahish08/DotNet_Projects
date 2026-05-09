@@ -1,0 +1,20 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<h2>Welcome</h2>
+
+<p>
+    Welcome <b>@ViewBag.Username</b>!
+</p>
+
+@if (ViewBag.Role == "Admin")
+{
+    <p>You are logged in as <b>Administrator</b>.</p>
+    <p>Use the navigation menu to manage customers, products, orders, and reports.</p>
+}
+else
+{
+    <p>You are logged in as a <b>Customer</b>.</p>
+    <p>Browse products, place orders, and manage your profile.</p>
+}

@@ -1,0 +1,28 @@
+﻿@if (TempData["SuccessMessage"] != null)
+{
+    <p style="color: green; font-weight: bold;">
+        @TempData["SuccessMessage"]
+    </p>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <p style="color: red; font-weight: bold;">
+        @TempData["ErrorMessage"]
+    </p>
+}
+
+<h2>Orders</h2>
+
+<ul>
+    <li>
+        <a asp-action="OrderHistory">
+            My Orders
+        </a>
+    </li>
+    <li>
+        <a asp-action="ViewCart">
+            ViewCart
+        </a>
+    </li>
+</ul>

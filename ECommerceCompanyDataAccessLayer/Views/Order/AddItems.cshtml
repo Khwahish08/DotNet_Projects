@@ -1,0 +1,23 @@
+﻿@model List<Product>
+
+@if (TempData["Message"] != null)
+{
+    <p style="color: green;">@TempData["Message"]</p>
+}
+
+<h2>Add Items</h2>
+
+@foreach (var product in Model)
+{
+    <form asp-action="AddItem" method="post">
+        <input type="hidden" name="orderId" value="@ViewBag.OrderId" />
+        <input type="hidden" name="productId" value="@product.ProductId" />
+        <span>@product.ProductName - @product.Price</span>
+        <input type="number" name="quantity" value="0" min="0" />
+        <button type="submit">Add</button>
+    </form>
+}
+
+<a asp-action="Summary" asp-route-orderId="@ViewBag.OrderId">View Summary</a><br />
+
+<a asp-action="OrdersMenuForCustomer">Back</a>

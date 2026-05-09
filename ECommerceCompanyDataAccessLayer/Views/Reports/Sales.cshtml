@@ -1,0 +1,74 @@
+﻿<h2>Sales Dashboard</h2>
+
+<h3>Total Sales: @Model.TotalSales</h3>
+
+<form method="get">
+
+    <h4>Sales by Category</h4>
+    <select name="category">
+        <option value="">Select Category</option>
+        @foreach (var c in Model.Categories)
+        {
+            <option value="@c">@c</option>
+        }
+    </select>
+    <button type="submit">Show</button>
+
+    @if (Model.CategorySales != null)
+    {
+        <p>Category Sales: @Model.CategorySales</p>
+    }
+
+    <hr />
+
+    <h4>Sales by Product</h4>
+    <select name="productId">
+        <option value="">Select Product</option>
+        @foreach (var p in Model.Products)
+        {
+            <option value="@p.ProductId">@p.ProductName</option>
+        }
+    </select>
+    <button type="submit">Show</button>
+
+    @if (Model.ProductSales != null)
+    {
+        <p>Product Sales: @Model.ProductSales</p>
+    }
+
+    <hr />
+
+    <h4>Sales by Location</h4>
+    <select name="city">
+        <option value="">Select City</option>
+        @foreach (var city in Model.Cities)
+        {
+            <option value="@city">@city</option>
+        }
+    </select>
+    <button type="submit">Show</button>
+
+    @if (Model.CitySales != null)
+    {
+        <p>Location Sales: @Model.CitySales</p>
+    }
+
+    <hr />
+
+    <h4>Sales by Date Range</h4>
+    <label>Start</label>
+    <input type="date" name="startDate" value="@Model.StartDate?.ToString("yyyy-MM-dd")" />
+
+    <label>End</label>
+    <input type="date" name="endDate" value="@Model.EndDate?.ToString("yyyy-MM-dd")" />
+
+    <button type="submit">Show</button>
+
+    @if (Model.DateRangeSales != null)
+    {
+        <p>Date Range Sales: @Model.DateRangeSales</p>
+    }
+
+</form>
+
+<a asp-action="Index">Back</a>

@@ -1,0 +1,27 @@
+﻿<h2>Customer Insights</h2>
+
+<h3>Top Customers (by Spending)</h3>
+<table>
+    @foreach (var c in Model.TopCustomers)
+    {
+        <tr>
+            <td>@c.CustomerName</td>
+            <td>@c.TotalSpent</td>
+        </tr>
+    }
+</table>
+
+<hr />
+
+<h3>Customers by Location</h3>
+<table>
+    @foreach (var l in Model.CustomersByLocation)
+    {
+        <tr>
+            <td>@l.City</td>
+            <td>@l.CustomerCount</td>
+        </tr>
+    }
+</table>
+
+<a asp-action="Index">Back</a>

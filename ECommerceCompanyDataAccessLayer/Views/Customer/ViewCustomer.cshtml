@@ -1,0 +1,13 @@
+﻿@{
+    ViewData["Title"] = "View Customer";
+}
+
+<h2>View Customer</h2>
+
+<form asp-action="ViewCustomer" method="post">
+    <label for="customerId">Customer ID:</label>
+    <input type="number" id="customerId" name="customerId" required />
+    <button type="submit">View Customer</button>
+</form>
+
+<a asp-action="CustomersMenu">Back</a>

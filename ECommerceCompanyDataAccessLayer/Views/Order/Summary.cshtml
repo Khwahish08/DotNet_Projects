@@ -1,0 +1,54 @@
+﻿@using ECommerceCompanyDataAccessLayer.Data
+@using ECommerceCompanyDataAccessLayer.DataTransferObjects
+@model List<OrderSummaryItem>
+
+<h2>Order Summary</h2>
+
+@if (ViewBag.Message != null)
+{
+    <p style="color:red">@ViewBag.Message</p>
+    <a asp-action="OrdersMenuForCustomer">Back</a>
+}
+else
+{
+    <table border="1" cellpadding="5">
+    <tr>
+        <th>Product</th>
+        <th>Qty</th>
+        <th>Price</th>
+        <th>Subtotal</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.ProductName</td>
+            <td>@item.Quantity</td>
+            <td>@item.Price</td>
+            <td>@item.Subtotal</td>
+            <td>
+                <form asp-action="RemoveItemFromCart" method="post">
+                    <input type="hidden" name="orderId" value="@ViewBag.OrderId" />
+                    <input type="hidden" name="productId" value="@item.ProductId" />
+                    <button type="submit">Remove</button>
+                </form>
+            </td>
+        </tr>
+    }
+</table>
+
+<p><strong>Total:</strong> @ViewBag.Total</p>
+
+    <p><strong>Total:</strong> @ViewBag.Total</p>
+
+    <a asp-action="Confirm" asp-route-orderId="@ViewBag.OrderId">
+        Confirm Order
+    </a>
+
+    <br />
+    <br />
+
+    <a asp-action="OrdersMenuForCustomer">Back</a>
+    
+}

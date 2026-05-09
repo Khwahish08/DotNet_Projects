@@ -1,0 +1,57 @@
+﻿@model List<ECommerceCompanyDataAccessLayer.Models.Product>
+@{
+    ViewData["Title"] = "Products";
+}
+
+@{
+    var role = Context.Session.GetString("Role");
+}
+
+@if (TempData["Message"] != null)
+{
+    <p style="color: green; font-weight: bold;">
+        @TempData["Message"]
+    </p>
+}
+
+<h2>All Products</h2>
+
+<table border="1" cellpadding="5">
+    <thead>
+        <tr>
+            <th>Product Id</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Category</th>
+            @if(role == "Customer")
+            {
+                <th>View in Detail</th>
+            }
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var product in Model)
+        {
+            <tr>
+                <td>@product.ProductId</td>
+                <td>@product.ProductName</td>
+                <td>@product.Price</td>
+                <td>@product.Category</td>
+                <td>
+                    <a asp-action="ViewProduct" asp-route-id="@product.ProductId">
+                        View
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (role == "Admin")
+{
+    <a asp-action="ProductMenuForAdmin">Back</a>
+}
+else if (role == "Customer")
+{
+    <a asp-action="ProductMenuForCustomer">Back</a>
+}

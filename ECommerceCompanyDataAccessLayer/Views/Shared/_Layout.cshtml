@@ -1,0 +1,48 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>@ViewData["Title"] - E-Commerce</title>
+    
+</head>
+<body>
+
+    @if (Context.Session.GetString("Username") != null)
+    {
+        <header>
+            <nav>
+                <ul>
+                    <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+
+                    @{
+                        var role = Context.Session.GetString("Role");
+                    }
+
+                    @* Customer Menu *@
+                    @if (role == "Customer")
+                    {
+                        <li><a asp-controller="Product" asp-action="ProductMenuForCustomer">Products</a></li>
+                        <li><a asp-controller="Order" asp-action="OrdersMenuForCustomer">Orders</a></li>
+                        <li><a asp-controller="Account" asp-action="Profile">Profile</a></li>
+                    }
+
+                    @* Admin Menu *@
+                    @if (role == "Admin")
+                    {
+                        <li><a asp-controller="Customer" asp-action="CustomersMenu">Customers</a></li>
+                        <li><a asp-controller="Product" asp-action="ProductMenuForAdmin">Products</a></li>
+                        <li><a asp-controller="Order" asp-action="OrdersMenuForAdmin">Orders</a></li>
+                        <li><a asp-controller="Reports" asp-action="Index">Reports</a></li>
+                    }
+
+                    <li><a asp-controller="Account" asp-action="Logout">Logout</a></li>
+                </ul>
+            </nav>
+        </header>
+    }
+
+    <div class="container">
+        @RenderBody()
+    </div>
+
+</body>
+</html>

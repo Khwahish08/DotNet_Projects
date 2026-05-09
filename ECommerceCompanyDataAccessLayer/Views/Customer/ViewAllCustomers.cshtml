@@ -1,0 +1,22 @@
+﻿@model List<Customer>
+
+<h2>All Customers</h2>
+
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>City</th>
+        <th>UserId</th>
+    </tr>
+
+    @foreach (var customer in Model)
+    {
+        <tr>
+            <td>@customer.Name</td>
+            <td>@customer.City</td>
+            <td>@customer.Userid</td>
+        </tr>
+    }
+</table>
+
+<a asp-action="CustomersMenu">Back</a>

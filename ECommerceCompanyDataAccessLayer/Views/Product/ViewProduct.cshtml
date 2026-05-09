@@ -1,0 +1,47 @@
+﻿@model ECommerceCompanyDataAccessLayer.Models.Product
+
+@{
+    var role = Context.Session.GetString("Role");
+}
+
+<h2>Product Details</h2>
+
+@if (ViewBag.Message != null)
+{
+    <p style="color:red">@ViewBag.Message</p>
+}
+else if (Model != null)
+{
+    <p><b>Product ID:</b> @Model.ProductId</p>
+    <p><b>Name:</b> @Model.ProductName</p>
+    <p><b>Price:</b> @Model.Price</p>
+    <p><b>Category:</b> @Model.Category</p>
+
+    @if (role == "Customer")
+    {
+        <form asp-controller="Order" asp-action="AddItem" method="post">
+            <input type="hidden" name="productId" value="@Model.ProductId" />
+
+            <label>Quantity:</label>
+            <input type="number" name="quantity" value="1" min="1" />
+
+            <br /><br />
+
+            <button type="submit">Add to Cart</button>
+        </form>
+    }
+
+    @if (role == "Admin")
+    {
+        <p>
+            <a asp-action="EditProduct" asp-route-id="@Model.ProductId">Edit</a> |
+            <a asp-action="DeleteProduct"
+               asp-route-id="@Model.ProductId"
+               onclick="return confirm('Are you sure?');">
+                Delete
+            </a>
+        </p>
+    }
+}
+
+<a asp-action="ViewAllProducts">Back</a>

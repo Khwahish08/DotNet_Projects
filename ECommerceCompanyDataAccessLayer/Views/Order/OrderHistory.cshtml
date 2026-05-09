@@ -1,0 +1,34 @@
+﻿@model List<Order>
+
+<h2>My Orders</h2>
+
+@if (ViewBag.Info != null)
+{
+    <p style="color: blue;">@ViewBag.Info</p>
+}
+else
+{
+    <table border="1" cellpadding="5">
+    <tr>
+        <th>Date</th>
+        <th>Total</th>
+        <th>Action</th>
+    </tr>
+    @foreach (var order in Model)
+    {
+        <tr>
+            <td>@order.OrderDate</td>
+            <td>@order.TotalAmount</td>
+            <td>
+                    <a asp-action="ViewOrderDetails"
+                       asp-route-orderId="@order.OrderId"
+                       asp-route-returnUrl="@Context.Request.Path">
+                        View
+                    </a>
+            </td>
+        </tr>
+    }
+</table>
+}
+
+<a asp-action="OrdersMenuForCustomer">Back</a>

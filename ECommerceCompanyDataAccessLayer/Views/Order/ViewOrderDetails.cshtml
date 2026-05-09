@@ -1,0 +1,29 @@
+﻿@using ECommerceCompanyDataAccessLayer.Data
+@using ECommerceCompanyDataAccessLayer.DataTransferObjects
+@model List<OrderSummaryItem>
+
+<h2>Order Details</h2>
+
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Product</th>
+        <th>Qty</th>
+        <th>Price</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.ProductName</td>
+            <td>@item.Quantity</td>
+            <td>@item.Price</td>
+        </tr>
+    }
+</table>
+
+<h3>Total: @ViewBag.Total</h3>
+
+@if (!string.IsNullOrEmpty(ViewBag.ReturnUrl))
+{
+    <a href="@ViewBag.ReturnUrl">Back</a>
+}

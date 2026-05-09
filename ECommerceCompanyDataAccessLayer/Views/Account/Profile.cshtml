@@ -1,0 +1,28 @@
+﻿@model ECommerceCompanyDataAccessLayer.Models.Customer
+
+<h2>Profile</h2>
+
+<form asp-action="Profile" method="post">
+    <div>
+        <label>Username</label><br />
+        <input type="text" value="@Model.Userid" readonly />
+    </div>
+
+    <div>
+        <label>Name</label><br />
+        <input type="text" name="name" value="@Model.Name" required />
+    </div>
+
+    <div>
+        <label>City</label><br />
+        <input type="text" name="city" value="@Model.City" required />
+    </div>
+
+    <br />
+    <button type="submit">Update Profile</button>
+</form>
+
+@if (ViewBag.Success != null)
+{
+    <p style="color:green">@ViewBag.Success</p>
+}

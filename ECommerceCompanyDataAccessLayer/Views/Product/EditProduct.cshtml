@@ -1,0 +1,44 @@
+﻿@model ECommerceCompanyDataAccessLayer.Models.Product
+@{
+    ViewData["Title"] = "Edit Product";
+}
+
+<h2>Edit Product</h2>
+
+@if (ViewBag.SuccessMessage != null)
+{
+    <p style="color: green; font-weight: bold;">
+        @ViewBag.SuccessMessage
+    </p>
+}
+
+<form asp-action="EditProduct" method="post">
+    <input type="hidden" asp-for="ProductId" />
+
+    <div>
+        <label>Product Name</label>
+        <input asp-for="ProductName" required />
+        <br /><br />
+    </div>
+
+    <div>
+        <label>Price</label>
+        <input asp-for="Price" required />
+        <br />
+        <span asp-validation-for="Price" style="color:red;"></span>
+        <br />
+    </div>
+
+    <div>
+        <label>Category</label>
+        <select asp-for="Category"
+                asp-items="Html.GetEnumSelectList<ECommerceCompanyDataAccessLayer.Enums.ProductCategory>()">
+        </select>
+        <br /><br />
+    </div>
+
+    <button type="submit">Save</button>
+    <br />
+</form>
+
+<a asp-action="ProductMenuForAdmin">Back</a>
