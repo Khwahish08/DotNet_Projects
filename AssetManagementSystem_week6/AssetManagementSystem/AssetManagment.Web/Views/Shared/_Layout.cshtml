@@ -1,0 +1,60 @@
+﻿@{
+    var role = Context.Session.GetString("UserRole");
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - Asset Management</title>
+</head>
+<body>
+    @if (!string.IsNullOrEmpty(role))
+    {
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+
+                <div class="collapse navbar-collapse">
+                    <ul class="navbar-nav me-auto">
+                        @if (role == "Employee")
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Asset" asp-action="IndexForEmployee">Home</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Asset" asp-action="AvailableAssets">All Assets</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Request" asp-action="MyRequests">My Requests</a></li>
+                        }
+
+                        @if (role == "Admin")
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Asset" asp-action="IndexForAdmin">Home</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Asset" asp-action="ViewAssets">All Assets</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Request" asp-action="PendingRequests">Asset Requests</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Asset" asp-action="AssignedAssets">Assigned Assets</a></li>
+                        }
+                    </ul>
+
+                <form asp-controller="Asset"
+                      asp-action="Search"
+                      method="get"
+                      class="d-flex ms-3">
+                    <input type="text"
+                           name="keyword"
+                           class="form-control me-2"
+                           placeholder="Search assets by name..." />
+                    <button class="btn btn-outline-light" type="submit">
+                        Search
+                    </button>
+                </form>
+
+                    <ul class="navbar-nav">
+                        <li class="nav-item"><a class="nav-link" asp-controller="Auth" asp-action="Logout">Logout</a></li>
+                    </ul>
+                </div>
+        </nav>
+    }
+
+    <div class="container">
+        @RenderBody()
+    </div>
+
+@RenderSection("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,35 @@
+﻿@model IEnumerable<AssetManagement.DTOs.Requests.AssetRequestDto>
+
+<h2>My Asset Requests</h2>
+
+@if (TempData["Error"] != null)
+{
+    <p style="color:red">@TempData["Error"]</p>
+}
+
+else
+{
+<table class="table" border="1">
+    <thead>
+        <tr>
+            <th>Asset Code</th>
+            <th>Asset Name</th>
+            <th>Type</th>
+            <th>Assigned</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var request in Model)
+        {
+            <tr>
+                <td>@request.AssetCode</td>
+                <td>@request.AssetName</td>
+                <td>@request.AssetType</td>
+                <td>@request.Assigned</td>
+                <td>@request.RequestStatus</td>
+            </tr>
+        }
+    </tbody>
+</table>
+}

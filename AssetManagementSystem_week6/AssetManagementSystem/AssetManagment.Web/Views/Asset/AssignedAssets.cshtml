@@ -1,0 +1,54 @@
+﻿@model IEnumerable<AssignedAssetDto>
+
+@{
+    ViewData["Title"] = "Assigned Assets";
+}
+
+<h2>Assigned Assets</h2>
+
+@if (TempData["Error"] != null)
+{
+    <p style="color: red">@TempData["Error"]</p>
+}
+@if (TempData["Success"] != null)
+{
+    <p style="color: green">@TempData["Success"]</p>
+}
+
+@if (!Model.Any())
+        {
+            <tr>
+                <td colspan="6" class="text-center">
+                    No assets is assigned.
+                </td>
+            </tr>
+        }
+        else
+        {
+<table class="table table-bordered table-striped" border="1">
+    <thead>
+        <tr>
+            <th>Asset Code</th>
+            <th>Asset Name</th>
+            <th>Assigned To (Email)</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var asset in Model)
+        {
+            <tr>
+                <td>@asset.AssetCode</td>
+                <td>@asset.Name</td>
+                <td>@asset.AssignedToEmail</td>
+                <td>
+                <form asp-action="UnassignAsset" method="post">
+                    <input type="hidden" name="assetCode" value="@asset.AssetCode" />
+                    <button type="submit" class="btn btn-warning btn-sm">Unassign</button>
+                </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+}

@@ -1,0 +1,28 @@
+﻿@model AssetManagment.Web.ViewModels.LoginViewModel
+
+@if (TempData["Message"] != null)
+{
+    <p style="color: green">@TempData["Message"]</p>
+}
+
+<h2>Login</h2>
+
+<form asp-action="Login" method="post">
+    <div>
+        <label>Email</label>
+        <input asp-for="Email" />
+        <span asp-validation-for="Email"></span>
+    </div>
+    <br /><br />
+
+    <div>
+        <label>Password</label>
+        <input asp-for="Password" type="password" />
+        <span asp-validation-for="Password"></span>
+    </div>
+    <br /><br />
+    <button type="submit">Login</button>
+</form>
+<br />
+
+New User?<a asp-action="signup">Signup</a>

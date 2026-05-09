@@ -1,0 +1,43 @@
+﻿@model AssetManagement.DTOs.Assets.CreateHardwareDto
+
+@{
+    ViewData["Title"] = "AddHardware";
+}
+
+<h1>AddHardware</h1>
+
+<h4>CreateHardwareDto</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="AddHardware">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Manufacturer" class="control-label"></label>
+                <input asp-for="Manufacturer" class="form-control" />
+                <span asp-validation-for="Manufacturer" class="text-danger" style="color:red;"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="WarrantyYears" class="control-label"></label>
+                <input asp-for="WarrantyYears" class="form-control" />
+                <span asp-validation-for="WarrantyYears" class="text-danger" style="color:red;"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger" style="color:red;"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="ViewAssets">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

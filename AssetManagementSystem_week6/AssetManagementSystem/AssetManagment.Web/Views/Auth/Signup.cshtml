@@ -1,0 +1,32 @@
+﻿@model AssetManagment.Web.ViewModels.SignupViewModel
+
+<h2>Signup</h2>
+
+<form asp-action="Signup" method="post">
+    <div>
+        <label>Email</label>
+        <input asp-for="Email" />
+        <span asp-validation-for="Email"></span>
+    </div>
+
+    <div>
+        <label>Password</label>
+        <input asp-for="Password" type="password" />
+        <span asp-validation-for="Password" style="color:red;"></span>
+    </div>
+
+    <div>
+        <label>Full Name</label>
+        <input asp-for="FullName" />
+        <span asp-validation-for="FullName" style="color:red;"></span>
+    </div>
+
+    <button type="submit">Signup</button>
+</form>
+
+<a asp-action="login">Back to login</a>
+
+@if (TempData["Success"] != null)
+{
+    <p style="color: green">@TempData["Success"]</p>
+}
