@@ -1,0 +1,98 @@
+2026-02-17 05:22:44.747 +05:30 [INF] HTTP GET /swagger/index.html responded 200 in 172.0950 ms
+2026-02-17 05:22:44.963 +05:30 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 31.8635 ms
+2026-02-17 05:23:12.537 +05:30 [INF] Login attempt for Email: admin@company.com
+2026-02-17 05:23:12.543 +05:30 [INF] Login attempt for Email: admin@company.com
+2026-02-17 05:23:12.904 +05:30 [INF] Login successful. Token generated for Email: admin@company.com
+2026-02-17 05:23:12.908 +05:30 [INF] Login successful for Email: admin@company.com
+2026-02-17 05:23:12.927 +05:30 [INF] HTTP POST /api/auth/login responded 200 in 792.2706 ms
+2026-02-17 05:23:14.879 +05:30 [INF] Admin requested all assets
+2026-02-17 05:23:14.886 +05:30 [INF] Fetching all assets from database
+2026-02-17 05:23:14.986 +05:30 [INF] Database returned 6 asset records
+2026-02-17 05:23:15.170 +05:30 [INF] Returned 6 assets
+2026-02-17 05:23:15.187 +05:30 [INF] HTTP GET /api/assets responded 200 in 495.0863 ms
+2026-02-17 05:23:18.841 +05:30 [INF] Fetching asset B0003
+2026-02-17 05:23:18.872 +05:30 [INF] Asset B0003 fetched successfully
+2026-02-17 05:23:18.880 +05:30 [INF] HTTP GET /api/assets/B0003 responded 200 in 52.1602 ms
+2026-02-17 05:23:20.146 +05:30 [INF] Admin requested all assets
+2026-02-17 05:23:20.150 +05:30 [INF] Fetching all assets from database
+2026-02-17 05:23:20.160 +05:30 [INF] Database returned 6 asset records
+2026-02-17 05:23:20.188 +05:30 [INF] Returned 6 assets
+2026-02-17 05:23:20.195 +05:30 [INF] HTTP GET /api/assets responded 200 in 57.5615 ms
+2026-02-17 05:23:22.394 +05:30 [INF] HTTP GET /api/requests/all responded 200 in 99.9219 ms
+2026-02-17 06:09:16.766 +05:30 [INF] HTTP GET /swagger/index.html responded 200 in 387.7432 ms
+2026-02-17 06:09:17.426 +05:30 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 91.8164 ms
+2026-02-17 06:10:19.246 +05:30 [INF] Login attempt for Email: admin@company.com
+2026-02-17 06:10:19.263 +05:30 [INF] Login attempt for Email: admin@company.com
+2026-02-17 06:10:19.989 +05:30 [INF] Login successful. Token generated for Email: admin@company.com
+2026-02-17 06:10:20.032 +05:30 [INF] Login successful for Email: admin@company.com
+2026-02-17 06:10:20.087 +05:30 [INF] HTTP POST /api/auth/login responded 200 in 1804.4367 ms
+2026-02-17 06:10:23.084 +05:30 [INF] Admin requested all assets
+2026-02-17 06:10:23.098 +05:30 [INF] Fetching all assets from database
+2026-02-17 06:10:23.328 +05:30 [INF] Database returned 6 asset records
+2026-02-17 06:10:23.716 +05:30 [INF] Returned 6 assets
+2026-02-17 06:10:23.768 +05:30 [INF] HTTP GET /api/assets responded 200 in 1190.4889 ms
+2026-02-17 06:10:27.872 +05:30 [INF] Fetching asset B0003
+2026-02-17 06:10:27.965 +05:30 [INF] Asset B0003 fetched successfully
+2026-02-17 06:10:27.978 +05:30 [INF] HTTP GET /api/assets/B0003 responded 200 in 153.1204 ms
+2026-02-17 06:10:29.664 +05:30 [INF] Admin requested all assets
+2026-02-17 06:10:29.678 +05:30 [INF] Fetching all assets from database
+2026-02-17 06:10:29.730 +05:30 [INF] Database returned 6 asset records
+2026-02-17 06:10:29.824 +05:30 [INF] Returned 6 assets
+2026-02-17 06:10:29.840 +05:30 [INF] HTTP GET /api/assets responded 200 in 219.3895 ms
+2026-02-17 06:11:06.444 +05:30 [INF] User admin@company.com attempting to create asset of type 1
+2026-02-17 06:11:06.469 +05:30 [INF] Starting asset creation for AssetTypeId: 1
+2026-02-17 06:11:07.390 +05:30 [INF] Asset fully created successfully. AssetCode: B0005
+2026-02-17 06:11:07.402 +05:30 [INF] Asset created successfully. AssetCode: B0005, CreatedBy: admin@company.com
+2026-02-17 06:11:07.486 +05:30 [INF] HTTP POST /api/assets responded 201 in 1118.6797 ms
+2026-02-17 06:11:07.571 +05:30 [INF] Admin requested all assets
+2026-02-17 06:11:07.581 +05:30 [INF] Fetching all assets from database
+2026-02-17 06:11:07.610 +05:30 [INF] Database returned 7 asset records
+2026-02-17 06:11:07.710 +05:30 [INF] Returned 7 assets
+2026-02-17 06:11:07.728 +05:30 [INF] HTTP GET /api/assets responded 200 in 162.1678 ms
+2026-02-17 06:11:10.561 +05:30 [INF] Fetching asset B0005
+2026-02-17 06:11:10.605 +05:30 [INF] Asset B0005 fetched successfully
+2026-02-17 06:11:10.622 +05:30 [INF] HTTP GET /api/assets/B0005 responded 200 in 71.4710 ms
+2026-02-17 06:11:14.506 +05:30 [INF] Admin requested all assets
+2026-02-17 06:11:14.524 +05:30 [INF] Fetching all assets from database
+2026-02-17 06:11:14.554 +05:30 [INF] Database returned 7 asset records
+2026-02-17 06:11:14.610 +05:30 [INF] Returned 7 assets
+2026-02-17 06:11:14.626 +05:30 [INF] HTTP GET /api/assets responded 200 in 127.4416 ms
+2026-02-17 06:11:20.074 +05:30 [INF] Fetching asset B0005
+2026-02-17 06:11:20.114 +05:30 [INF] Asset B0005 fetched successfully
+2026-02-17 06:11:20.126 +05:30 [INF] HTTP GET /api/assets/B0005 responded 200 in 58.5827 ms
+2026-02-17 06:11:34.480 +05:30 [INF] User admin@company.com attempting to update asset B0005
+2026-02-17 06:11:34.507 +05:30 [INF] Fetching asset with AssetCode B0005
+2026-02-17 06:11:34.645 +05:30 [INF] Asset with AssetId 15 updated successfully
+2026-02-17 06:11:34.656 +05:30 [INF] Asset B0005 updated successfully by admin@company.com
+2026-02-17 06:11:34.668 +05:30 [INF] HTTP PUT /api/assets responded 204 in 224.3204 ms
+2026-02-17 06:11:34.777 +05:30 [INF] Admin requested all assets
+2026-02-17 06:11:34.794 +05:30 [INF] Fetching all assets from database
+2026-02-17 06:11:34.820 +05:30 [INF] Database returned 7 asset records
+2026-02-17 06:11:34.863 +05:30 [INF] Returned 7 assets
+2026-02-17 06:11:34.878 +05:30 [INF] HTTP GET /api/assets responded 200 in 104.6267 ms
+2026-02-17 06:12:09.409 +05:30 [INF] Login attempt for Email: alix@gmail.com
+2026-02-17 06:12:09.421 +05:30 [INF] Login attempt for Email: alix@gmail.com
+2026-02-17 06:12:09.469 +05:30 [INF] Login successful. Token generated for Email: alix@gmail.com
+2026-02-17 06:12:09.482 +05:30 [INF] Login successful for Email: alix@gmail.com
+2026-02-17 06:12:09.496 +05:30 [INF] HTTP POST /api/auth/login responded 200 in 107.3354 ms
+2026-02-17 06:12:11.477 +05:30 [INF] GetAvailableAsset endpoint called.
+2026-02-17 06:12:11.496 +05:30 [INF] Fetching all available assets.
+2026-02-17 06:12:11.655 +05:30 [INF] Available assets retrieval completed. Returned 5 assets.
+2026-02-17 06:12:11.699 +05:30 [INF] GetAvailableAsset completed. Returned 5 assets.
+2026-02-17 06:12:11.713 +05:30 [INF] HTTP GET /api/assets/available responded 200 in 256.3932 ms
+2026-02-17 06:12:15.902 +05:30 [INF] Fetching asset H0002
+2026-02-17 06:12:15.958 +05:30 [INF] Asset H0002 fetched successfully
+2026-02-17 06:12:15.976 +05:30 [INF] HTTP GET /api/assets/H0002 responded 200 in 82.2695 ms
+2026-02-17 06:12:17.601 +05:30 [INF] GetAvailableAsset endpoint called.
+2026-02-17 06:12:17.626 +05:30 [INF] Fetching all available assets.
+2026-02-17 06:12:17.678 +05:30 [INF] Available assets retrieval completed. Returned 5 assets.
+2026-02-17 06:12:17.707 +05:30 [INF] GetAvailableAsset completed. Returned 5 assets.
+2026-02-17 06:12:17.718 +05:30 [INF] HTTP GET /api/assets/available responded 200 in 121.2901 ms
+2026-02-17 06:12:19.165 +05:30 [INF] Fetching asset B0005
+2026-02-17 06:12:19.209 +05:30 [INF] Asset B0005 fetched successfully
+2026-02-17 06:12:19.227 +05:30 [INF] HTTP GET /api/assets/B0005 responded 200 in 72.9663 ms
+2026-02-17 06:12:20.749 +05:30 [INF] GetAvailableAsset endpoint called.
+2026-02-17 06:12:20.760 +05:30 [INF] Fetching all available assets.
+2026-02-17 06:12:20.820 +05:30 [INF] Available assets retrieval completed. Returned 5 assets.
+2026-02-17 06:12:20.832 +05:30 [INF] GetAvailableAsset completed. Returned 5 assets.
+2026-02-17 06:12:20.844 +05:30 [INF] HTTP GET /api/assets/available responded 200 in 97.6842 ms

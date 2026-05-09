@@ -4,12 +4,10 @@ using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
 builder.Services.AddHttpClient(); 
 builder.Services.AddControllersWithViews();
 builder.Services.AddRazorPages();
 
-// Add session support
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession(options =>
 {
@@ -24,13 +22,11 @@ builder.Services.AddScoped<IRequestApiService, RequestApiService>();
 
 var app = builder.Build();
 
-// Middleware order is important
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
 
-// **Session middleware must come before Authorization**
 app.UseSession();
 
 app.UseAuthorization();

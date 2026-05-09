@@ -32,20 +32,39 @@ namespace AssetManagement.Data.Migrations
 
                     b.Property<string>("AssetCode")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(450)");
 
-                    b.Property<int>("AssetType")
+                    b.Property<int>("AssetTypeId")
                         .HasColumnType("int");
 
-                    b.Property<int?>("AssignedToUserId")
+                    b.Property<int?>("CreatedBy")
                         .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
 
                     b.Property<bool>("IsAssigned")
                         .HasColumnType("bit");
 
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<int?>("UpdatedBy")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
                     b.HasKey("AssetId");
 
-                    b.HasIndex("AssignedToUserId");
+                    b.HasIndex("AssetCode")
+                        .IsUnique();
+
+                    b.HasIndex("AssetTypeId");
+
+                    b.HasIndex("CreatedBy");
+
+                    b.HasIndex("UpdatedBy");
 
                     b.ToTable("Assets");
                 });
@@ -61,11 +80,36 @@ namespace AssetManagement.Data.Migrations
                     b.Property<int>("AssetId")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("RequestedOn")
+                    b.Property<string>("AssetRequestNumber")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int?>("CreatedBy")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("Status")
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("IssueDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("RequestDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("RequestStatusId")
                         .HasColumnType("int");
+
+                    b.Property<DateTime?>("ReturnDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("UpdatedBy")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
 
                     b.Property<int>("UserId")
                         .HasColumnType("int");
@@ -74,9 +118,77 @@ namespace AssetManagement.Data.Migrations
 
                     b.HasIndex("AssetId");
 
+                    b.HasIndex("AssetRequestNumber")
+                        .IsUnique();
+
+                    b.HasIndex("CreatedBy");
+
+                    b.HasIndex("RequestStatusId");
+
+                    b.HasIndex("UpdatedBy");
+
                     b.HasIndex("UserId");
 
                     b.ToTable("AssetRequests");
+                });
+
+            modelBuilder.Entity("AssetManagement.Models.Entities.AssetType", b =>
+                {
+                    b.Property<int>("AssetTypeId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("AssetTypeId"));
+
+                    b.Property<string>("AssetTypeName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("CreatedBy")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<int?>("UpdatedBy")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("AssetTypeId");
+
+                    b.HasIndex("CreatedBy");
+
+                    b.HasIndex("UpdatedBy");
+
+                    b.ToTable("AssetTypes");
+
+                    b.HasData(
+                        new
+                        {
+                            AssetTypeId = 1,
+                            AssetTypeName = "Book",
+                            CreatedDate = new DateTime(2026, 2, 15, 11, 25, 35, 543, DateTimeKind.Utc).AddTicks(2029),
+                            IsDeleted = false
+                        },
+                        new
+                        {
+                            AssetTypeId = 2,
+                            AssetTypeName = "Hardware",
+                            CreatedDate = new DateTime(2026, 2, 15, 11, 25, 35, 543, DateTimeKind.Utc).AddTicks(2033),
+                            IsDeleted = false
+                        },
+                        new
+                        {
+                            AssetTypeId = 3,
+                            AssetTypeName = "SoftwareLicense",
+                            CreatedDate = new DateTime(2026, 2, 15, 11, 25, 35, 543, DateTimeKind.Utc).AddTicks(2036),
+                            IsDeleted = false
+                        });
                 });
 
             modelBuilder.Entity("AssetManagement.Models.Entities.Book", b =>
@@ -94,6 +206,15 @@ namespace AssetManagement.Data.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int?>("CreatedBy")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -101,9 +222,20 @@ namespace AssetManagement.Data.Migrations
                     b.Property<DateTime>("PublishDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<int?>("UpdatedBy")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
                     b.HasKey("BookId");
 
-                    b.HasIndex("AssetId");
+                    b.HasIndex("AssetId")
+                        .IsUnique();
+
+                    b.HasIndex("CreatedBy");
+
+                    b.HasIndex("UpdatedBy");
 
                     b.ToTable("Books");
                 });
@@ -119,6 +251,15 @@ namespace AssetManagement.Data.Migrations
                     b.Property<int>("AssetId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("CreatedBy")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
                     b.Property<string>("Manufacturer")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -127,14 +268,98 @@ namespace AssetManagement.Data.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int?>("UpdatedBy")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<int>("WarrantyYears")
                         .HasColumnType("int");
 
                     b.HasKey("HardwareId");
 
-                    b.HasIndex("AssetId");
+                    b.HasIndex("AssetId")
+                        .IsUnique();
+
+                    b.HasIndex("CreatedBy");
+
+                    b.HasIndex("UpdatedBy");
 
                     b.ToTable("Hardwares");
+                });
+
+            modelBuilder.Entity("AssetManagement.Models.Entities.RequestStatus", b =>
+                {
+                    b.Property<int>("RequestStatusId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("RequestStatusId"));
+
+                    b.Property<int?>("CreatedBy")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("RequestStatusName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("UpdatedBy")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("RequestStatusId");
+
+                    b.HasIndex("CreatedBy");
+
+                    b.HasIndex("UpdatedBy");
+
+                    b.ToTable("RequestStatuses");
+
+                    b.HasData(
+                        new
+                        {
+                            RequestStatusId = 1,
+                            CreatedDate = new DateTime(2026, 2, 15, 11, 25, 35, 543, DateTimeKind.Utc).AddTicks(1947),
+                            IsDeleted = false,
+                            RequestStatusName = "Approved"
+                        },
+                        new
+                        {
+                            RequestStatusId = 2,
+                            CreatedDate = new DateTime(2026, 2, 15, 11, 25, 35, 543, DateTimeKind.Utc).AddTicks(1950),
+                            IsDeleted = false,
+                            RequestStatusName = "Rejected"
+                        },
+                        new
+                        {
+                            RequestStatusId = 3,
+                            CreatedDate = new DateTime(2026, 2, 15, 11, 25, 35, 543, DateTimeKind.Utc).AddTicks(1953),
+                            IsDeleted = false,
+                            RequestStatusName = "Pending"
+                        },
+                        new
+                        {
+                            RequestStatusId = 4,
+                            CreatedDate = new DateTime(2026, 2, 15, 11, 25, 35, 543, DateTimeKind.Utc).AddTicks(1955),
+                            IsDeleted = false,
+                            RequestStatusName = "Cancelled"
+                        },
+                        new
+                        {
+                            RequestStatusId = 5,
+                            CreatedDate = new DateTime(2026, 2, 15, 11, 25, 35, 543, DateTimeKind.Utc).AddTicks(1957),
+                            IsDeleted = false,
+                            RequestStatusName = "Returned"
+                        });
                 });
 
             modelBuilder.Entity("AssetManagement.Models.Entities.SoftwareLicense", b =>
@@ -148,8 +373,17 @@ namespace AssetManagement.Data.Migrations
                     b.Property<int>("AssetId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("CreatedBy")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<DateTime>("ExpiryDate")
                         .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
 
                     b.Property<string>("LicenseKey")
                         .IsRequired()
@@ -159,9 +393,20 @@ namespace AssetManagement.Data.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int?>("UpdatedBy")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
                     b.HasKey("SoftwareLicenseId");
 
-                    b.HasIndex("AssetId");
+                    b.HasIndex("AssetId")
+                        .IsUnique();
+
+                    b.HasIndex("CreatedBy");
+
+                    b.HasIndex("UpdatedBy");
 
                     b.ToTable("SoftwareLicenses");
                 });
@@ -174,6 +419,12 @@ namespace AssetManagement.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("UserId"));
 
+                    b.Property<int?>("CreatedBy")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("Email")
                         .HasColumnType("nvarchar(max)");
 
@@ -181,25 +432,108 @@ namespace AssetManagement.Data.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
                     b.Property<string>("Password")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("Role")
+                    b.Property<int?>("UpdatedBy")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("UserRoleId")
                         .HasColumnType("int");
 
                     b.HasKey("UserId");
 
+                    b.HasIndex("CreatedBy");
+
+                    b.HasIndex("UpdatedBy");
+
+                    b.HasIndex("UserRoleId");
+
                     b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("AssetManagement.Models.Entities.UserRole", b =>
+                {
+                    b.Property<int>("UserRoleId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("UserRoleId"));
+
+                    b.Property<int?>("CreatedBy")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("RoleName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("UpdatedBy")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("UserRoleId");
+
+                    b.HasIndex("CreatedBy");
+
+                    b.HasIndex("UpdatedBy");
+
+                    b.ToTable("UserRoles");
+
+                    b.HasData(
+                        new
+                        {
+                            UserRoleId = 1,
+                            CreatedDate = new DateTime(2026, 2, 15, 11, 25, 35, 543, DateTimeKind.Utc).AddTicks(1578),
+                            IsDeleted = false,
+                            RoleName = "Admin"
+                        },
+                        new
+                        {
+                            UserRoleId = 2,
+                            CreatedDate = new DateTime(2026, 2, 15, 11, 25, 35, 543, DateTimeKind.Utc).AddTicks(1585),
+                            IsDeleted = false,
+                            RoleName = "Employee"
+                        });
                 });
 
             modelBuilder.Entity("AssetManagement.Models.Entities.Asset", b =>
                 {
-                    b.HasOne("AssetManagement.Models.Entities.User", "AssignedToUser")
+                    b.HasOne("AssetManagement.Models.Entities.AssetType", "AssetType")
                         .WithMany("Assets")
-                        .HasForeignKey("AssignedToUserId");
+                        .HasForeignKey("AssetTypeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
-                    b.Navigation("AssignedToUser");
+                    b.HasOne("AssetManagement.Models.Entities.User", "CreatedByUser")
+                        .WithMany()
+                        .HasForeignKey("CreatedBy")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("AssetManagement.Models.Entities.User", "UpdatedByUser")
+                        .WithMany()
+                        .HasForeignKey("UpdatedBy")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("AssetType");
+
+                    b.Navigation("CreatedByUser");
+
+                    b.Navigation("UpdatedByUser");
                 });
 
             modelBuilder.Entity("AssetManagement.Models.Entities.AssetRequest", b =>
@@ -210,53 +544,217 @@ namespace AssetManagement.Data.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("AssetManagement.Models.Entities.User", "User")
+                    b.HasOne("AssetManagement.Models.Entities.User", "CreatedByUser")
                         .WithMany()
+                        .HasForeignKey("CreatedBy")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("AssetManagement.Models.Entities.RequestStatus", "RequestStatus")
+                        .WithMany("AssetRequests")
+                        .HasForeignKey("RequestStatusId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("AssetManagement.Models.Entities.User", "UpdatedByUser")
+                        .WithMany()
+                        .HasForeignKey("UpdatedBy")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("AssetManagement.Models.Entities.User", "User")
+                        .WithMany("AssetRequests")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Asset");
 
+                    b.Navigation("CreatedByUser");
+
+                    b.Navigation("RequestStatus");
+
+                    b.Navigation("UpdatedByUser");
+
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("AssetManagement.Models.Entities.AssetType", b =>
+                {
+                    b.HasOne("AssetManagement.Models.Entities.User", "CreatedByUser")
+                        .WithMany()
+                        .HasForeignKey("CreatedBy")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("AssetManagement.Models.Entities.User", "UpdatedByUser")
+                        .WithMany()
+                        .HasForeignKey("UpdatedBy")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("CreatedByUser");
+
+                    b.Navigation("UpdatedByUser");
                 });
 
             modelBuilder.Entity("AssetManagement.Models.Entities.Book", b =>
                 {
                     b.HasOne("AssetManagement.Models.Entities.Asset", "Asset")
-                        .WithMany()
-                        .HasForeignKey("AssetId")
+                        .WithOne("Book")
+                        .HasForeignKey("AssetManagement.Models.Entities.Book", "AssetId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("AssetManagement.Models.Entities.User", "CreatedByUser")
+                        .WithMany()
+                        .HasForeignKey("CreatedBy")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("AssetManagement.Models.Entities.User", "UpdatedByUser")
+                        .WithMany()
+                        .HasForeignKey("UpdatedBy")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.Navigation("Asset");
+
+                    b.Navigation("CreatedByUser");
+
+                    b.Navigation("UpdatedByUser");
                 });
 
             modelBuilder.Entity("AssetManagement.Models.Entities.Hardware", b =>
                 {
                     b.HasOne("AssetManagement.Models.Entities.Asset", "Asset")
-                        .WithMany()
-                        .HasForeignKey("AssetId")
+                        .WithOne("Hardware")
+                        .HasForeignKey("AssetManagement.Models.Entities.Hardware", "AssetId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("AssetManagement.Models.Entities.User", "CreatedByUser")
+                        .WithMany()
+                        .HasForeignKey("CreatedBy")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("AssetManagement.Models.Entities.User", "UpdatedByUser")
+                        .WithMany()
+                        .HasForeignKey("UpdatedBy")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.Navigation("Asset");
+
+                    b.Navigation("CreatedByUser");
+
+                    b.Navigation("UpdatedByUser");
+                });
+
+            modelBuilder.Entity("AssetManagement.Models.Entities.RequestStatus", b =>
+                {
+                    b.HasOne("AssetManagement.Models.Entities.User", "CreatedByUser")
+                        .WithMany()
+                        .HasForeignKey("CreatedBy")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("AssetManagement.Models.Entities.User", "UpdatedByUser")
+                        .WithMany()
+                        .HasForeignKey("UpdatedBy")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("CreatedByUser");
+
+                    b.Navigation("UpdatedByUser");
                 });
 
             modelBuilder.Entity("AssetManagement.Models.Entities.SoftwareLicense", b =>
                 {
                     b.HasOne("AssetManagement.Models.Entities.Asset", "Asset")
-                        .WithMany()
-                        .HasForeignKey("AssetId")
+                        .WithOne("SoftwareLicense")
+                        .HasForeignKey("AssetManagement.Models.Entities.SoftwareLicense", "AssetId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("AssetManagement.Models.Entities.User", "CreatedByUser")
+                        .WithMany()
+                        .HasForeignKey("CreatedBy")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("AssetManagement.Models.Entities.User", "UpdatedByUser")
+                        .WithMany()
+                        .HasForeignKey("UpdatedBy")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.Navigation("Asset");
+
+                    b.Navigation("CreatedByUser");
+
+                    b.Navigation("UpdatedByUser");
                 });
 
             modelBuilder.Entity("AssetManagement.Models.Entities.User", b =>
                 {
+                    b.HasOne("AssetManagement.Models.Entities.User", "CreatedByUser")
+                        .WithMany()
+                        .HasForeignKey("CreatedBy")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("AssetManagement.Models.Entities.User", "UpdatedByUser")
+                        .WithMany()
+                        .HasForeignKey("UpdatedBy")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("AssetManagement.Models.Entities.UserRole", "UserRole")
+                        .WithMany("Users")
+                        .HasForeignKey("UserRoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("CreatedByUser");
+
+                    b.Navigation("UpdatedByUser");
+
+                    b.Navigation("UserRole");
+                });
+
+            modelBuilder.Entity("AssetManagement.Models.Entities.UserRole", b =>
+                {
+                    b.HasOne("AssetManagement.Models.Entities.User", "CreatedByUser")
+                        .WithMany()
+                        .HasForeignKey("CreatedBy")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("AssetManagement.Models.Entities.User", "UpdatedByUser")
+                        .WithMany()
+                        .HasForeignKey("UpdatedBy")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("CreatedByUser");
+
+                    b.Navigation("UpdatedByUser");
+                });
+
+            modelBuilder.Entity("AssetManagement.Models.Entities.Asset", b =>
+                {
+                    b.Navigation("Book");
+
+                    b.Navigation("Hardware");
+
+                    b.Navigation("SoftwareLicense");
+                });
+
+            modelBuilder.Entity("AssetManagement.Models.Entities.AssetType", b =>
+                {
                     b.Navigation("Assets");
+                });
+
+            modelBuilder.Entity("AssetManagement.Models.Entities.RequestStatus", b =>
+                {
+                    b.Navigation("AssetRequests");
+                });
+
+            modelBuilder.Entity("AssetManagement.Models.Entities.User", b =>
+                {
+                    b.Navigation("AssetRequests");
+                });
+
+            modelBuilder.Entity("AssetManagement.Models.Entities.UserRole", b =>
+                {
+                    b.Navigation("Users");
                 });
 #pragma warning restore 612, 618
         }

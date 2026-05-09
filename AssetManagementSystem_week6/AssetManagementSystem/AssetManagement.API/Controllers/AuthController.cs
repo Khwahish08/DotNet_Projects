@@ -1,5 +1,6 @@
-﻿using AssetManagement.Services.Interfaces;
-using AssetManagement.DTOs.Auth;
+﻿using AssetManagement.DTOs.Auth;
+using AssetManagement.Services.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AssetManagement.API.Controllers
@@ -9,36 +10,52 @@ namespace AssetManagement.API.Controllers
     public class AuthController : ControllerBase
     {
         private readonly IAuthService _authService;
+        private readonly ILogger<AuthController> _logger;
 
-        public AuthController(IAuthService authService)
+        public AuthController(IAuthService authService, ILogger<AuthController> logger)
         {
             _authService = authService;
+            _logger = logger;
         }
 
         [HttpPost("signup")]
-        public async Task<IActionResult> Signup(SignupDto dto)
+        public async Task<IActionResult> Register(RegisterDto dto)
         {
-            var success = await _authService.SignupAsync(dto);
+            try
+            {
+                _logger.LogInformation("Register attempt for Email: {Email}", dto.Email);
 
-            if (!success)
-                return BadRequest("User already exists");
+                await _authService.RegisterAsync(dto);
 
-            return Ok("Signup successful");
+                _logger.LogInformation("User registered successfully: {Email}", dto.Email);
+
+                return Ok("User registered successfully");
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "Registration failed for Email: {Email}", dto.Email);
+                return BadRequest(ex.Message);
+            }
         }
 
-
         [HttpPost("login")]
-        public async Task<IActionResult> Login([FromBody] LoginDto dto)
+        public async Task<IActionResult> Login(LoginDto dto)
         {
-            if (!ModelState.IsValid)
-                return BadRequest(ModelState);
+            try
+            {
+                _logger.LogInformation("Login attempt for Email: {Email}", dto.Email);
 
-            var result = await _authService.LoginAsync(dto);
+                var result = await _authService.LoginAsync(dto);
 
-            if (result == null)
-                return Unauthorized("Invalid credentials");
+                _logger.LogInformation("Login successful for Email: {Email}", dto.Email);
 
-            return Ok(result);
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "Login failed for Email: {Email}", dto.Email);
+                return Unauthorized(ex.Message);
+            }
         }
     }
 }

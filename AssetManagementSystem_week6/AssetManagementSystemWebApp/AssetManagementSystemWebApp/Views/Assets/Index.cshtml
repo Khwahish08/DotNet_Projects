@@ -1,0 +1,17 @@
+﻿@{
+    var role = Context.Session.GetString("Role");
+    var fullName = Context.Session.GetString("FullName");
+}
+
+
+<div class="text-center">
+        <h1 class="display-4">Welcome</h1>
+    @if (role == "Admin")
+    {
+        <p>You can manage assets, approve requests, and monitor system activity from here.</p>
+    }
+    else
+    {
+        <p>You can view and request Assets from here.</p>
+    }
+</div>

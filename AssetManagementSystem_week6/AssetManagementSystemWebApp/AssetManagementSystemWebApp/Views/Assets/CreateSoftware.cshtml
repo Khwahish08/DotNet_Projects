@@ -1,0 +1,32 @@
+﻿@using AssetManagementSystemWebApp.ViewModels.Assets
+@model CreateSoftwareLicenseViewModel
+
+<div class="form-card">
+    <h2>Create Software License</h2>
+
+    <form asp-action="CreateSoftware" method="post">
+       
+        <div class="form-group">
+            <label asp-for="Name"></label>
+            <input asp-for="Name" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="LicenseKey"></label>
+            <input asp-for="LicenseKey" />
+            <span asp-validation-for="LicenseKey" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="ExpiryDate"></label>
+            <input asp-for="ExpiryDate" type="date" />
+            <span asp-validation-for="ExpiryDate" class="text-danger"></span>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn-submit">Create</button>
+            <a asp-action="GetAllAssets" class="btn-cancel">Cancel</a>
+        </div>
+    </form>
+</div>

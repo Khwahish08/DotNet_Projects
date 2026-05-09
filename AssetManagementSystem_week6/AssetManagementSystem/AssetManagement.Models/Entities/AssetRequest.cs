@@ -1,18 +1,14 @@
-﻿using AssetManagement.Models.Enums;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AssetManagement.Models.Entities
 {
-    public class AssetRequest
+    public class AssetRequest : BaseEntity
     {
         [Key]
         public int AssetRequestId { get; set; }
+
+        public string AssetRequestNumber { get; set; }
 
         [ForeignKey("Asset")]
         public int AssetId { get; set; }
@@ -22,8 +18,14 @@ namespace AssetManagement.Models.Entities
         public int UserId { get; set; }
         public User User { get; set; }
 
-        public DateTime RequestedOn { get; set; } = DateTime.UtcNow;
+        public DateTime RequestDate { get; set; } = DateTime.UtcNow;
 
-        public RequestStatus Status { get; set; }
+        [ForeignKey("RequestStatus")]
+        public int RequestStatusId { get; set; }
+
+        public RequestStatus RequestStatus { get; set; }
+
+        public DateTime? IssueDate { get; set; }
+        public DateTime? ReturnDate {  get; set; }
     }
 }

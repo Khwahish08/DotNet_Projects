@@ -1,0 +1,25 @@
+2026-02-17 04:55:50.821 +05:30 [INF] Fetching asset H0002
+2026-02-17 04:55:50.985 +05:30 [INF] Asset H0002 fetched successfully
+2026-02-17 05:07:10.176 +05:30 [INF] HTTP GET /swagger/index.html responded 200 in 138.0195 ms
+2026-02-17 05:07:10.346 +05:30 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 15.6804 ms
+2026-02-17 05:07:38.025 +05:30 [INF] HTTP POST /api/auth/login responded 200 in 901.3432 ms
+2026-02-17 05:07:40.233 +05:30 [INF] Admin requested all assets
+2026-02-17 05:07:40.243 +05:30 [INF] Fetching all assets from database
+2026-02-17 05:07:40.346 +05:30 [INF] Database returned 6 asset records
+2026-02-17 05:07:40.496 +05:30 [INF] Returned 6 assets
+2026-02-17 05:07:40.526 +05:30 [INF] HTTP GET /api/assets responded 200 in 494.4530 ms
+2026-02-17 05:07:45.705 +05:30 [INF] Fetching asset H0001
+2026-02-17 05:07:45.736 +05:30 [INF] Asset H0001 fetched successfully
+2026-02-17 05:07:45.741 +05:30 [INF] HTTP GET /api/assets/H0001 responded 200 in 52.7494 ms
+2026-02-17 05:07:47.158 +05:30 [INF] Admin requested all assets
+2026-02-17 05:07:47.162 +05:30 [INF] Fetching all assets from database
+2026-02-17 05:07:47.173 +05:30 [INF] Database returned 6 asset records
+2026-02-17 05:07:47.206 +05:30 [INF] Returned 6 assets
+2026-02-17 05:07:47.212 +05:30 [INF] HTTP GET /api/assets responded 200 in 64.2923 ms
+2026-02-17 05:08:05.160 +05:30 [INF] HTTP POST /api/auth/login responded 401 in 439.2198 ms
+2026-02-17 05:08:10.450 +05:30 [INF] HTTP POST /api/auth/login responded 200 in 11.9785 ms
+2026-02-17 05:08:14.301 +05:30 [INF] HTTP GET /api/assets/available responded 200 in 27.3406 ms
+2026-02-17 05:08:26.386 +05:30 [INF] HTTP GET /api/requests/userRequests responded 200 in 130.2370 ms
+2026-02-17 05:08:28.360 +05:30 [INF] HTTP GET /api/assets/available responded 200 in 23.5370 ms
+2026-02-17 05:08:29.969 +05:30 [INF] HTTP GET /api/requests/userRequests responded 200 in 15.7659 ms
+2026-02-17 05:08:39.259 +05:30 [INF] HTTP GET /api/assets/available responded 200 in 20.6921 ms

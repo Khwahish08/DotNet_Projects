@@ -1,19 +1,28 @@
 using AssetManagement.Data.Context;
-using AssetManagement.Data.Repositories.Implementations;
-using AssetManagement.Data.Repositories.Interfaces;
 using AssetManagement.Data.Seeding;
+using AssetManagement.Data.UnitOfWork.Implementations;
+using AssetManagement.Data.UnitOfWork.Interfaces;
 using AssetManagement.Services;
 using AssetManagement.Services.Implementations;
 using AssetManagement.Services.Interfaces;
-
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
-
 using System.Text;
+using Serilog;
+
+Log.Logger = new LoggerConfiguration()
+    .ReadFrom.Configuration(new ConfigurationBuilder()
+        .AddJsonFile("appsettings.json")
+        .Build())
+    .Enrich.FromLogContext()
+    .WriteTo.Console()
+    .WriteTo.File("Logs/log-.txt", rollingInterval: RollingInterval.Day)
+    .CreateLogger();
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Host.UseSerilog();
 
 builder.Services.AddControllers();
 
@@ -23,16 +32,22 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     )
 );
 
-builder.Services.AddScoped<IUserRepository, UserRepository>();
-builder.Services.AddScoped<IAssetRepository, AssetRepository>();
-builder.Services.AddScoped<IAssetRequestRepository, AssetRequestRepository>();
-
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IRequestService, RequestService>();
 builder.Services.AddScoped<IAssetService, AssetService>();
 builder.Services.AddScoped<ITokenService, TokenService>();
 
+builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+
+builder.Services.AddScoped<IAssetTypeHandler, BookAssetHandler>();
+builder.Services.AddScoped<IAssetTypeHandler, HardwareAssetHandler>();
+builder.Services.AddScoped<IAssetTypeHandler, SoftwareLicenseAssetHandler>();
+
+builder.Services.AddHttpContextAccessor();
+
 builder.Services.AddScoped<DataSeeder>();
+
+builder.Services.AddHttpContextAccessor();
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
@@ -41,7 +56,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         {
             ValidateIssuer = true,
             ValidateAudience = true,
-            ValidateLifetime = true,
+            ClockSkew = TimeSpan.Zero,
             ValidateIssuerSigningKey = true,
 
             ValidIssuer = builder.Configuration["Jwt:Issuer"],
@@ -89,7 +104,13 @@ builder.Services.AddSwaggerGen(options =>
 
 var app = builder.Build();
 
-await SeedDatabaseAsync(app);
+app.UseSerilogRequestLogging();
+
+using (var scope = app.Services.CreateScope())
+{
+    var seeder = scope.ServiceProvider.GetRequiredService<DataSeeder>();
+    await seeder.SeedAdminAsync();
+}
 
 if (app.Environment.IsDevelopment())
 {
@@ -105,10 +126,3 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
-
-static async Task SeedDatabaseAsync(WebApplication app)
-{
-    using var scope = app.Services.CreateScope();
-    var seeder = scope.ServiceProvider.GetRequiredService<DataSeeder>();
-    await seeder.SeedAdminAsync();
-}

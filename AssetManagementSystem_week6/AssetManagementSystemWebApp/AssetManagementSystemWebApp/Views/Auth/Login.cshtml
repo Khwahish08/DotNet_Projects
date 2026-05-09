@@ -1,0 +1,27 @@
+﻿@using AssetManagementSystemWebApp.ViewModels.Auth
+@model LoginViewModel
+<link rel="stylesheet" href="~/css/auth.css" />
+
+<div class="auth-container">
+    <div class="auth-card">
+        <h2>Login</h2>
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <form asp-action="Login" method="post">
+            <input asp-for="Email" placeholder="Email" />
+            <span asp-validation-for="Email"></span>
+            <br /><br />
+
+            <input asp-for="Password" placeholder="Password" type="password" />
+            <span asp-validation-for="Password"></span>
+            <br /><br />
+
+            <button type="submit">Login</button>
+        </form>
+
+        <p>
+            New user?
+            <a asp-action="Register">Sign Up</a>
+        </p>
+    </div>
+</div>

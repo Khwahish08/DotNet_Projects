@@ -1,0 +1,31 @@
+2026-02-17 07:21:21.460 +05:30 [INF] HTTP GET /swagger/index.html responded 200 in 158.7200 ms
+2026-02-17 07:21:21.648 +05:30 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 20.4616 ms
+2026-02-17 07:22:14.304 +05:30 [INF] Login attempt for Email: millie@gmail.com
+2026-02-17 07:22:14.312 +05:30 [INF] Login attempt for Email: millie@gmail.com
+2026-02-17 07:22:14.576 +05:30 [WRN] Login failed. Invalid password for Email: millie@gmail.com
+2026-02-17 07:22:14.970 +05:30 [WRN] Login failed for Email: millie@gmail.com
+System.Exception: Invalid credentials
+   at AssetManagement.Services.AuthService.LoginAsync(LoginDto dto) in C:\Users\khwahish.m\source\repos\.net_training\AssetManagementSystem_week6\AssetManagementSystem\AssetManagement.Services\Implementations\AuthService.cs:line 81
+   at AssetManagement.API.Controllers.AuthController.Login(LoginDto dto) in C:\Users\khwahish.m\source\repos\.net_training\AssetManagementSystem_week6\AssetManagementSystem\AssetManagement.API\Controllers\AuthController.cs:line 48
+2026-02-17 07:22:15.025 +05:30 [INF] HTTP POST /api/auth/login responded 401 in 1067.0193 ms
+2026-02-17 07:22:20.868 +05:30 [INF] Login attempt for Email: millie@gmail.com
+2026-02-17 07:22:20.877 +05:30 [INF] Login attempt for Email: millie@gmail.com
+2026-02-17 07:22:20.973 +05:30 [INF] Login successful. Token generated for Email: millie@gmail.com
+2026-02-17 07:22:20.979 +05:30 [INF] Login successful for Email: millie@gmail.com
+2026-02-17 07:22:20.986 +05:30 [INF] HTTP POST /api/auth/login responded 200 in 174.5051 ms
+2026-02-17 07:22:22.879 +05:30 [INF] GetAvailableAsset endpoint called.
+2026-02-17 07:22:22.886 +05:30 [INF] Fetching all available assets.
+2026-02-17 07:22:23.092 +05:30 [INF] Available assets retrieval completed. Returned 6 assets.
+2026-02-17 07:22:23.097 +05:30 [INF] GetAvailableAsset completed. Returned 6 assets.
+2026-02-17 07:22:23.116 +05:30 [INF] HTTP GET /api/assets/available responded 200 in 333.3033 ms
+2026-02-17 07:22:26.782 +05:30 [INF] Fetching asset B0003
+2026-02-17 07:22:26.810 +05:30 [INF] Asset B0003 fetched successfully
+2026-02-17 07:22:26.815 +05:30 [INF] HTTP GET /api/assets/B0003 responded 200 in 44.6314 ms
+2026-02-17 07:22:28.153 +05:30 [INF] GetAvailableAsset endpoint called.
+2026-02-17 07:22:28.157 +05:30 [INF] Fetching all available assets.
+2026-02-17 07:22:28.174 +05:30 [INF] Available assets retrieval completed. Returned 6 assets.
+2026-02-17 07:22:28.176 +05:30 [INF] GetAvailableAsset completed. Returned 6 assets.
+2026-02-17 07:22:28.178 +05:30 [INF] HTTP GET /api/assets/available responded 200 in 32.2001 ms
+2026-02-17 07:22:30.395 +05:30 [INF] User millie@gmail.com requesting their asset requests
+2026-02-17 07:22:30.484 +05:30 [INF] User millie@gmail.com retrieved their requests successfully
+2026-02-17 07:22:30.500 +05:30 [INF] HTTP GET /api/requests/userRequests responded 200 in 110.1687 ms

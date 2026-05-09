@@ -1,14 +1,9 @@
-﻿using AssetManagement.Models.Enums;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AssetManagement.Models.Entities
 {
-    public class User
+    public class User : BaseEntity
     {
         [Key]
         public int UserId { get; set; }
@@ -19,9 +14,12 @@ namespace AssetManagement.Models.Entities
 
         public string? Email { get; set; }
 
-        public UserRole Role { get; set; }
+        [ForeignKey("UserRole")]
+        public int UserRoleId { get; set; }
 
-        public ICollection<Asset> Assets { get; set; }
+        public UserRole UserRole { get; set; }
+
+        public ICollection<AssetRequest> AssetRequests { get; set; }
     }
 }
 

@@ -1,0 +1,46 @@
+﻿@using AssetManagementSystemWebApp.ViewModels.Requests
+@model List<AssetRequestViewModel>
+
+<h2>My Requests</h2>
+
+@if (!Model.Any())
+{
+    <div class="empty-state">
+        No Requests have been made.
+    </div>
+}
+else
+{
+<table class="styled-table">
+    <thead>
+        <tr>
+            <th>Request #</th>
+            <th>Asset</th>
+            <th>Status</th>
+            <th>Request Date</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var request in Model)
+        {
+            <tr>
+                <td>@request.RequestNumber</td>
+                <td>@request.AssetCode</td>
+                <td>@request.Status</td>
+                <td>@request.RequestDate</td>
+                <td>
+                    @if (request.Status == "Pending")
+                    {
+                            <a asp-action="Cancel"
+                               asp-route-requestNumber="@request.RequestNumber"
+                               class="btn-cancel">Cancel</a>
+          
+                    }
+                </td>
+            </tr>
+        }
+        
+    </tbody>
+</table>
+}
